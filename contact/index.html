@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تواصل معنا | مَنيع</title>
+<meta name="theme-color" content="#0A1C36">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تواصل معنا | مَنيع">
+<meta property="og:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../assets/img/manee-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/manee.css"><link rel="stylesheet" href="../assets/css/pages.css"><link rel="stylesheet" href="../assets/css/chrome.css">
+<style>
+.ch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.ch{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;transition:.25s}
+a.ch:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow)}
+.ch .mi{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--navy-3),var(--navy));color:var(--gold-2);margin-bottom:6px}
+.ch .mi svg,.ch .mi .ic{width:22px;height:22px}
+.ch b{color:var(--navy)}.ch p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.7}
+.ch .val{color:var(--mint-d);font-weight:600;font-size:.9rem;direction:ltr;text-align:start}
+.ch .vals{display:grid;gap:6px;margin-top:2px}
+.ch .vals a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:var(--mint-l);text-decoration:none;color:var(--navy-2);font-size:.82rem;transition:.2s}
+.ch .vals a:hover{background:#D8F0E8}
+.ch .vals a bdi{color:var(--mint-d);font-weight:700;font-size:.9rem;white-space:nowrap}
+.ch .vals small{color:var(--muted);font-size:.74rem;white-space:nowrap}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#FDECEA;border:1px solid #F5C2BD;color:#8A2A22;margin-bottom:18px;font-size:.9rem}
+.alert .ic{flex:none;color:var(--bad)}
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ctabs button{padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;font:500 .95rem var(--f);color:var(--navy);cursor:pointer}
+.ctabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#formWrap{scroll-margin-top:90px}
+@media (max-width:900px){.ch-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.ch-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap">
+  <div class="contact-ic"><a class="ci-btn" id="ciPhone" href="#" data-tip-ar="اتصال هاتفي" data-tip-en="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 3.8h3.1l1.6 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.6v3.1a1.8 1.8 0 0 1-1.9 1.8C9.7 18.2 5.8 14.3 5.4 7.7A1.8 1.8 0 0 1 5.2 3.8Z"/></svg></a><a class="ci-btn" id="ciMail" href="#" data-tip-ar="البريد الإلكتروني" data-tip-en="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></a></div>
+  <button class="lang" id="langBtn" data-icon="globe"><span>English</span></button>
+</div></div>
+<header class="sub-top lite"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/img/manee-logo.svg" alt="مَنيع"><span><b data-en="MANEEA">مَنيــع</b><small data-en="Digital Platform for IPC">المنصة الرقمية للوقاية ومكافحة العدوى</small></span></a>
+  <span class="sp"></span>
+  <a class="back" href="../" data-icon="arrow"><span data-en="Home">الرئيسية</span></a>
+  <a class="gov-lock" href="../department/" aria-label="تجمع جدة الصحي الأول — مختبر جدة الإقليمي"><img src="../assets/img/official/cluster-emblem.webp" alt=""><span class="gl-txt"><b>تجمع جدة الصحي الأول</b><i>Jeddah First Health Cluster</i><small>شركة الصحة القابضة</small><small>مختبر جدة الإقليمي</small></span></a>
+  <button class="burger" id="burger" data-icon="menu" aria-label="القائمة"></button>
+</div></header>
+<div class="drawer" id="drawer">
+  <nav class="drawer-in" aria-label="أقسام المنصة">
+    <button class="x" id="drawerX" data-icon="close" aria-label="إغلاق"></button>
+    <a href="../"><span data-icon="home"></span><span data-en="Home">الرئيسية</span></a>
+    <a href="../department/"><span data-icon="shield"></span><span data-en="About the department">عن القسم</span></a>
+    <p class="dg" data-en="Learning">التعلّم</p>
+    <a href="../academy/"><span data-icon="academy"></span><span data-en="Academy">أكاديمية مَنيـع</span></a>
+    <a href="../lab/"><span data-icon="lab"></span><span data-en="Interactive Lab">المختبر التفاعلي</span></a>
+    <p class="dg" data-en="Knowledge & standards">المعرفة والمعايير</p>
+    <a href="../knowledge/"><span data-icon="book"></span><span data-en="Knowledge Hub">مركز المعرفة</span></a>
+    <a href="../biosafety/"><span data-icon="biohazard"></span><span data-en="Biosafety & Biosecurity">السلامة والأمن البيولوجي</span></a>
+    <a href="../cbahi/"><span data-icon="checklist"></span><span data-en="CBAHI Readiness">جاهزية معايير سباهي</span></a>
+    <p class="dg" data-en="Awareness & participation">التوعية والمشاركة</p>
+    <a href="../awareness/"><span data-icon="megaphone"></span><span data-en="Health Education">التثقيف الصحي</span></a>
+    <a href="../ambassadors/"><span data-icon="ambassadors"></span><span data-en="IPC Ambassadors">سفراء مكافحة العدوى</span></a>
+    <a href="../innovation/"><span data-icon="bulb"></span><span data-en="Innovation">الابتكار والمبادرات</span></a>
+    <a href="../contact/" aria-current="page"><span data-icon="mail"></span><span data-en="Contact us">تواصل معنا</span></a>
+  </nav>
+</div>
+
+<section class="page-hero"><div class="wrap">
+  <div class="crumbs"><a href="../" data-en="Home">الرئيسية</a> / <span data-en="Contact us">تواصل معنا</span></div>
+  <span class="kicker" data-en="CONTACT US">تواصل معنا</span>
+  <h1 data-en="We are here to help">نسعد بتواصلكم</h1>
+  <p data-en="Reach the Infection Prevention &amp; Control Department through any of these channels.">تواصلوا مع قسم مكافحة العدوى عبر القناة الأنسب لكم.</p>
+</div></section>
+
+<main class="wrap page">
+  <div class="ch-grid">
+    <div class="ch" id="chPhone"><span class="mi" data-icon="phone"></span><b data-en="Phone">الهاتف</b><p data-en="Department line with extension, or mobile.">هاتف القسم بالتحويلة، أو الجوال.</p><span class="vals" id="chPhoneV"></span></div>
+    <a class="ch" id="chMail" data-ci="mail" href="#"><span class="mi" data-icon="mail"></span><b data-en="Email">البريد الإلكتروني</b><p data-en="For inquiries and documents.">للاستفسارات وإرسال المستندات.</p><span class="val" id="chMailV"></span></a>
+    <div class="ch"><span class="mi" data-icon="rounds"></span><b data-en="Daily rounds">الجولات اليومية</b><p data-en="Talk to the IPC team during its daily rounds.">خلال الجولات اليومية لفريق مكافحة العدوى.</p></div>
+    <div class="ch"><span class="mi" data-icon="ambassadors"></span><b data-en="Unit coordinators">منسقو الأقسام</b><p data-en="Through the IPC coordinator in your unit.">من خلال منسق مكافحة العدوى في قسمك.</p></div>
+  </div>
+
+  <div class="alert" data-icon="info"><span data-en="<b>Occupational exposure or needlestick?</b> Do not wait for an online form: wash the site, then report immediately through your facility’s official channel.">‏<b>تعرض مهني أو وخز إبرة؟</b> لا تنتظر نموذجًا إلكترونيًا: اغسل الموضع، ثم أبلغ فورًا عبر القناة الرسمية في منشأتك.</span></div>
+
+  <h2 class="sec-t" data-en="Send us a message">راسلنا</h2>
+  <div class="ctabs" id="ctabs" role="tablist"></div>
+  <div id="formWrap"></div>
+</main>
+
+<script src="../assets/js/footer.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/ribbon.js"></script>
+<script src="../assets/js/chars.js"></script>
+<script src="../assets/js/site-config.js"></script>
+<script src="../assets/js/manee.js"></script>
+<script src="../assets/js/forms.js"></script>
+<script>
+(function () {
+  var T = function (p) { return MANEE.t(p); };
+  var TYPES = [
+    { id: 'inquiry', pre: 'INQ', t: ['استفسار', 'Inquiry'],
+      f: [{ k: 'name', l: ['الاسم', 'Name'], req: true }, { k: 'unit', l: ['القسم / الجهة', 'Department / organisation'] }, { k: 'topic', l: ['الموضوع', 'Subject'], req: true }, { k: 'email', l: ['بريدك للرد (اختياري)', 'Your email for a reply (optional)'], type: 'email' }, { k: 'msg', l: ['رسالتك', 'Your message'], type: 'textarea', full: true, req: true }] },
+    { id: 'report', pre: 'OBS', t: ['الإبلاغ عن ملاحظة', 'Report an observation'],
+      note: ['لا تكتب أي بيانات للمرضى (الاسم، رقم الملف، الهوية…). صف الملاحظة والموقع فقط، ويمكنك ترك اسمك فارغًا.', 'Do not include any patient data (name, file number, ID…). Describe the observation and location only; your name is optional.'],
+      f: [{ k: 'unit', l: ['الموقع / القسم', 'Location / unit'], req: true }, { k: 'cat', l: ['نوع الملاحظة', 'Observation type'], type: 'select', req: true, opts: [['نظافة الأيدي', 'Hand hygiene'], ['معدات الحماية الشخصية', 'PPE'], ['الأدوات الحادة', 'Sharps'], ['الانسكابات', 'Spills'], ['النفايات الطبية', 'Medical waste'], ['التنظيف والتطهير', 'Cleaning & disinfection'], ['أخرى', 'Other']] }, { k: 'date', l: ['تاريخ الملاحظة', 'Date observed'], type: 'date' }, { k: 'desc', l: ['وصف الملاحظة', 'Description'], type: 'textarea', full: true, req: true }, { k: 'name', l: ['اسمك (اختياري)', 'Your name (optional)'] }] }
+  ];
+  var cur = 'inquiry';
+  function tabs() { document.getElementById('ctabs').innerHTML = TYPES.map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x.id === cur) + '" class="' + (x.id === cur ? 'on' : '') + '" data-t="' + x.id + '">' + T(x.t) + '</button>'; }).join(''); }
+  function show(id, scroll) {
+    var s = TYPES.filter(function (x) { return x.id === id; })[0] || TYPES[0]; cur = s.id; tabs();
+    var w = document.getElementById('formWrap'); w.innerHTML = '<div></div>';
+    maneeForm(w.firstChild, { type: s.id, prefix: s.pre, title: s.t, note: s.note, char: 'bust-clipboard-notes', fields: s.f, submit: ['إرسال', 'Send'] });
+    if (scroll) document.getElementById('ctabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.getElementById('ctabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) show(b.dataset.t); });
+  document.addEventListener('manee:lang', tabs);
+  // قيم الهاتف والبريد من ملف الإعدادات المركزي
+  function vals() {
+    var C = window.MANEE_CONTACT || {}, soon = T(['يُضاف قريبًا', 'Coming soon']), L = [];
+    if (C.phone) L.push('<a href="' + MANEE_TEL(C.phone, C.ext) + '"><span>' + T(['الهاتف', 'Landline']) + (C.ext ? ' <small>· ' + T(['تحويلة ', 'ext. ']) + '<bdi>' + C.ext + '</bdi></small>' : '') + '</span><bdi dir="ltr">' + C.phone + '</bdi></a>');
+    if (C.mobile) L.push('<a href="' + MANEE_TEL(C.mobile) + '"><span>' + T(['الجوال', 'Mobile']) + '</span><bdi dir="ltr">' + C.mobile + '</bdi></a>');
+    document.getElementById('chPhoneV').innerHTML = L.join('') || '<span class="val">' + soon + '</span>';
+    document.getElementById('chMailV').textContent = C.email || soon;
+  }
+  document.addEventListener('manee:lang', vals); vals();
+  // contact/?t=report يفتح نموذج الإبلاغ مباشرة
+  var want = new URLSearchParams(location.search).get('t');
+  show(want === 'report' ? 'report' : 'inquiry', want === 'report');
+})();
+</script>
+</body>
+</html>
