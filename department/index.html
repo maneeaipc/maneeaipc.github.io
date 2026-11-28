@@ -3,16 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قسم مكافحة العدوى | مَنيع</title>
-<meta name="theme-color" content="#0A1C36">
+<!--launch:meta-->
+<meta name="manee-key" content="department/index.html">
+<style>body{visibility:hidden}</style>
+<title>للوقاية أفقٌ جديد</title>
+<meta name="description" content="كونوا جزءًا من البداية | قسم مكافحة العدوى">
 <meta property="og:type" content="website">
-<meta property="og:title" content="قسم مكافحة العدوى | مَنيع">
-<meta property="og:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="للوقاية أفقٌ جديد">
+<meta property="og:description" content="كونوا جزءًا من البداية | قسم مكافحة العدوى">
+<meta property="og:image" content="https://maneeaipc.github.io/assets/img/og-teaser.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="درع ذهبي بعلامة استفهام — للوقاية أفقٌ جديد">
 <meta property="og:locale" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
-<link rel="icon" href="../assets/img/manee-logo.svg" type="image/svg+xml">
+<meta name="twitter:title" content="للوقاية أفقٌ جديد">
+<meta name="twitter:description" content="كونوا جزءًا من البداية | قسم مكافحة العدوى">
+<meta name="twitter:image" content="https://maneeaipc.github.io/assets/img/og-teaser.jpg">
+<link rel="icon" href="../assets/img/teaser-icon.svg" type="image/svg+xml">
+<!--/launch:meta-->
+<meta name="theme-color" content="#0A1C36">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/manee.css"><link rel="stylesheet" href="../assets/css/pages.css"><link rel="stylesheet" href="../assets/css/chrome.css">
@@ -46,6 +57,7 @@
 .lead-card::before{content:"";position:absolute;inset-inline-start:0;top:28px;bottom:28px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--gold-3),var(--gold))}
 .photo{position:relative;width:230px;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--navy-3),var(--navy));box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(201,161,74,.55),0 24px 40px -24px rgba(10,28,54,.7)}
 .photo img,.photo svg{width:100%;height:100%;object-fit:cover;display:block}
+.mname{color:#14667A;font-weight:700;font-size:1.1em}
 .photo small{position:absolute;inset-inline:0;bottom:10px;text-align:center;font-size:.7rem;color:rgba(243,220,154,.8)}
 .msg .kicker{color:var(--mint-d)}
 .msg h2{margin:4px 0 14px;padding-inline-start:46px;color:var(--navy);font-size:1.5rem}
@@ -323,7 +335,7 @@ a.area:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-top-colo
   <a class="brand" href="../"><img src="../assets/img/manee-logo.svg" alt="مَنيع"><span><b data-en="MANEEA">مَنيــع</b><small data-en="Digital Platform for IPC">المنصة الرقمية للوقاية ومكافحة العدوى</small></span></a>
   <span class="sp"></span>
   <a class="back" href="../" data-icon="arrow"><span data-en="Home">الرئيسية</span></a>
-  <a class="gov-lock" href="../department/" aria-label="تجمع جدة الصحي الأول — مختبر جدة الإقليمي"><img src="../assets/img/official/cluster-emblem.webp" alt=""><span class="gl-txt"><b>تجمع جدة الصحي الأول</b><i>Jeddah First Health Cluster</i><small>شركة الصحة القابضة</small><small>مختبر جدة الإقليمي</small></span></a>
+  <a class="gov-lock" href="../department/" aria-label="تجمع جدة الصحي الأول — مختبر جدة الإقليمي / Jeddah First Health Cluster — Jeddah Regional Laboratory"><img src="../assets/img/official/cluster-emblem.webp" alt=""><span class="gl-txt"><b data-en="Jeddah First Health Cluster">تجمع جدة الصحي الأول</b><small data-en="Health Holding Company">شركة الصحة القابضة</small><small data-en="Jeddah Regional Laboratory">مختبر جدة الإقليمي</small></span></a>
   <button class="burger" id="burger" data-icon="menu" aria-label="القائمة"></button>
 </div></header>
 <div class="drawer" id="drawer">
@@ -385,7 +397,7 @@ a.area:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-top-colo
     <div class="msg">
       <h2 data-en="Message from the Head of the Infection Prevention &amp; Control Department">كلمة رئيس قسم مكافحة العدوى</h2>
       <div class="q clamp" id="msgText">
-        <p data-en="“MANEEA” is a shared vision for a safer laboratory environment, built on integrating expertise, empowering talent, and harnessing knowledge and innovation to strengthen infection prevention and control practices.">«مَنيـع» رؤية مشتركة نحو بيئة مختبرية أكثر أمانًا، تقوم على تكامل الخبرات، وتمكين الكفاءات، وتوظيف المعرفة والابتكار في تعزيز ممارسات الوقاية ومكافحة العدوى.</p>
+        <p data-en="<span class=&quot;mname&quot;>“MANEEA”</span> is a shared vision for a safer laboratory environment, built on integrating expertise, empowering talent, and harnessing knowledge and innovation to strengthen infection prevention and control practices."><span class="mname">«مَنيـع»</span> رؤية مشتركة نحو بيئة مختبرية أكثر أمانًا، تقوم على تكامل الخبرات، وتمكين الكفاءات، وتوظيف المعرفة والابتكار في تعزيز ممارسات الوقاية ومكافحة العدوى.</p>
         <p data-en="Through it, we seek to open horizons of participation and development for everyone, believing that every idea contributes to improvement and every effort makes an impact.">نسعى من خلالها إلى فتح آفاق المشاركة والتطوير أمام الجميع، إيمانًا بأن كل فكرة تسهم في التحسين، وكل جهد يصنع أثرًا.</p>
         <p data-en="We extend our sincere thanks and appreciation to <b>Mr. Safar Al-Malki, Lead of the Laboratories &amp; Supporting Blood Bank Pathway,</b> for his support and encouragement of development initiatives. We also value the efforts of all our colleagues and look forward to their active participation in embedding a culture of prevention and institutional excellence.">ونتقدم بخالص الشكر والتقدير للأستاذ <b>سفر المالكي، قائد مسار المختبرات وبنك الدم المساند،</b> على دعمه وتشجيعه للمبادرات التطويرية، كما نثمّن جهود جميع الزملاء، ونتطلع إلى مشاركتهم الفاعلة في ترسيخ ثقافة الوقاية والتميز المؤسسي.</p>
         <p class="motto" data-en="A shared vision, integrated efforts, and lasting impact">رؤية مشتركة، جهود متكاملة، وأثر مستدام</p>

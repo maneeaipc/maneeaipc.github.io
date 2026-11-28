@@ -3,40 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تواصل معنا | مَنيع</title>
-<meta name="theme-color" content="#0A1C36">
+<!--launch:meta-->
+<meta name="manee-key" content="contact/index.html">
+<style>body{visibility:hidden}</style>
+<title>للوقاية أفقٌ جديد</title>
+<meta name="description" content="كونوا جزءًا من البداية | قسم مكافحة العدوى">
 <meta property="og:type" content="website">
-<meta property="og:title" content="تواصل معنا | مَنيع">
-<meta property="og:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="للوقاية أفقٌ جديد">
+<meta property="og:description" content="كونوا جزءًا من البداية | قسم مكافحة العدوى">
+<meta property="og:image" content="https://maneeaipc.github.io/assets/img/og-teaser.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="درع ذهبي بعلامة استفهام — للوقاية أفقٌ جديد">
 <meta property="og:locale" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
-<link rel="icon" href="../assets/img/manee-logo.svg" type="image/svg+xml">
+<meta name="twitter:title" content="للوقاية أفقٌ جديد">
+<meta name="twitter:description" content="كونوا جزءًا من البداية | قسم مكافحة العدوى">
+<meta name="twitter:image" content="https://maneeaipc.github.io/assets/img/og-teaser.jpg">
+<link rel="icon" href="../assets/img/teaser-icon.svg" type="image/svg+xml">
+<!--/launch:meta-->
+<meta name="theme-color" content="#0A1C36">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/manee.css"><link rel="stylesheet" href="../assets/css/pages.css"><link rel="stylesheet" href="../assets/css/chrome.css">
 <style>
-.ch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
-.ch{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;transition:.25s}
-a.ch:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow)}
-.ch .mi{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--navy-3),var(--navy));color:var(--gold-2);margin-bottom:6px}
-.ch .mi svg,.ch .mi .ic{width:22px;height:22px}
-.ch b{color:var(--navy)}.ch p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.7}
-.ch .val{color:var(--mint-d);font-weight:600;font-size:.9rem;direction:ltr;text-align:start}
-.ch .vals{display:grid;gap:6px;margin-top:2px}
-.ch .vals a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:var(--mint-l);text-decoration:none;color:var(--navy-2);font-size:.82rem;transition:.2s}
-.ch .vals a:hover{background:#D8F0E8}
-.ch .vals a bdi{color:var(--mint-d);font-weight:700;font-size:.9rem;white-space:nowrap}
-.ch .vals small{color:var(--muted);font-size:.74rem;white-space:nowrap}
+/* رأس الصفحة: النمط الذهبي البسيط */
+.c-hero{text-align:center;padding-block:30px 30px}
+.c-hero .crumbs{text-align:start}
+.c-chat{display:block;width:52px;height:52px;margin:6px auto 6px;color:var(--gold-2);filter:drop-shadow(0 6px 14px rgba(201,161,74,.25))}
+.c-hero h1{margin:0 0 4px}
+.c-hero>.wrap>p{margin:0 auto;color:#C9D6E6}
+.c-ways{display:flex;justify-content:center;gap:clamp(14px,4vw,44px);margin:24px 0 18px;flex-wrap:wrap}
+.cw{display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(78px,20vw,120px);padding:0;border:0;background:none;color:#fff;font:inherit;text-decoration:none;cursor:pointer}
+.cw-r{position:relative;display:grid;place-items:center;width:clamp(64px,16vw,80px);aspect-ratio:1;transition:transform .3s var(--ease)}
+.cw-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cw-ring .arcs{transform-origin:40px 40px;transition:transform .8s var(--ease)}
+.cw-i{position:relative;width:46%;height:46%;color:var(--gold-2);transition:color .3s}
+.cw b{font-size:.92rem;font-weight:600}
+.cw small{min-height:1.2em;color:#9FB1C8;font-size:.74rem;white-space:nowrap}
+#cvMobile,#cvMail{direction:ltr}
+.cw:hover .cw-r,.cw:focus-visible .cw-r{transform:translateY(-4px)}
+.cw:hover .arcs,.cw:focus-visible .arcs{transform:rotate(60deg)}
+.cw:hover .cw-i,.cw:focus-visible .cw-i{color:var(--gold-3)}
+.cw:hover .cw-r::after,.cw:focus-visible .cw-r::after{opacity:1}
+.cw-r::after{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(230,199,122,.18),transparent 70%);opacity:0;transition:opacity .3s}
+.cw:focus-visible{outline:none}.cw:focus-visible b{text-decoration:underline;text-decoration-color:var(--gold-2)}
+.c-line{display:block;width:min(260px,60%);height:1px;margin:0 auto 10px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent)}
+.c-hero .c-org{color:var(--mint-b);font-size:.9rem;font-weight:600}
+@media (max-width:560px){.c-ways{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0 14px}.cw{width:auto}.cw b{font-size:.78rem;line-height:1.3;text-align:center}.cw small{display:none}}
+@media (prefers-reduced-motion:reduce){.cw-r,.cw-ring .arcs{transition:none}}
+/* نافذة التواصل الداخلي */
+.c-dlg{width:min(440px,calc(100% - 32px));padding:22px 22px 18px;border:1px solid rgba(230,199,122,.4);border-radius:20px;background:linear-gradient(145deg,var(--navy-3),var(--navy));color:#E8EEF6}
+.c-dlg::backdrop{background:rgba(6,16,32,.65);backdrop-filter:blur(4px)}
+.c-dlg h3{margin:0 0 12px;color:var(--gold-2);font-size:1.1rem}
+.c-it{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+.c-it .mi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(230,199,122,.5);color:var(--gold-2)}
+.c-it .mi .ic,.c-it .mi svg{width:20px;height:20px}
+.c-it b{display:block;color:#fff}.c-it p{margin:2px 0 0;color:#B9C6D9;font-size:.88rem;line-height:1.7}
+.c-x{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(230,199,122,.45);background:transparent;color:var(--gold-2);cursor:pointer}
+.c-x svg{width:16px;height:16px}.c-x:hover{background:var(--gold-2);color:var(--navy)}
 .alert{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#FDECEA;border:1px solid #F5C2BD;color:#8A2A22;margin-bottom:18px;font-size:.9rem}
 .alert .ic{flex:none;color:var(--bad)}
+.alert .al-lnk{color:#8A2A22;font-weight:700;text-decoration:underline}
 .ctabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .ctabs button{padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;font:500 .95rem var(--f);color:var(--navy);cursor:pointer}
 .ctabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 #formWrap{scroll-margin-top:90px}
-@media (max-width:900px){.ch-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.ch-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -48,7 +81,7 @@ a.ch:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--
   <a class="brand" href="../"><img src="../assets/img/manee-logo.svg" alt="مَنيع"><span><b data-en="MANEEA">مَنيــع</b><small data-en="Digital Platform for IPC">المنصة الرقمية للوقاية ومكافحة العدوى</small></span></a>
   <span class="sp"></span>
   <a class="back" href="../" data-icon="arrow"><span data-en="Home">الرئيسية</span></a>
-  <a class="gov-lock" href="../department/" aria-label="تجمع جدة الصحي الأول — مختبر جدة الإقليمي"><img src="../assets/img/official/cluster-emblem.webp" alt=""><span class="gl-txt"><b>تجمع جدة الصحي الأول</b><i>Jeddah First Health Cluster</i><small>شركة الصحة القابضة</small><small>مختبر جدة الإقليمي</small></span></a>
+  <a class="gov-lock" href="../department/" aria-label="تجمع جدة الصحي الأول — مختبر جدة الإقليمي / Jeddah First Health Cluster — Jeddah Regional Laboratory"><img src="../assets/img/official/cluster-emblem.webp" alt=""><span class="gl-txt"><b data-en="Jeddah First Health Cluster">تجمع جدة الصحي الأول</b><small data-en="Health Holding Company">شركة الصحة القابضة</small><small data-en="Jeddah Regional Laboratory">مختبر جدة الإقليمي</small></span></a>
   <button class="burger" id="burger" data-icon="menu" aria-label="القائمة"></button>
 </div></header>
 <div class="drawer" id="drawer">
@@ -71,22 +104,31 @@ a.ch:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--
   </nav>
 </div>
 
-<section class="page-hero"><div class="wrap">
+<section class="page-hero c-hero"><div class="wrap">
   <div class="crumbs"><a href="../" data-en="Home">الرئيسية</a> / <span data-en="Contact us">تواصل معنا</span></div>
-  <span class="kicker" data-en="CONTACT US">تواصل معنا</span>
-  <h1 data-en="We are here to help">نسعد بتواصلكم</h1>
-  <p data-en="Reach the Infection Prevention &amp; Control Department through any of these channels.">تواصلوا مع قسم مكافحة العدوى عبر القناة الأنسب لكم.</p>
+  <svg class="c-chat" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H17l-7 6v-6H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z"/><path d="M38 18h2a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v6l-7-6h-9a4 4 0 0 1-4-4"/><path d="M12 19h14M12 23h9"/></svg>
+  <h1 data-en="We’d love to hear from you">نسعد بتواصلكم</h1>
+  <p data-en="We are here to connect with you">نحن هنا للتواصل معكم</p>
+  <div class="c-ways" id="cWays">
+    <a class="cw" id="cwPhone" href="#"><span class="cw-r"><svg class="cw-ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="#E6C77A" stroke-opacity=".55" stroke-width="1"/><g class="arcs"><circle cx="40" cy="40" r="37" fill="none" stroke="#7FD8C3" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="24 209" transform="rotate(-70 40 40)"/><circle cx="40" cy="40" r="37" fill="none" stroke="#7FD8C3" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="12 221" transform="rotate(120 40 40)"/><circle cx="40" cy="77" r="2.2" fill="#E6C77A"/></g></svg><svg class="cw-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5C3.5 7 7 5 12 5s8.5 2 8.5 4.5V11h-4V9.2c-1.2-.5-2.8-.7-4.5-.7s-3.3.2-4.5.7V11h-4Z"/><path d="M6.5 12.5 5 18.5h14l-1.5-6"/><circle cx="12" cy="15" r="1.8"/></svg></span><b data-en="Phone">الهاتف</b><small id="cvPhone"></small></a>
+    <a class="cw" id="cwMobile" href="#"><span class="cw-r"><svg class="cw-ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="#E6C77A" stroke-opacity=".55" stroke-width="1"/><g class="arcs"><circle cx="40" cy="40" r="37" fill="none" stroke="#7FD8C3" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="24 209" transform="rotate(-70 40 40)"/><circle cx="40" cy="40" r="37" fill="none" stroke="#7FD8C3" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="12 221" transform="rotate(120 40 40)"/><circle cx="40" cy="77" r="2.2" fill="#E6C77A"/></g></svg><svg class="cw-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M10.5 5.5h3M11.2 18h1.6"/></svg></span><b data-en="Mobile">الجوال</b><small id="cvMobile"></small></a>
+    <a class="cw" id="cwMail" href="#"><span class="cw-r"><svg class="cw-ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="#E6C77A" stroke-opacity=".55" stroke-width="1"/><g class="arcs"><circle cx="40" cy="40" r="37" fill="none" stroke="#7FD8C3" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="24 209" transform="rotate(-70 40 40)"/><circle cx="40" cy="40" r="37" fill="none" stroke="#7FD8C3" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="12 221" transform="rotate(120 40 40)"/><circle cx="40" cy="77" r="2.2" fill="#E6C77A"/></g></svg><svg class="cw-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></span><b data-en="Email">البريد</b><small id="cvMail"></small></a>
+    <button class="cw" type="button" id="cwIn" aria-haspopup="dialog"><span class="cw-r"><svg class="cw-ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="#E6C77A" stroke-opacity=".55" stroke-width="1"/><g class="arcs"><circle cx="40" cy="40" r="37" fill="none" stroke="#7FD8C3" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="24 209" transform="rotate(-70 40 40)"/><circle cx="40" cy="40" r="37" fill="none" stroke="#7FD8C3" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="12 221" transform="rotate(120 40 40)"/><circle cx="40" cy="77" r="2.2" fill="#E6C77A"/></g></svg><svg class="cw-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 13.9c.5-.1 1-.2 1.5-.2 2.3 0 4 1.7 4 4"/></svg></span><b data-en="Internal contact">التواصل الداخلي</b><small data-en="Coordinators &amp; rounds">المنسقون والجولات</small></button>
+  </div>
+  <span class="c-line" aria-hidden="true"></span>
+  <p class="c-org" data-en="Infection Control Department · Jeddah Regional Laboratory">قسم مكافحة العدوى · مختبر جدة الإقليمي</p>
 </div></section>
 
-<main class="wrap page">
-  <div class="ch-grid">
-    <div class="ch" id="chPhone"><span class="mi" data-icon="phone"></span><b data-en="Phone">الهاتف</b><p data-en="Department line with extension, or mobile.">هاتف القسم بالتحويلة، أو الجوال.</p><span class="vals" id="chPhoneV"></span></div>
-    <a class="ch" id="chMail" data-ci="mail" href="#"><span class="mi" data-icon="mail"></span><b data-en="Email">البريد الإلكتروني</b><p data-en="For inquiries and documents.">للاستفسارات وإرسال المستندات.</p><span class="val" id="chMailV"></span></a>
-    <div class="ch"><span class="mi" data-icon="rounds"></span><b data-en="Daily rounds">الجولات اليومية</b><p data-en="Talk to the IPC team during its daily rounds.">خلال الجولات اليومية لفريق مكافحة العدوى.</p></div>
-    <div class="ch"><span class="mi" data-icon="ambassadors"></span><b data-en="Unit coordinators">منسقو الأقسام</b><p data-en="Through the IPC coordinator in your unit.">من خلال منسق مكافحة العدوى في قسمك.</p></div>
-  </div>
+<dialog class="c-dlg" id="cDlg" aria-labelledby="cDlgT">
+  <button class="c-x" type="button" aria-label="إغلاق" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h3 id="cDlgT" data-en="Internal contact">التواصل الداخلي</h3>
+  <div class="c-it"><span class="mi" data-icon="ambassadors"></span><div><b data-en="Unit coordinators">منسقو الأقسام</b><p data-en="Through the IPC coordinator in your unit.">من خلال منسق مكافحة العدوى في قسمك.</p></div></div>
+  <div class="c-it"><span class="mi" data-icon="rounds"></span><div><b data-en="Daily rounds">الجولات اليومية</b><p data-en="Talk to the IPC team during its daily rounds.">خلال الجولات اليومية لفريق مكافحة العدوى.</p></div></div>
+</dialog>
 
-  <div class="alert" data-icon="info"><span data-en="<b>Occupational exposure or needlestick?</b> Do not wait for an online form: wash the site, then report immediately through your facility’s official channel.">‏<b>تعرض مهني أو وخز إبرة؟</b> لا تنتظر نموذجًا إلكترونيًا: اغسل الموضع، ثم أبلغ فورًا عبر القناة الرسمية في منشأتك.</span></div>
+<main class="wrap page">
+
+  <div class="alert" data-icon="info"><span data-en="<b>Occupational exposure or needlestick injury?</b> Wash the injury site immediately, report through your facility’s approved channels, and go for urgent medical assessment. <a class='al-lnk' href='../biosafety/#exposure'>View the occupational exposure guidance ←</a>">‏<b>تعرض مهني أو إصابة بوخز إبرة؟</b> اغسل موضع الإصابة فورًا، وأبلغ عبر القنوات المعتمدة في منشأتك، وتوجّه للتقييم الطبي العاجل. <a class="al-lnk" href="../biosafety/#exposure">اطّلع على إرشادات التعامل مع التعرض المهني ←</a></span></div>
 
   <h2 class="sec-t" data-en="Send us a message">راسلنا</h2>
   <div class="ctabs" id="ctabs" role="tablist"></div>
@@ -121,15 +163,25 @@ a.ch:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--
   }
   document.getElementById('ctabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) show(b.dataset.t); });
   document.addEventListener('manee:lang', tabs);
-  // قيم الهاتف والبريد من ملف الإعدادات المركزي
+  // روابط الهاتف والجوال والبريد من ملف الإعدادات المركزي (site-config.js)
   function vals() {
-    var C = window.MANEE_CONTACT || {}, soon = T(['يُضاف قريبًا', 'Coming soon']), L = [];
-    if (C.phone) L.push('<a href="' + MANEE_TEL(C.phone, C.ext) + '"><span>' + T(['الهاتف', 'Landline']) + (C.ext ? ' <small>· ' + T(['تحويلة ', 'ext. ']) + '<bdi>' + C.ext + '</bdi></small>' : '') + '</span><bdi dir="ltr">' + C.phone + '</bdi></a>');
-    if (C.mobile) L.push('<a href="' + MANEE_TEL(C.mobile) + '"><span>' + T(['الجوال', 'Mobile']) + '</span><bdi dir="ltr">' + C.mobile + '</bdi></a>');
-    document.getElementById('chPhoneV').innerHTML = L.join('') || '<span class="val">' + soon + '</span>';
-    document.getElementById('chMailV').textContent = C.email || soon;
+    var C = window.MANEE_CONTACT || {}, $ = function (id) { return document.getElementById(id); };
+    var set = function (a, v, href, label) {
+      if (!v) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); return; }
+      a.href = href; a.setAttribute('aria-label', label + ': ' + v);
+    };
+    set($('cwPhone'), C.phone, C.phone && MANEE_TEL(C.phone, C.ext), T(['اتصال بالهاتف', 'Call the landline']));
+    $('cvPhone').innerHTML = C.phone ? '<bdi dir="ltr">' + C.phone + '</bdi>' + (C.ext ? ' · ' + T(['تحويلة ', 'ext ']) + '<bdi>' + C.ext + '</bdi>' : '') : '';
+    set($('cwMobile'), C.mobile, C.mobile && MANEE_TEL(C.mobile), T(['اتصال بالجوال', 'Call the mobile']));
+    $('cvMobile').textContent = C.mobile || '';
+    set($('cwMail'), C.email, 'mailto:' + C.email, T(['مراسلة بالبريد', 'Send an email']));
+    $('cvMail').textContent = C.email || '';
   }
   document.addEventListener('manee:lang', vals); vals();
+  // التواصل الداخلي: نافذة المنسقين والجولات اليومية
+  var dlg = document.getElementById('cDlg');
+  document.getElementById('cwIn').addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
   // contact/?t=report يفتح نموذج الإبلاغ مباشرة
   var want = new URLSearchParams(location.search).get('t');
   show(want === 'report' ? 'report' : 'inquiry', want === 'report');

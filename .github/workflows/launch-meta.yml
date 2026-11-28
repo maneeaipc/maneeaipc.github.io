@@ -1,0 +1,44 @@
+# يوم التدشين (10 ديسمبر 2026، 9:00 صباحًا بتوقيت السعودية = 06:00 UTC):
+# يستعيد عنوان مَنيـع ووصفها وأيقونتها وصورة المشاركة (Open Graph وTwitter) في كل الصفحات، ثم يعيد بناء GitHub Pages.
+# السكربت لا يفعل شيئًا قبل الموعد، فالتشغيلات المبكرة آمنة.
+name: Launch meta
+
+on:
+  schedule:
+    - cron: "0,10,20,30,40,50 6-9 10 12 *"   # يوم التدشين كل 10 دقائق من 06:00 إلى 09:50 UTC
+    - cron: "0 */2 10-16 12 *"               # احتياط كل ساعتين خلال أسبوع التدشين
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "استعادة فورية حتى قبل الموعد (للطوارئ فقط)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: launch-meta
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Restore original preview data
+        run: node launch/restore-meta.mjs ${{ inputs.force && '--force' || '' }}
+      - name: Commit and rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Nothing to restore."; exit 0; fi
+          git config user.name "maneeaipc"
+          git config user.email "maneeaipc@users.noreply.github.com"
+          git commit -am "Launch day: restore MANEEA preview data"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

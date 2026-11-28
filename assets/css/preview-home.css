@@ -152,7 +152,7 @@ a.gitem:hover{border-color:var(--gold);transform:translateX(-3px)}
 /* الشعار بألوانه الأصلية أعلى الموقع */
 .gov-lock.orig{padding:0;background:none;box-shadow:none}
 .gov-lock.orig img{filter:none}
-.gov-lock.orig .gl-txt b,.gov-lock.orig .gl-txt i,.gov-lock.orig .gl-txt small,.gov-lock.orig .gl-txt small.lab{color:#0A93D6;opacity:1}
+.gov-lock.orig .gl-txt b,.gov-lock.orig .gl-txt i,.gov-lock.orig .gl-txt small,.gov-lock.orig .gl-txt small.lab{color:#0984C1;opacity:1}
 .gov-lock.orig .gl-txt small{font-weight:600}
 .gov-lock.compact.orig{padding-inline-start:16px;border-inline-start:1px solid var(--line)}
 .gov-lock.compact.orig img{height:44px}
@@ -407,3 +407,5 @@ a.promo-art:hover .promo-play{background:var(--navy);transform:translate(50%,50%
 .hd-card.hot .hc-day{color:#8E6B23}
 @media (max-width:900px){.today{grid-template-columns:220px 1fr}.today .daily{grid-template-columns:1fr}}
 @media (max-width:560px){.today{display:block}.hd-card{margin-bottom:14px}.hc-body{flex-direction:column}.hc-day{font-size:2.8rem}}
+/* شعار التجمع بلغة الصفحة فقط: عربي في العربية، وإنجليزي في الإنجليزية */
+[dir=ltr] .gov-lock{direction:ltr}[dir=ltr] .gl-txt{text-align:left}[dir=ltr] .gl-txt b,[dir=ltr] .gl-txt small{font-family:"Segoe UI",Arial,sans-serif;letter-spacing:.005em}

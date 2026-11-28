@@ -27,10 +27,11 @@
   var qi = dayNum % QS.length, st = store.get('manee-qod') || {};
   function renderQ() {
     var q = QS[qi], done = st.day === dayKey, picked = done ? st.pick : null;
-    $('qbox').innerHTML = '<small>' + T(['سؤال اليوم', 'Question of the day']) + '</small><h3>' + T(q[0]) + '</h3><div class="qopts">' + q[1].map(function (o, k) {
+    // الخيارات والشخصية في صف واحد (الشخصية بجانب الخيارات)، ثم النتيجة والتفسير أسفلها مباشرة
+    $('qbox').innerHTML = '<small>' + T(['سؤال اليوم', 'Question of the day']) + '</small><h3>' + T(q[0]) + '</h3><div class="qrow' + (done ? ' has-char' : '') + '"><div class="qopts">' + q[1].map(function (o, k) {
       var c = done ? (k === q[2] ? ' ok' : (k === picked ? ' no' : '')) : '';
       return '<button class="qopt' + c + '" data-k="' + k + '"' + (done ? ' disabled' : '') + '>' + T(o) + '</button>';
-    }).join('') + '</div>' + (done && window.maneeChar ? maneeChar(picked === q[2] ? 'bust-ipc-sign' : 'bust-idea', 'sm side') : '') + (done ? '<p class="qexp">' + (picked === q[2] ? '✓ ' : '✗ ') + T(q[3]) + ' ' + T(['عُد غدًا لسؤال جديد.', 'Come back tomorrow for a new question.']) + '</p>' : '');
+    }).join('') + '</div>' + (done && window.maneeChar ? maneeChar(picked === q[2] ? 'bust-ipc-sign' : 'bust-idea', 'qchar') : '') + '</div>' + (done ? '<p class="qexp">' + (picked === q[2] ? '✓ ' : '✗ ') + T(q[3]) + ' ' + T(['عُد غدًا لسؤال جديد.', 'Come back tomorrow for a new question.']) + '</p>' : '');
     $('fact').textContent = T(FACTS[dayNum % FACTS.length]);
     $('streak').textContent = st.streak || 0;
     $('streakTxt').textContent = T(['أيام متتالية من الإجابات الصحيحة', 'day streak of correct answers']);
@@ -85,25 +86,83 @@
     a.href = document.querySelector('#cards canvas[data-i="' + a.dataset.dl + '"]').toDataURL('image/png');
   });
 
-  /* ===== مكتبة المقاطع — قنوات رسمية تم التحقق من ناشرها ===== */
-  var VIDS = [
-    { id: 'Z7lg2ZmOKVA', src: 'WHO', t: ['اتحدوا من أجل السلامة: نظّفوا أيديكم', 'Unite for Safety – Clean Your Hands'], d: ['رسائل تعليمية وتوعوية ليوم نظافة الأيدي العالمي 2022.', 'Instructional messages for World Hand Hygiene Day 2022.'], tag: ['نظافة الأيدي', 'Hand hygiene'] },
-    { id: 'nw9TMfqc3cE', src: 'WHO', t: ['رعاية نظيفة للجميع: الأمر بين يديك', 'Clean care for all – It’s in your hands'], d: ['حملة منظمة الصحة العالمية لنظافة الأيدي 2019.', 'WHO global hand hygiene campaign, 2019.'], tag: ['نظافة الأيدي', 'Hand hygiene'] },
-    { id: 'Ca66dpjPWZc', src: 'CDC', t: ['لبس معدات الحماية بأمان (N95 والرداء)', 'How to safely put on PPE (N95 & gown)'], d: ['عرض عملي لتسلسل لبس المعدات.', 'Step-by-step donning demonstration.'], tag: ['معدات الحماية', 'PPE'] },
-    { id: 'Hd4T-0Lf2fw', src: 'CDC', t: ['خلع معدات الحماية بأمان (N95 والبدلة)', 'How to safely take off PPE (N95 & coverall)'], d: ['عرض عملي لتسلسل الخلع وتجنب التلوث.', 'Step-by-step doffing without self-contamination.'], tag: ['معدات الحماية', 'PPE'] },
-    { id: '2TRAVbNqE4E', src: 'ECDC', t: ['التحدي الخفي في المنشآت الصحية', 'The invisible challenge in healthcare settings'], d: ['المركز الأوروبي للوقاية من الأمراض عن العدوى والمقاومة في المستشفيات.', 'ECDC on infections and resistance in hospitals.'], tag: ['مقاومة المضادات', 'AMR'] },
-    { id: 'pd7jODRf4os', src: 'WHO', t: ['ما هي مقاومة مضادات الميكروبات؟', 'What is antimicrobial resistance?'], d: ['مقطع قصير يشرح أحد أكبر التهديدات الصحية العالمية.', 'A short explainer on a top global health threat.'], tag: ['مقاومة المضادات', 'AMR'] }
+  /* ===== مكتبة المقاطع — قصيرة ومن قنوات رسمية تم التحقق من ناشرها (oEmbed يوتيوب، 29 نوفمبر 2026)
+     الأولوية لوزارة الصحة السعودية؛ الأجنبي فقط حيث لا يوجد بديل محلي. ===== */
+  var SRC = {
+    MOH: ['وزارة الصحة', 'Saudi MOH'], KSA: ['مكافحة العدوى — السعودية', 'IPC — KSA'], CDC: ['CDC', 'CDC'], WHO: ['منظمة الصحة العالمية', 'WHO']
+  };
+  var CATS = [
+    { k: 'all', ic: 'spark', t: ['الكل', 'All'] },
+    { k: 'hand', ic: 'hand', t: ['نظافة الأيدي', 'Hand hygiene'] },
+    { k: 'ppe', ic: 'gloves', t: ['معدات الحماية', 'PPE'] },
+    { k: 'resp', ic: 'mask', t: ['الوقاية التنفسية', 'Respiratory'] },
+    { k: 'blood', ic: 'biohazard', t: ['المنقولة بالدم', 'Bloodborne'] },
+    { k: 'amr', ic: 'radar', t: ['مقاومة المضادات', 'AMR'] },
+    { k: 'vax', ic: 'shield', t: ['التطعيم', 'Vaccination'] }
   ];
-  function renderVids() {
-    $('vids').innerHTML = VIDS.map(function (v) {
-      return '<div class="vid"><button class="vframe" data-v="' + v.id + '" aria-label="' + T(['تشغيل: ', 'Play: ']) + T(v.t) + '"><img loading="lazy" src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt=""><span class="pl"></span></button>' +
-        '<div class="vmeta"><b>' + T(v.t) + '</b><p>' + T(v.d) + '</p><span class="vsrc"><span class="' + (v.src === 'WHO' ? 'who' : '') + '">' + v.src + '</span><span>' + T(v.tag) + '</span></span></div></div>';
-    }).join('');
+  var VIDS = [
+    { id: 'Gh1M-my68lE', src: 'KSA', sec: 145, cat: 'hand', t: ['اللحظات الخمس لنظافة اليدين', 'The 5 moments of hand hygiene'], d: ['متى تطهّر يديك أثناء رعاية المريض.', 'When to clean your hands during patient care.'] },
+    { id: '5V4UzvqisiI', src: 'MOH', sec: 56, cat: 'hand', t: ['غسيل اليدين أهم وسيلة لمكافحة العدوى', 'Handwashing: the key to infection control'], d: ['لماذا تبقى نظافة الأيدي خط الدفاع الأول.', 'Why hand hygiene stays the first line of defence.'] },
+    { id: 'Jyjxn-CNChE', src: 'MOH', sec: 53, cat: 'hand', t: ['الطريقة الصحيحة لغسل اليدين', 'The right way to wash your hands'], d: ['خطوات غسل اليدين بالماء والصابون.', 'Handwashing steps with soap and water.'] },
+    { id: 'k0fwloPhmsk', src: 'MOH', sec: 56, cat: 'hand', t: ['تعقيم اليدين بالمطهر', 'Hand sanitizing'], d: ['فرك اليدين بالمطهر الكحولي خطوة بخطوة.', 'Alcohol hand rub, step by step.'] },
+    { id: 'YFrRe16qgUE', src: 'CDC', sec: 309, cat: 'ppe', t: ['لبس وخلع معدات الحماية في المختبرات', 'Donning and doffing PPE in clinical labs'], d: ['التسلسل الصحيح للبس والخلع دون تلوث.', 'The correct sequence without self-contamination.'] },
+    { id: 'gwGEc9respY', src: 'MOH', sec: 55, cat: 'resp', t: ['الطريقة الصحيحة في لبس الكمامة', 'How to wear a mask correctly'], d: ['تغطية الأنف والفم وإحكام الكمامة.', 'Covering nose and mouth with a good fit.'] },
+    { id: 'VUxf4Zxyw_E', src: 'MOH', sec: 57, cat: 'resp', t: ['أهمية التهوية الجيدة في الوقاية من العدوى', 'Good ventilation prevents infection'], d: ['كيف تقلل التهوية انتقال العدوى التنفسية.', 'How ventilation reduces respiratory spread.'] },
+    { id: 'qrep8eXsBEM', src: 'MOH', sec: 93, cat: 'resp', t: ['نصائح للقضاء على الدرن', 'Tips to end tuberculosis'], d: ['الوقاية من الدرن واكتشافه مبكرًا.', 'Preventing TB and finding it early.'] },
+    { id: '567SHsRvOmk', src: 'MOH', sec: 72, cat: 'blood', t: ['أمراض الكبد الفيروسية', 'Viral hepatitis'], d: ['طرق انتقال التهاب الكبد والوقاية منه.', 'How hepatitis spreads and how to prevent it.'] },
+    { id: 'y04NQJPKTzE', src: 'MOH', sec: 89, cat: 'amr', t: ['ماذا يحدث عند أخذ مضاد حيوي بدون وصفة؟', 'Antibiotics without a prescription?'], d: ['الاستخدام الخاطئ للمضادات يصنع المقاومة.', 'Misuse of antibiotics drives resistance.'] },
+    { id: 'pd7jODRf4os', src: 'WHO', sec: 33, cat: 'amr', t: ['ما هي مقاومة مضادات الميكروبات؟', 'What is antimicrobial resistance?'], d: ['مقطع قصير عن أحد أكبر التهديدات الصحية.', 'A short explainer on a top health threat.'] },
+    { id: '1ywh-QKziFw', src: 'MOH', sec: 78, cat: 'vax', t: ['لقاح الإنفلونزا: ماذا يفعل في جسمك؟', 'The flu vaccine: what it does'], d: ['لماذا يحتاجه الممارس الصحي كل موسم.', 'Why health workers need it every season.'] }
+  ];
+  var dur = function (s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  var seen = store.get('manee-watched') || [], cat = 'all';
+  var icon = function (n) { return window.maneeIcon ? maneeIcon(n) : ''; };
+  // مقطع الأسبوع: يرتبط بمناسبات التقويم القريبة، وإلا يتغيّر تلقائيًا كل أسبوع
+  var EVENTS = [
+    [5, 1, 12, '5V4UzvqisiI', ['بمناسبة اليوم العالمي لنظافة الأيدي (5 مايو)', 'For World Hand Hygiene Day (5 May)']],
+    [3, 17, 28, 'qrep8eXsBEM', ['بمناسبة اليوم العالمي للدرن (24 مارس)', 'For World TB Day (24 March)']],
+    [7, 21, 31, '567SHsRvOmk', ['بمناسبة اليوم العالمي لالتهاب الكبد (28 يوليو)', 'For World Hepatitis Day (28 July)']],
+    [10, 1, 14, '1ywh-QKziFw', ['مع بدء موسم لقاح الإنفلونزا', 'As the flu vaccine season starts']],
+    [10, 15, 24, 'Gh1M-my68lE', ['بمناسبة الأسبوع الدولي للوقاية من العدوى', 'For International Infection Prevention Week']],
+    [11, 15, 26, 'y04NQJPKTzE', ['بمناسبة الأسبوع العالمي للتوعية بمقاومة المضادات (18–24 نوفمبر)', 'For World AMR Awareness Week (18–24 Nov)']]
+  ];
+  function weekPick() {
+    var m = today.getMonth() + 1, d = today.getDate();
+    for (var i = 0; i < EVENTS.length; i++) { var e = EVENTS[i]; if (m === e[0] && d >= e[1] && d <= e[2]) return { v: VIDS.filter(function (x) { return x.id === e[3]; })[0], why: e[4] }; }
+    return { v: VIDS[Math.floor(dayNum / 7) % VIDS.length], why: null };
   }
-  $('vids').addEventListener('click', function (e) {
-    var b = e.target.closest('.vframe'); if (!b || b.querySelector('iframe')) return;
-    b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.dataset.v + '?autoplay=1&rel=0&hl=' + MANEE.lang + '" title="video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  function thumb(v, big) {
+    var w = seen.indexOf(v.id) >= 0;
+    return '<button class="vframe" data-v="' + v.id + '" aria-label="' + T(['تشغيل: ', 'Play: ']) + T(v.t) + ' (' + dur(v.sec) + ')"><img loading="lazy" src="https://i.ytimg.com/vi/' + v.id + '/' + (big ? 'hqdefault' : 'mqdefault') + '.jpg" alt=""><span class="pl"></span>' +
+      '<span class="vdur">' + dur(v.sec) + '</span>' + (w ? '<span class="vseen">✓ ' + T(['شاهدته', 'Watched']) + '</span>' : '') + '</button>';
+  }
+  function srcTag(v) { return '<span class="s-' + v.src.toLowerCase() + '">' + T(SRC[v.src]) + '</span>'; }
+  function catOf(v) { return CATS.filter(function (c) { return c.k === v.cat; })[0]; }
+  function renderVids() {
+    var wk = weekPick(), f = wk.v;
+    $('vweek').innerHTML = '<div class="vw">' + thumb(f, true) + '<div class="vw-m"><small>★ ' + T(['مقطع الأسبوع', 'Video of the week']) + '</small><b>' + T(f.t) + '</b><p>' + T(f.d) + '</p>' +
+      (wk.why ? '<p class="vw-why">' + T(wk.why) + '</p>' : '') + '<span class="vsrc">' + srcTag(f) + '<span>' + T(catOf(f).t) + '</span></span></div></div>';
+    $('vcats').innerHTML = CATS.map(function (c) {
+      var n = c.k === 'all' ? VIDS.length : VIDS.filter(function (v) { return v.cat === c.k; }).length;
+      return '<button type="button" role="tab" aria-selected="' + (c.k === cat) + '" class="vc' + (c.k === cat ? ' on' : '') + '" data-c="' + c.k + '">' + icon(c.ic) + '<span>' + T(c.t) + '</span><i>' + n + '</i></button>';
+    }).join('');
+    var list = VIDS.filter(function (v) { return cat === 'all' || v.cat === cat; });
+    $('vids').innerHTML = list.map(function (v) {
+      return '<div class="vid">' + thumb(v) + '<div class="vmeta"><b>' + T(v.t) + '</b><p>' + T(v.d) + '</p><span class="vsrc">' + srcTag(v) + '<span>' + T(catOf(v).t) + '</span></span></div></div>';
+    }).join('');
+    var w = VIDS.filter(function (v) { return seen.indexOf(v.id) >= 0; }).length;
+    $('vcount').textContent = w ? T(['شاهدت ' + w + ' من ' + VIDS.length + ' مقطعًا', 'You have watched ' + w + ' of ' + VIDS.length]) : '';
+  }
+  $('vcats').addEventListener('click', function (e) {
+    var b = e.target.closest('.vc'); if (!b) return; cat = b.dataset.c; renderVids();
   });
+  function play(e) {
+    var b = e.target.closest('.vframe'); if (!b || b.querySelector('iframe')) return;
+    if (seen.indexOf(b.dataset.v) < 0) { seen.push(b.dataset.v); store.set('manee-watched', seen); var c = $('vcount'); var w = VIDS.filter(function (v) { return seen.indexOf(v.id) >= 0; }).length; c.textContent = T(['شاهدت ' + w + ' من ' + VIDS.length + ' مقطعًا', 'You have watched ' + w + ' of ' + VIDS.length]); }
+    b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.dataset.v + '?autoplay=1&rel=0&hl=' + MANEE.lang + '" title="video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  }
+  $('vids').addEventListener('click', play);
+  $('vweek').addEventListener('click', play);
 
   function all() { renderQ(); renderVids(); renderCards(); }
   document.addEventListener('manee:lang', all);

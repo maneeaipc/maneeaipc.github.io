@@ -3,16 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>السلامة والأمن البيولوجي | مَنيع</title>
-<meta name="theme-color" content="#0A1C36">
+<!--launch:meta-->
+<meta name="manee-key" content="biosafety/index.html">
+<style>body{visibility:hidden}</style>
+<title>للوقاية أفقٌ جديد</title>
+<meta name="description" content="كونوا جزءًا من البداية | قسم مكافحة العدوى">
 <meta property="og:type" content="website">
-<meta property="og:title" content="السلامة والأمن البيولوجي | مَنيع">
-<meta property="og:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="للوقاية أفقٌ جديد">
+<meta property="og:description" content="كونوا جزءًا من البداية | قسم مكافحة العدوى">
+<meta property="og:image" content="https://maneeaipc.github.io/assets/img/og-teaser.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="درع ذهبي بعلامة استفهام — للوقاية أفقٌ جديد">
 <meta property="og:locale" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
-<link rel="icon" href="../assets/img/manee-logo.svg" type="image/svg+xml">
+<meta name="twitter:title" content="للوقاية أفقٌ جديد">
+<meta name="twitter:description" content="كونوا جزءًا من البداية | قسم مكافحة العدوى">
+<meta name="twitter:image" content="https://maneeaipc.github.io/assets/img/og-teaser.jpg">
+<link rel="icon" href="../assets/img/teaser-icon.svg" type="image/svg+xml">
+<!--/launch:meta-->
+<meta name="theme-color" content="#0A1C36">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/manee.css"><link rel="stylesheet" href="../assets/css/pages.css"><link rel="stylesheet" href="../assets/css/chrome.css">
@@ -28,6 +39,74 @@
 .lv-detail{margin-top:14px;padding:20px 22px;border-radius:20px;background:linear-gradient(145deg,var(--navy-3),var(--navy));color:#E8EEF6;animation:up .4s var(--ease)}
 .lv-detail h3{margin:0 0 10px;color:var(--gold-2)}
 .lv-detail ul{margin:0;padding-inline-start:20px;line-height:1.9}
+.lv-detail{display:grid;grid-template-columns:1fr minmax(0,1.15fr);gap:18px;align-items:center}
+/* صورة توضيحية رسمية قابلة للتكبير (المستويات، والأمن البيولوجي، والنفايات) */
+.ofig{margin:0}
+.ofig img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;border:2px solid var(--c,var(--line));transition:transform .25s var(--ease)}
+.ofig img:hover{transform:scale(1.015)}
+.ofig img:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.ofig figcaption{margin-top:5px;font-size:.7rem;line-height:1.5;color:#9FB1C8}
+.ofig figcaption a{color:inherit;text-decoration:underline}
+.tip .ofig figcaption{color:var(--muted)}
+.tip .ofig img{height:132px;object-fit:contain;background:#DADDE2}
+.tipg{display:grid;grid-template-columns:1fr 34%;gap:14px;align-items:start}
+/* بطاقة بعرض الشبكة كاملًا (التعرض المهني): الخطوات على الجانبين والصورة في الوسط */
+.tip.wide{grid-column:1/-1;scroll-margin-top:90px}
+@media (min-width:1101px){.bx .spl-v{grid-template-columns:1fr auto 1fr}.bx .spl-v .col:first-child{grid-column:1;grid-row:1}.bx .spl-v .ph{grid-column:2;grid-row:1;width:190px}.bx .spl-v .col:last-child{grid-column:3;grid-row:1}}
+.vis figcaption a{color:inherit;text-decoration:underline}
+/* التعريف والفرق */
+.bs-def{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.bs-def>div{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.bs-def b{display:block;color:var(--navy);font-size:1rem}.bs-def b i{font-style:normal;color:var(--mint-d);font-size:.82rem;margin-inline-start:6px}
+.bs-def p{margin:4px 0 0;color:var(--muted);font-size:.86rem;line-height:1.7}
+.bs-def .bs-diff{grid-column:1/-1;margin:0;padding:10px 14px;border-radius:12px;background:#FBF7EC;border:1px solid #EADFC2;color:#6E5418;font-size:.86rem;line-height:1.7}
+/* الأقسام القابلة للطي */
+.bx{padding:0!important;border-radius:18px;background:#fff;border:1px solid var(--line);margin-bottom:12px;scroll-margin-top:90px}
+.bs-def .bs-diff b{display:inline;font-size:inherit;color:#6E5418}
+.bx.main>.bx-h{background:linear-gradient(145deg,var(--navy-3),var(--navy));border-radius:17px}
+.bx.main.open>.bx-h{border-radius:17px 17px 0 0}
+.bx-h{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px}
+[dir=rtl] .bx-h{padding:6px 6px 6px 8px}
+.bx-t{flex:1;display:flex;align-items:center;gap:12px;min-width:0;padding:8px;border:0;background:none;font:inherit;color:var(--navy);text-align:start;cursor:pointer}
+.bx-tt{display:flex;flex-direction:column;min-width:0}.bx-tt b{font-size:1rem;line-height:1.4}.bx-tt small{color:var(--muted);font-size:.78rem;line-height:1.5}
+.bx-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--mint-l);color:var(--mint-d)}.bx-ic .ic{width:21px;height:21px}
+.bx.main>.bx-h .bx-t{color:#fff}.bx.main>.bx-h .bx-tt b{font-size:1.15rem}.bx.main>.bx-h .bx-tt small{color:#B9C6D9}.bx.main>.bx-h .bx-ic{background:rgba(230,199,122,.15);color:var(--gold-2)}
+.bx-pm{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid rgba(201,161,74,.45);background:#fff;color:var(--gold);cursor:pointer;transition:.25s}
+.bx-pm svg{width:16px;height:16px}.bx-pm .v{transition:opacity .2s}
+.bx.open>.bx-h .bx-pm{background:var(--gold);border-color:var(--gold);color:var(--navy)}.bx.open>.bx-h .bx-pm .v{opacity:0}
+.bx.main>.bx-h .bx-pm{background:rgba(255,255,255,.06);color:var(--gold-2)}
+.bx-h .vbtn{flex:none}
+.bx-b{padding:4px 16px 16px;animation:up .3s var(--ease)}
+.bx.main>.bx-b{padding:12px 12px 2px;background:#F7FAF9;border-radius:0 0 17px 17px}
+.bx.sub{margin-bottom:10px}.bx.sub>.bx-b{border-top:1px solid var(--line);padding-top:12px}
+.bx-b>ul,.tipg ul{margin:0;padding-inline-start:20px;color:var(--ink);line-height:1.9;font-size:.92rem}
+.ex{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--mint-l);color:var(--navy-2);font-size:.85rem;line-height:1.7}.ex b{color:var(--mint-d)}
+.ofig.art img{background:radial-gradient(circle at 50% 40%,#16406E,#0A1C36 75%);border-color:rgba(230,199,122,.4);height:150px;object-fit:contain}
+/* زر ونافذة النهج المبني على تقييم المخاطر */
+.rba{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:10px 12px;border-radius:16px;border:1px solid rgba(201,161,74,.5);background:#FBF7EC;font:inherit;color:var(--navy);text-align:start;cursor:pointer;transition:.25s}
+.rba:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+.rba .bx-ic{background:var(--navy);color:var(--gold-2)}
+.rba-pm{margin-inline-start:auto;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--gold);color:var(--navy);font:700 1.2rem/1 inherit}
+.rba-dlg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(6,16,32,.65);backdrop-filter:blur(4px)}.rba-dlg[hidden]{display:none}
+.rba-box{position:relative;width:min(720px,100%);max-height:88vh;overflow:auto;padding:22px;border-radius:20px;background:#fff;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);animation:up .3s ease}
+.rba-box h3{margin:0 0 2px;padding-inline-end:40px;color:var(--navy);font-size:1.15rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rba-sub{margin:0 0 6px;color:var(--muted);font-size:.84rem}
+.rba-note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#FBF7EC;border:1px solid #EADFC2;color:#6E5418;font-size:.86rem;line-height:1.7}
+.rba-ref{margin:10px 0 0;font-size:.84rem}.rba-ref a{color:var(--blue);text-decoration:underline}
+.rba-box .c-x{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}.rba-box .c-x svg{width:16px;height:16px}
+@media (max-width:700px){.bs-def{grid-template-columns:1fr}.bx-tt small{display:none}.bx.main>.bx-h .bx-tt small{display:block}.bx-b{padding:4px 12px 14px}.bx.main>.bx-b{padding:10px 8px 2px}.tipg{grid-template-columns:1fr}.tipg .ofig{max-width:260px;margin-inline:auto}}
+/* دليل فرز النفايات المصوّر */
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.wt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px 9px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#F4F8FB,#fff);font:inherit;color:var(--navy);text-align:center;cursor:zoom-in;transition:.25s var(--ease)}
+.wt img{width:68px;height:68px;object-fit:contain;transition:transform .25s var(--ease)}
+.wt b{font-size:.8rem;line-height:1.35}
+.wt small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:.7rem;line-height:1.35}
+.wt small i{flex:none;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.wt:hover,.wt:focus-visible{border-color:var(--gold);box-shadow:var(--shadow);outline:none}.wt:hover img{transform:translateY(-2px) scale(1.04)}
+.wg-src{margin:8px 0 0;font-size:.72rem;color:var(--muted);line-height:1.6}.wg-src a{color:inherit;text-decoration:underline}
+@media (max-width:560px){.wg{grid-template-columns:repeat(2,1fr)}.wt img{width:60px;height:60px}.two .tip.shut .wg,.two .tip.shut .wg-src{display:none}}
+@media (max-width:700px){.lv-detail{grid-template-columns:1fr;gap:12px}.lv-detail .ofig{order:-1}}
+@media (max-width:560px){.tipg{grid-template-columns:1fr;gap:10px}.tipg .ofig{max-width:240px;margin-inline:auto}.two .tip.shut .tipg{display:none}}
 .who4{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .who4 div{padding:16px;border-radius:16px;background:var(--mint-l);border:1px solid var(--line)}
 .who4 b{color:var(--navy);display:block;margin-bottom:4px}.who4 p{margin:0;font-size:.85rem;color:var(--muted)}
@@ -40,6 +119,32 @@
 .ref-n a{color:var(--blue);text-decoration:underline}
 @media (max-width:900px){.bsl{grid-template-columns:1fr 1fr}.two,.who4{grid-template-columns:1fr}}
 @media (max-width:560px){.two .tip h3{cursor:pointer;display:flex;align-items:center;gap:8px;margin:0}.two .tip h3::after{content:"";margin-inline-start:auto;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:.25s;opacity:.6}.two .tip.shut h3::after{transform:rotate(-135deg)}.two .tip.shut ul{display:none}.two .tip ul{margin-top:10px}}
+/* بطاقات مصوّرة: كابينة السلامة والانسكاب */
+.vis{margin:12px 0 6px;padding:14px;border-radius:18px;background:linear-gradient(180deg,#F7FBFA,#fff);border:1px solid #E3EEEA}
+.vis .vi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#E6F4F0;color:#1E8C74}
+.vis .vi svg{width:24px;height:24px}
+.bsc-v{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;align-items:center}
+.bsc-v ul.lb{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.84rem;line-height:1.45;color:var(--navy);font-weight:600}
+.bsc-v ul.lb li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:999px;background:#fff;border:1px solid #E3EEEA}
+.bsc-v img{width:100%;height:auto;display:block;border-radius:12px}
+.vis .prot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding:10px;border-radius:14px;background:#EEF7F4}
+.vis .prot div{display:flex;align-items:center;gap:8px;font-size:.8rem;line-height:1.35;color:var(--navy);font-weight:600}
+.vis .prot div+div{border-inline-start:1px solid #D5E7E1;padding-inline-start:8px}
+.spl-v{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:8px;align-items:center}
+.spl-v .col:first-child{grid-column:1;grid-row:1}.spl-v .col:last-child{grid-column:1;grid-row:2}
+.spl-v .ph{grid-column:2;grid-row:1/3;justify-self:center;width:min(100%,210px);aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(from 20deg,#E6C77A,#F3DC9A,#C9A14A,#E6C77A);box-shadow:0 14px 26px -18px rgba(10,28,54,.6)}
+.spl-v .ph img{width:100%;height:100%;display:block;border-radius:50%;background:#fff}
+.spl-v .col{display:grid;gap:8px}
+.spl-v .st{position:relative;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;background:#fff;border:1px solid #E3EEEA;font-size:.8rem;line-height:1.4;color:var(--navy);font-weight:600}
+.spl-v .st .vi{width:36px;height:36px;background:#FBF5E6;color:#B8913F}
+.spl-v .st i{position:absolute;top:-8px;inset-inline-start:-6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1E8C74;color:#fff;font:700 .72rem/1 inherit;font-style:normal;box-shadow:0 0 0 3px #fff}
+.vis .notes{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:12px;padding:10px;border-radius:14px;background:#EEF7F4}
+.vis .notes div{display:flex;align-items:center;gap:8px;font-size:.78rem;line-height:1.4;color:var(--muted)}
+.vis .notes b{display:block;color:var(--navy);font-size:.84rem}
+.vis .notes div+div{border-inline-start:1px solid #D5E7E1;padding-inline-start:8px}
+.vis figcaption{margin-top:8px;font-size:.74rem;color:var(--muted);text-align:center}
+@media (max-width:1100px) and (min-width:901px){.bsc-v{grid-template-columns:1fr}.spl-v{grid-template-columns:1fr}.spl-v .ph{grid-column:1;grid-row:1;width:170px}.spl-v .col:first-child{grid-row:2}.spl-v .col:last-child{grid-row:3}}
+@media (max-width:560px){.bsc-v{grid-template-columns:1fr}.bsc-v ul.lb{grid-template-columns:1fr 1fr}.bsc-v ul.lb li{border-radius:14px;font-size:.78rem}.spl-v{grid-template-columns:1fr}.spl-v .ph{grid-column:1;grid-row:1;width:150px}.spl-v .col:first-child{grid-row:2}.spl-v .col:last-child{grid-row:3}.vis .prot{grid-template-columns:1fr}.vis .prot div+div,.vis .notes div+div{border:0;padding:0}.vis .notes{grid-template-columns:1fr}.two .tip.shut .vis{display:none}}
 .fig{margin:12px 0 4px;padding:10px;border-radius:14px;background:#fff;border:1px solid var(--line)}.fig svg{display:block;width:100%;height:auto}.fig figcaption{margin-top:6px;font-size:.76rem;color:var(--muted);text-align:center}[dir=rtl] .fig .en,[dir=ltr] .fig .ar{display:none}@media (max-width:560px){.two .tip.shut .fig{display:none}}
 </style>
 </head>
@@ -52,7 +157,7 @@
   <a class="brand" href="../"><img src="../assets/img/manee-logo.svg" alt="مَنيع"><span><b data-en="MANEEA">مَنيــع</b><small data-en="Digital Platform for IPC">المنصة الرقمية للوقاية ومكافحة العدوى</small></span></a>
   <span class="sp"></span>
   <a class="back" href="../" data-icon="arrow"><span data-en="Home">الرئيسية</span></a>
-  <a class="gov-lock" href="../department/" aria-label="تجمع جدة الصحي الأول — مختبر جدة الإقليمي"><img src="../assets/img/official/cluster-emblem.webp" alt=""><span class="gl-txt"><b>تجمع جدة الصحي الأول</b><i>Jeddah First Health Cluster</i><small>شركة الصحة القابضة</small><small>مختبر جدة الإقليمي</small></span></a>
+  <a class="gov-lock" href="../department/" aria-label="تجمع جدة الصحي الأول — مختبر جدة الإقليمي / Jeddah First Health Cluster — Jeddah Regional Laboratory"><img src="../assets/img/official/cluster-emblem.webp" alt=""><span class="gl-txt"><b data-en="Jeddah First Health Cluster">تجمع جدة الصحي الأول</b><small data-en="Health Holding Company">شركة الصحة القابضة</small><small data-en="Jeddah Regional Laboratory">مختبر جدة الإقليمي</small></span></a>
   <button class="burger" id="burger" data-icon="menu" aria-label="القائمة"></button>
 </div></header>
 <div class="drawer" id="drawer">
@@ -83,64 +188,88 @@
 </div></section>
 
 <main class="wrap page">
-  <div class="blk">
-    <h2 class="sec-t" data-en="Biosafety levels (BSL)">مستويات السلامة الحيوية</h2>
-    <p class="lead" data-en="Tap a level for its key controls (based on the CDC/NIH BMBL classification).">اضغط على المستوى لعرض أبرز ضوابطه، وفق تصنيف BMBL الصادر عن CDC وNIH.</p>
-    <div class="bsl" id="bsl"></div>
-    <div id="lvd"></div>
-    <h3 style="color:var(--navy);margin:26px 0 0;font-size:1.05rem"><span data-en="WHO risk-based approach (Laboratory Biosafety Manual, 4th ed.)">النهج المبني على تقييم المخاطر (دليل منظمة الصحة العالمية، الإصدار الرابع)</span><button class="vbtn" data-vids="labppe,gmpp3"></button></h3>
-    <div class="who4">
+  <div class="bs-def">
+    <div><b data-en="Biosafety">السلامة الحيوية <i>Biosafety</i></b><p data-en="Containment principles, technologies and practices that prevent unintentional exposure to biological agents or their accidental release.">مبادئ الاحتواء والتقنيات والممارسات التي تمنع التعرض غير المقصود للعوامل البيولوجية أو إطلاقها العرضي.</p></div>
+    <div><b data-en="Biosecurity">الأمن البيولوجي <i>Biosecurity</i></b><p data-en="Measures that prevent unauthorized access to, loss, theft, misuse, diversion or intentional release of biological materials.">تدابير تمنع الوصول غير المصرّح به إلى المواد البيولوجية أو فقدها أو سرقتها أو إساءة استخدامها أو تحويلها أو إطلاقها المتعمد.</p></div>
+    <p class="bs-diff" data-en="<b>The difference:</b> biosafety protects people and the environment from the agents; biosecurity protects the agents from people who might misuse them — and both rest on a risk assessment (WHO).">‏<b>الفرق:</b> السلامة الحيوية تحمي الناس والبيئة من العوامل البيولوجية، والأمن البيولوجي يحمي العوامل البيولوجية من سوء الاستخدام، وكلاهما يقوم على تقييم المخاطر (منظمة الصحة العالمية).</p>
+  </div>
+<section class="bx main" id="biosafety"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="biosafety-b"><span class="bx-ic" data-icon="shield"></span><span class="bx-tt"><b data-en="Biosafety">السلامة الحيوية</b><small data-en="Levels, cabinet, PPE, spills, waste, exposure">المستويات، الكابينة، المعدات، الانسكابات، النفايات، التعرض</small></span></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="biosafety-b" aria-label="السلامة الحيوية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="biosafety-b" hidden>
+<div class="bx sub" id="levels"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="levels-b"><span class="bx-ic" data-icon="chart"></span><span class="bx-tt"><b data-en="Biosafety levels & risk assessment">مستويات السلامة الحيوية وتقييم المخاطر</b><small data-en="BSL-1 to BSL-4 and the WHO approach">BSL-1 إلى BSL-4 ونهج منظمة الصحة العالمية</small></span></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="levels-b" aria-label="مستويات السلامة الحيوية وتقييم المخاطر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="levels-b" hidden>
+<p class="lead" data-en="Tap a level for its key controls (based on the CDC/NIH BMBL classification).">اضغط على المستوى لعرض أبرز ضوابطه، وفق تصنيف BMBL الصادر عن CDC وNIH.</p>
+<div class="bsl" id="bsl"></div>
+<div id="lvd"></div>
+<button type="button" class="rba" id="rbaBtn" aria-haspopup="dialog"><span class="bx-ic" data-icon="shield"></span><span class="bx-tt"><b data-en="Biosafety by risk assessment">السلامة الحيوية وفق تقييم المخاطر</b><small data-en="WHO Laboratory Biosafety Manual · 4th edition">دليل منظمة الصحة العالمية · الإصدار الرابع</small></span><span class="rba-pm" aria-hidden="true">+</span></button>
+</div></div>
+<div class="bx sub" id="bsc"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="bsc-b"><span class="bx-ic" data-icon="shield"></span><span class="bx-tt"><b data-en="Biological safety cabinet">كابينة السلامة الحيوية</b><small data-en="Airflow and safe use">تدفق الهواء والاستخدام الآمن</small></span></button><button class="vbtn" data-vids="bscPrep,bscUse"></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="bsc-b" aria-label="كابينة السلامة الحيوية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="bsc-b" hidden>
+<figure class="vis" aria-label="تدفق الهواء في كابينة السلامة الحيوية من الفئة الثانية">
+<div class="bsc-v">
+<ul class="lb"><li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M12 5v14M16 5v14"/></svg></span><span data-en="HEPA filters">فلاتر HEPA</span></li><li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 16 8-8"/></svg></span><span data-en="Front sash">الزجاج الأمامي</span></li><li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v13M3.5 14.5 6 17l2.5-2.5M12 4v13M9.5 14.5 12 17l2.5-2.5M18 4v13M15.5 14.5 18 17l2.5-2.5"/></svg></span><span data-en="Filtered air flows down onto the work">هواء نقي ينزل على منطقة العمل</span></li><li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><span data-en="Work deep inside the cabinet">اعمل في عمق الكابينة</span></li><li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A14A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V7M3.5 9.5 6 7l2.5 2.5M12 20V7M9.5 9.5 12 7l2.5 2.5M18 20V7M15.5 9.5 18 7l2.5 2.5"/></svg></span><span data-en="Inflow at the front protects the worker">هواء يدخل من الأمام ويحمي العامل</span></li></ul>
+<img src="bsc-photo.webp" alt="" width="600" height="440" loading="lazy">
+</div>
+<div class="prot"><div><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6 1.2 0 2.3.3 3.2.9"/><path d="M17 12.5 21 14v3c0 2.3-1.7 3.8-4 4.5-2.3-.7-4-2.2-4-4.5v-3Z"/></svg></span><span data-en="Protects the worker from exposure">حماية العامل من التعرض</span></div><div><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M12 13.5c1 1.2 1.5 2 1.5 2.6a1.5 1.5 0 0 1-3 0c0-.6.5-1.4 1.5-2.6Z"/></svg></span><span data-en="Protects the sample from contamination">حماية العينة من التلوث</span></div><div><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 4.5-3.4 7.6-8 9-4.6-1.4-8-4.5-8-9V6Z"/><path d="M8.5 15c0-4 3-6 7-6 0 4-2.5 6.5-6 6.5M8.5 15c1.5-1.8 3-2.8 4.5-3.5"/></svg></span><span data-en="Protects the environment from contamination">حماية البيئة من التلوث</span></div></div>
+<figcaption data-en="Class II biological safety cabinet.">كابينة السلامة الحيوية من الفئة الثانية.</figcaption></figure>
+      <ul data-en="<li>Run the cabinet before work as per the manufacturer’s instructions.</li><li>Keep front and rear grilles unobstructed.</li><li>Work well inside the cabinet, away from the front opening.</li><li>Move arms slowly to avoid disrupting the airflow.</li><li>Disinfect surfaces before and after work; check certification dates.</li>"><li>شغّل الكابينة قبل العمل حسب تعليمات المصنّع.</li><li>لا تحجب الفتحات الأمامية والخلفية.</li><li>اعمل في عمق الكابينة بعيدًا عن الفتحة الأمامية.</li><li>حرّك ذراعيك ببطء حتى لا يضطرب تدفق الهواء.</li><li>طهّر الأسطح قبل العمل وبعده، وتحقق من تاريخ المعايرة.</li></ul>
+</div></div>
+<div class="bx sub" id="ppe"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="ppe-b"><span class="bx-ic" data-icon="gloves"></span><span class="bx-tt"><b data-en="Personal protective equipment">معدات الحماية الشخصية</b><small data-en="Coat, gloves, eye and respiratory protection">المعطف والقفازات وحماية العين والتنفس</small></span></button><button class="vbtn" data-vids="labppe"></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="ppe-b" aria-label="معدات الحماية الشخصية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="ppe-b" hidden>
+<div class="tipg"><div><ul data-en="<li>Lab coat: fully fastened, worn only inside the lab — never in offices or break rooms.</li><li>Gloves: when handling specimens; change them when contaminated or torn; remove them before touching phones or door handles, then clean hands.</li><li>Eye and face protection: goggles or a face shield when splashes or spills are possible.</li><li>Respiratory protection per the risk assessment, e.g. N95 or PAPR in the TB section.</li><li>Follow the approved donning and doffing sequence; do not touch your face while doffing.</li>"><li>المعطف: مغلق بالكامل، ويُلبس داخل المختبر فقط، ولا يُخرج به إلى المكاتب أو الاستراحة.</li><li>القفازات: عند التعامل مع العينات، وتُبدّل عند تلوثها أو تلفها، وتُخلع قبل لمس الهاتف ومقابض الأبواب ثم تُطهّر اليدان.</li><li>حماية العين والوجه: نظارة أو واقي وجه عند احتمال الرذاذ أو الانسكاب.</li><li>حماية الجهاز التنفسي حسب تقييم المخاطر، مثل N95 أو PAPR في قسم الدرن.</li><li>اتبع التسلسل المعتمد للبس والخلع، ولا تلمس وجهك أثناء الخلع.</li></ul><p class="ex" data-en="<b>Example:</b> before answering the lab phone, remove your gloves and clean your hands, then put on new gloves to return to specimens."><b>مثال تطبيقي:</b> قبل الرد على هاتف المختبر: اخلع القفاز وطهّر يديك، ثم البس قفازًا جديدًا عند العودة للعينات.</p></div><figure class="ofig" data-ofig="ppe"></figure></div>
+</div></div>
+<div class="bx sub" id="spill"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="spill-b"><span class="bx-ic" data-icon="biohazard"></span><span class="bx-tt"><b data-en="Biological spills">الانسكابات البيولوجية</b><small data-en="Quick steps to contain and disinfect">خطوات سريعة للاحتواء والتطهير</small></span></button><button class="vbtn" data-vids="bscSpill"></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="spill-b" aria-label="الانسكابات البيولوجية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="spill-b" hidden>
+<figure class="vis" aria-label="خطوات التعامل مع الانسكاب البيولوجي">
+<div class="spl-v">
+<div class="col"><div class="st"><i>1</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4.5M12 17.2v.3"/></svg></span><span data-en="Alert others and clear the area.">نبّه الزملاء وأخلِ المنطقة.</span></div><div class="st"><i>2</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21v-4.5L4.5 12a1.2 1.2 0 0 1 2-1.3L8 13V5.5a1.2 1.2 0 0 1 2.4 0V11V4.2a1.2 1.2 0 0 1 2.4 0V11V5a1.2 1.2 0 0 1 2.4 0v6.5V8a1.2 1.2 0 0 1 2.4 0v7.5c0 2.8-1.8 5.5-5 5.5Z"/></svg></span><span data-en="Put on suitable PPE and get the spill kit.">البس معدات الحماية المناسبة وأحضر حقيبة الانسكاب.</span></div><div class="st"><i>3</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-4 9 4-9 4Z"/><path d="m3 13 9 4 9-4M3 17l9 4 9-4"/></svg></span><span data-en="Cover with absorbent material and apply disinfectant from the edges inward.">غطِّ الانسكاب بمادة ماصة وضع المطهر من الأطراف إلى الداخل.</span></div></div>
+<div class="ph"><img src="spill-photo.webp" alt="" width="296" height="296" loading="lazy"></div>
+<div class="col"><div class="st"><i>4</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h5l1 3v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-8Z"/><path d="M10 9V6h3l3-2M18 5h2M18 8h2M17.5 2.5l1.5-1"/><path d="M11.5 14v4M9.5 16h4"/></svg></span><span data-en="Leave for the required contact time.">اترك المطهر مدة التلامس المطلوبة.</span></div><div class="st"><i>5</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6c-2 3-4 6-4 10a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5c0-4-2-7-4-10"/><path d="M8 6h8M9.5 6 8 3h8l-1.5 3"/><circle cx="12" cy="15" r="1.2"/><path d="M12 13.8v-2.3M13.1 15.6l2 1.2M10.9 15.6l-2 1.2"/></svg></span><span data-en="Collect as biohazard waste, clean again, and report.">اجمع المخلفات كنفايات بيولوجية، ونظّف مجددًا، ثم أبلغ.</span></div></div>
+</div>
+<div class="notes"><div><span class="vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19Z" fill="#F3C94B" stroke="#12325C" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9.5v5M12 17.2v.3" stroke="#12325C" stroke-width="2" stroke-linecap="round"/></svg></span><span><b data-en="When a spill happens">عند الانسكاب</b><span data-en="Acting quickly reduces the risk of exposure and contamination.">التصرف السريع يقلل خطر التعرض والتلوث.</span></span></div><div><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 3h4M12 3v3M18.5 6.5l1.2-1.2"/></svg></span><span><b data-en="Contact time">مدة التلامس</b><span data-en="Depends on the disinfectant used.">حسب نوع المطهر المستخدم.</span></span></div></div>
+<figcaption data-en="Containing and disinfecting a biological spill.">احتواء الانسكاب البيولوجي وتطهيره.</figcaption></figure>
+</div></div>
+<div class="bx sub" id="waste"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="waste-b"><span class="bx-ic" data-icon="rounds"></span><span class="bx-tt"><b data-en="Laboratory waste">نفايات المختبر</b><small data-en="Segregation at source and container colours">الفرز من المصدر وألوان الحاويات</small></span></button><button class="vbtn" data-vids="bscDone"></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="waste-b" aria-label="نفايات المختبر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="waste-b" hidden>
+<ul data-en="<li>Segregate at source according to the facility’s colour code.</li><li>Decontaminate infectious waste (e.g. autoclave) as per policy.</li><li>Never overfill containers; seal and label them.</li><li>Document transfer to temporary storage.</li>"><li>الفرز من المصدر حسب الترميز اللوني المعتمد في المنشأة.</li><li>معالجة النفايات المعدية (مثل التعقيم بالأوتوكلاف) حسب السياسة.</li><li>عدم تعبئة الحاويات فوق الحد، وإحكام غلقها وترقيمها.</li><li>توثيق النقل إلى منطقة التخزين المؤقت.</li></ul><div class="wg" id="wg" role="list" aria-label="دليل فرز النفايات"></div><p class="wg-src" data-en="Colours per the <a href='https://www.moh.gov.sa/Ministry/Rules/Documents/GCC-Unified-System-for-medical-Waste-Management.pdf' target='_blank' rel='noopener'>GCC Unified System for Healthcare Waste Management</a> (art. 5) · Saudi MOH. Tap a type for details.">الألوان وفق <a href="https://www.moh.gov.sa/Ministry/Rules/Documents/GCC-Unified-System-for-medical-Waste-Management.pdf" target="_blank" rel="noopener">النظام الموحد لإدارة نفايات الرعاية الصحية</a> (المادة 5) · وزارة الصحة. اضغط على النوع للتفاصيل.</p>
+</div></div>
+<div class="bx sub" id="exposure"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="exposure-b"><span class="bx-ic" data-icon="hand"></span><span class="bx-tt"><b data-en="Occupational exposure & needlesticks">التعرض المهني ووخز الإبر</b><small data-en="Wash, report, assess and protect">الغسل والإبلاغ والتقييم والوقاية</small></span></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="exposure-b" aria-label="التعرض المهني ووخز الإبر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="exposure-b" hidden>
+<figure class="vis" aria-label="خطوات التعامل مع التعرض المهني ووخز الإبر">
+<div class="spl-v">
+<div class="col"><div class="st"><i>1</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.6 5 9a5 5 0 0 1-10 0c0-2.4 2-5 5-9Z"/><path d="M10 13.5a2 2 0 0 0 2 2"/></svg></span><span data-en="Wash at once: wounds and skin with soap and water; eyes or mouth with running water or saline.">اغسل فورًا: الجرح والجلد بالماء والصابون، والعين أو الفم بالماء الجاري أو المحلول الملحي.</span></div><div class="st"><i>2</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/><path d="M9.5 10.5h5"/></svg></span><span data-en="Do not squeeze the wound or apply caustic agents or strong antiseptics; then cover it.">لا تعصر الجرح ولا تضع عليه مواد كاوية أو مطهرات قوية، ثم غطِّه.</span></div><div class="st"><i>3</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span data-en="Tell your supervisor at once and file an incident report (NCER).">أبلغ مشرفك فورًا واكتب تقرير الحادثة (NCER).</span></div></div>
+<div class="ph"><img src="img/exposure-wash.webp" alt="غسل موضع الوخز بالماء والصابون" width="240" height="240" loading="lazy" tabindex="0" role="button" data-zoom="img/exposure-wash.webp" data-zart="1" data-zt="غسل موضع الإصابة فورًا|Wash the injury site at once" data-zs="مَنيـع — رسم توضيحي|MANEEA — illustration"></div>
+<div class="col"><div class="st"><i>4</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></span><span data-en="Urgent medical assessment with Infection Control: serology for you and the source patient.">تقييم طبي عاجل في قسم مكافحة العدوى: فحص مصلي لك وللمريض مصدر العينة.</span></div><div class="st"><i>5</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="m9.5 9.3 4.6 6.4"/></svg></span><span data-en="Post-exposure prophylaxis (PEP) when needed: if the source is positive for hepatitis B/C or HIV, you are referred to the infectious-diseases centre.">الوقاية بعد التعرض (PEP) عند الحاجة: إذا كان المصدر إيجابيًا للكبد B أو C أو HIV تُحوَّل لمركز الأمراض المعدية.</span></div><div class="st"><i>6</i><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><span data-en="Document and follow up: keep a copy of the report and attend the scheduled tests per the IPC plan.">التوثيق والمتابعة: احتفظ بنسخة التقرير والتزم بمواعيد الفحوص حسب خطة مكافحة العدوى.</span></div></div>
+</div>
+<div class="notes"><div><span class="vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19Z" fill="#F3C94B" stroke="#12325C" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9.5v5M12 17.2v.3" stroke="#12325C" stroke-width="2" stroke-linecap="round"/></svg></span><span><b data-en="Referral (facility policy)">التحويل (سياسة المنشأة)</b><span data-en="Only if the source is positive: the Infectious Diseases Centre at East Jeddah Hospital, within 24 hours, with the NCER report and staff ID card.">عند إيجابية المصدر فقط: مركز الأمراض المعدية بمستشفى شرق جدة خلال 24 ساعة، مع تقرير NCER وبطاقة الموظف.</span></span></div><div><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 3h4M12 3v3M18.5 6.5l1.2-1.2"/></svg></span><span><b data-en="Why early action matters">أهمية التدخل المبكر</b><span data-en="When HIV post-exposure prophylaxis is needed, start it as soon as possible — preferably within the first hours after exposure, and no later than 72 hours (CDC).">عند الحاجة إلى العلاج الوقائي من فيروس نقص المناعة البشرية (HIV)، يجب البدء به في أسرع وقت ممكن، ويفضّل خلال الساعات الأولى من التعرض، وبحد أقصى 72 ساعة (CDC).</span></span></div></div>
+<figcaption data-en="Sources: <a href='https://www.cdc.gov/niosh/healthcare/risk-factors/bloodborne-infectious-diseases.html' target='_blank' rel='noopener'>CDC/NIOSH — bloodborne infectious diseases</a> · Needle Stick Injury policy (JRL 3.42) · Regional Laboratory standards.">المصادر: <a href="https://www.cdc.gov/niosh/healthcare/risk-factors/bloodborne-infectious-diseases.html" target="_blank" rel="noopener">CDC/NIOSH — الأمراض المعدية المنقولة بالدم</a> · سياسة إصابات الوخز بالإبر (JRL 3.42) · معايير المختبر الإقليمي.</figcaption></figure>
+</div></div>
+</div></section>
+<section class="bx main" id="biosecurity"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="biosecurity-b"><span class="bx-ic" data-icon="lock"></span><span class="bx-tt"><b data-en="Biosecurity">الأمن البيولوجي</b><small data-en="Access, storage, inventory, transport, reporting">الدخول، التخزين، الحصر، النقل، الإبلاغ</small></span></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="biosecurity-b" aria-label="الأمن البيولوجي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="biosecurity-b" hidden>
+<div class="bx sub" id="access"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="access-b"><span class="bx-ic" data-icon="lock"></span><span class="bx-tt"><b data-en="Access control & authorization">التحكم في الدخول وصلاحيات الوصول</b><small data-en="Who enters, when and with what authority">من يدخل، ومتى، وبأي صلاحية</small></span></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="access-b" aria-label="التحكم في الدخول وصلاحيات الوصول"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="access-b" hidden>
+<div class="tipg"><div><ul data-en="<li>Controlled access to laboratory areas.</li><li>An up-to-date list of authorized staff for each area, with locks or electronic cards for sensitive areas.</li><li>Escort visitors and contractors and log their entry and exit.</li><li>Biohazard sign and biosafety level on doors, with the responsible person and a contact number.</li>"><li>التحكم في الدخول إلى مناطق المختبر.</li><li>قائمة مخوّلين محدّثة لكل منطقة، وأقفال أو بطاقات إلكترونية للمناطق الحساسة.</li><li>مرافقة الزوار والمقاولين وتسجيل دخولهم وخروجهم.</li><li>علامة الخطر البيولوجي ومستوى السلامة على الأبواب، مع اسم المسؤول ورقم التواصل.</li></ul><p class="ex" data-en="<b>Example:</b> a maintenance technician enters the TB room only when escorted, after the equipment is decontaminated and the supervisor informed."><b>مثال تطبيقي:</b> فني الصيانة يدخل غرفة الدرن مرافَقًا فقط، وبعد تطهير الجهاز وإبلاغ المسؤول.</p></div><figure class="ofig" data-ofig="access"></figure></div>
+</div></div>
+<div class="bx sub" id="storage"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="storage-b"><span class="bx-ic" data-icon="lock"></span><span class="bx-tt"><b data-en="Securing specimens & materials in storage">تأمين العينات والمواد البيولوجية أثناء التخزين</b><small data-en="Locked, monitored fridges and freezers">ثلاجات ومجمدات مقفلة وتحت الرقابة</small></span></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="storage-b" aria-label="تأمين العينات والمواد البيولوجية أثناء التخزين"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="storage-b" hidden>
+<div class="tipg"><div><ul data-en="<li>Keep valuable materials (isolates, cultures, agent stocks) in locked fridges or freezers inside a controlled-access area.</li><li>Limit keys and access codes to authorized staff, and change them when someone’s access ends.</li><li>Monitor temperatures and alarms, and mark storage units with the biohazard sign.</li><li>Never leave specimens or cultures unattended on benches after work.</li>"><li>حفظ المواد ذات القيمة (العزلات والمزارع ومخزون العوامل) في ثلاجات أو مجمدات مقفلة داخل منطقة محكومة الدخول.</li><li>حصر المفاتيح ورموز الدخول بالمخوّلين، وتغييرها عند انتهاء صلاحية أحدهم.</li><li>مراقبة درجة الحرارة وأجهزة الإنذار، ووضع علامة الخطر البيولوجي على وحدات التخزين.</li><li>عدم ترك العينات أو المزارع دون رقابة على البنشات بعد انتهاء العمل.</li></ul><p class="ex" data-en="<b>Example:</b> the TB isolate freezer is locked; only the section head and the biosafety officer hold the key."><b>مثال تطبيقي:</b> مجمّد عزلات الدرن مقفل، ومفتاحه مع رئيس القسم ومسؤول السلامة الحيوية فقط.</p></div><figure class="ofig" data-ofig="freezer"></figure></div>
+</div></div>
+<div class="bx sub" id="inventory"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="inventory-b"><span class="bx-ic" data-icon="checklist"></span><span class="bx-tt"><b data-en="Inventory & tracking">حصر العينات وتتبعها</b><small data-en="A record for every item from receipt to disposal">سجل لكل مادة من الاستلام حتى الإتلاف</small></span></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="inventory-b" aria-label="حصر العينات وتتبعها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="inventory-b" hidden>
+<div class="tipg"><div><ul data-en="<li>Up-to-date inventory of biological materials.</li><li>For each item: name, location (fridge, shelf, box), quantity, responsible person and date received.</li><li>A unique ID (barcode or number) links each specimen to its record from receipt to disposal.</li><li>Reconcile the record with what is actually stored, and document transfers and destruction (chain of custody).</li>"><li>جرد محدّث للمواد البيولوجية.</li><li>سجل لكل مادة: الاسم، والموقع (الثلاجة والرف والصندوق)، والكمية، والمسؤول، وتاريخ الاستلام.</li><li>تعريف فريد (باركود أو رقم) يربط العينة بسجلها من الاستلام حتى الإتلاف.</li><li>مطابقة دورية بين السجل والموجود فعليًا، وتوثيق النقل والإتلاف (سلسلة الحفظ).</li></ul><p class="ex" data-en="<b>Example:</b> when an isolate is sent to a reference lab, its release is logged and the record is reconciled after delivery is confirmed."><b>مثال تطبيقي:</b> عند إرسال عزلة إلى مختبر مرجعي يُسجَّل خروجها، ويُطابق السجل بعد تأكيد التسليم.</p></div><figure class="ofig" data-ofig="inventory"></figure></div>
+</div></div>
+<div class="bx sub" id="transport"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="transport-b"><span class="bx-ic" data-icon="rounds"></span><span class="bx-tt"><b data-en="Safe transport & triple packaging">النقل الآمن والتغليف الثلاثي</b><small data-en="Primary, secondary and outer packaging">وعاء أولي، تغليف ثانوي، صندوق خارجي</small></span></button><button class="vbtn" data-vids="pahoPack"></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="transport-b" aria-label="النقل الآمن والتغليف الثلاثي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="transport-b" hidden>
+<div class="tipg"><div><ul data-en="<li>Transport specimens in approved triple packaging.</li><li>Primary receptacle: a sealed, leak-proof tube with enough absorbent material for its entire contents.</li><li>Secondary packaging: a leak-proof bag or container that protects the primary receptacle.</li><li>Outer packaging: a rigid box with the UN3373 mark for Category B biological substances; forms go outside the secondary packaging.</li><li>Transport upright-secured and at the required temperature in dedicated carriers.</li>"><li>نقل العينات في تغليف ثلاثي معتمد.</li><li>الوعاء الأولي: أنبوب محكم مانع للتسرب، ومعه مادة ماصة تكفي لامتصاص محتواه كاملًا.</li><li>التغليف الثانوي: كيس أو حاوية مانعة للتسرب تحمي الوعاء الأولي.</li><li>التغليف الخارجي: صندوق صلب عليه علامة UN3373 للمواد البيولوجية من الفئة B، وتوضع النماذج خارج التغليف الثانوي.</li><li>النقل أفقيًا وبدرجة الحرارة المطلوبة في حافظات مخصصة.</li></ul><p class="ex" data-en="<b>Example:</b> a blood sample to a reference lab: capped tube + absorbent + sealed specimen bag + transport box marked UN3373."><b>مثال تطبيقي:</b> عينة دم إلى مختبر مرجعي: أنبوب مغلق + مادة ماصة + كيس عينات محكم + صندوق نقل بعلامة UN3373.</p></div><figure class="ofig" data-ofig="triple"></figure></div>
+</div></div>
+<div class="bx sub" id="incident"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="incident-b"><span class="bx-ic" data-icon="flag"></span><span class="bx-tt"><b data-en="Reporting loss & security incidents">الإبلاغ عن الفقدان والحوادث الأمنية</b><small data-en="Report at once — never wait">أبلغ فورًا ولا تنتظر</small></span></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="incident-b" aria-label="الإبلاغ عن الفقدان والحوادث الأمنية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="incident-b" hidden>
+<div class="tipg"><div><ul data-en="<li>Report any loss or suspicious incident immediately.</li><li>Examples: a missing specimen or isolate, an unauthorized person, a controlled-area door left open, or an inventory mismatch.</li><li>Tell your supervisor and the biosafety officer at once, and file an incident report (NCER).</li><li>The incident is investigated and corrective action taken to prevent recurrence — without blaming the reporter.</li>"><li>الإبلاغ فورًا عن أي فقدان أو حادثة مشبوهة.</li><li>أمثلة: فقدان عينة أو عزلة، دخول شخص غير مخوّل، باب منطقة محكومة متروك مفتوحًا، أو اختلاف في الجرد.</li><li>أبلغ مشرفك ومسؤول السلامة الحيوية فورًا، واكتب تقرير الحادثة (NCER).</li><li>يُحقَّق في الحادث وتُتخذ إجراءات تصحيحية لمنع تكراره، دون لوم من أبلغ.</li></ul></div><figure class="ofig" data-ofig="incident"></figure></div>
+</div></div>
+</div></section>
+  <p class="ref-n" data-en="References: <a href='https://www.who.int/publications/i/item/9789240011311' target='_blank' rel='noopener'>WHO Laboratory Biosafety Manual, 4th ed. (2020)</a> · <a href='https://www.who.int/publications/i/item/9789240095113' target='_blank' rel='noopener'>WHO Laboratory Biosecurity Guidance (2024)</a> · <a href='https://www.cdc.gov/labs/bmbl/index.html' target='_blank' rel='noopener'>CDC/NIH BMBL, 6th ed.</a> · <a href='https://cdn.who.int/media/docs/default-source/documents/emergencies/supplies/job-aid-domestic-transportation-en.pdf' target='_blank' rel='noopener'>WHO job aid: specimen packaging and transport</a> · <a href='https://www.moh.gov.sa/Ministry/Rules/Documents/GCC-Unified-System-for-medical-Waste-Management.pdf' target='_blank' rel='noopener'>Saudi MOH: GCC Unified System for Healthcare Waste</a>">المراجع: <a href="https://www.who.int/publications/i/item/9789240011311" target="_blank" rel="noopener">دليل منظمة الصحة العالمية للسلامة الحيوية في المختبرات، الإصدار الرابع (2020)</a> · <a href="https://www.who.int/publications/i/item/9789240095113" target="_blank" rel="noopener">دليل منظمة الصحة العالمية للأمن البيولوجي في المختبرات (2024)</a> · <a href="https://www.cdc.gov/labs/bmbl/index.html" target="_blank" rel="noopener">دليل BMBL الصادر عن CDC وNIH (الإصدار السادس)</a> · <a href="https://cdn.who.int/media/docs/default-source/documents/emergencies/supplies/job-aid-domestic-transportation-en.pdf" target="_blank" rel="noopener">منظمة الصحة العالمية: تغليف العينات ونقلها</a> · <a href="https://www.moh.gov.sa/Ministry/Rules/Documents/GCC-Unified-System-for-medical-Waste-Management.pdf" target="_blank" rel="noopener">وزارة الصحة: النظام الموحد لإدارة نفايات الرعاية الصحية</a></p>
+</main>
+<div class="rba-dlg" id="rbaDlg" role="dialog" aria-modal="true" aria-labelledby="rbaT" hidden><div class="rba-box">
+  <button type="button" class="c-x" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h3 id="rbaT"><span data-en="Biosafety by risk assessment">السلامة الحيوية وفق تقييم المخاطر</span><button class="vbtn" data-vids="labppe,gmpp3"></button></h3>
+  <p class="rba-sub" data-en="WHO Laboratory Biosafety Manual, 4th edition">دليل منظمة الصحة العالمية للسلامة الحيوية في المختبرات، الإصدار الرابع</p>
+  <div class="who4">
+
       <div><b data-en="Core requirements">المتطلبات الأساسية</b><p data-en="Good practice and controls sufficient for most laboratory work.">ممارسات وضوابط جيدة تكفي لأغلب أعمال المختبر.</p></div>
       <div><b data-en="Heightened control measures">ضوابط معززة</b><p data-en="Added measures when the risk assessment shows higher risk.">إجراءات إضافية عندما يُظهر تقييم المخاطر خطورة أعلى.</p></div>
       <div><b data-en="Maximum containment">الاحتواء الأقصى</b><p data-en="For the rare work with very high risk to people and community.">للأعمال النادرة ذات الخطورة العالية جدًا على الأفراد والمجتمع.</p></div>
-    </div>
   </div>
+  <p class="rba-note" data-en="<b>Note:</b> the WHO approach is not a one-to-one match with BSL-1 to BSL-4 — each task is assessed on its own risk, so work in a BSL-2 lab may need heightened control measures.">‏<b>ملاحظة:</b> نهج منظمة الصحة العالمية ليس تصنيفًا مطابقًا لمستويات BSL-1 إلى BSL-4؛ فكل عمل يُقيَّم حسب مخاطره، وقد يحتاج عمل في مختبر BSL-2 إلى ضوابط معززة.</p>
+  <p class="rba-ref"><a href="https://www.who.int/publications/i/item/9789240011311" target="_blank" rel="noopener" data-en="Open the WHO manual ↗">دليل منظمة الصحة العالمية ↗</a></p>
+</div></div>
 
-  <div class="blk two">
-    <div class="tip"><h3 data-icon="biohazard"><span data-en="Biological spill — quick steps">انسكاب بيولوجي — خطوات سريعة</span><button class="vbtn" data-vids="bscSpill"></button></h3>
-<figure class="fig"><svg viewBox="0 0 420 200" role="img" aria-labelledby="splT"><title id="splT">رسم توضيحي لتطهير الانسكاب من الأطراف إلى الداخل</title>
-<defs><marker id="ag2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#C9A14A"/></marker><pattern id="pd" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F5F1E6"/><path d="M0 8 8 0" stroke="#E3D3A8"/></pattern></defs>
-<rect x="8" y="8" width="404" height="184" rx="14" fill="#F7F9FB" stroke="#E3EAF1"/>
-<path d="M104 52c34-26 96-22 120 6 22 26 14 66-18 82-40 20-104 18-128-8-20-22-6-58 26-80Z" fill="#F26B5B" opacity=".45"/>
-<rect x="104" y="64" width="106" height="72" rx="8" fill="url(#pd)" stroke="#C9A14A" stroke-dasharray="6 4" opacity=".9"/>
-<g stroke="#C9A14A" stroke-width="2.4" fill="none"><path d="M157 18v26" marker-end="url(#ag2)"/><path d="M157 182v-26" marker-end="url(#ag2)"/><path d="M48 100h32" marker-end="url(#ag2)"/><path d="M266 100h-32" marker-end="url(#ag2)"/><path d="M70 30l22 20" marker-end="url(#ag2)"/><path d="M244 30l-22 20" marker-end="url(#ag2)"/><path d="M70 170l22-20" marker-end="url(#ag2)"/><path d="M244 170l-22-20" marker-end="url(#ag2)"/></g>
-<g transform="translate(330 62)"><circle r="26" fill="#fff" stroke="#12325C" stroke-width="2"/><path d="M0-16V0l11 7" stroke="#1E8C74" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="-6" y="-34" width="12" height="6" rx="2" fill="#12325C"/></g>
-<g transform="translate(330 140)"><path d="M0-22 24 20H-24Z" fill="#E6C77A" stroke="#12325C" stroke-width="1.6" stroke-linejoin="round"/><path d="M0-8v14" stroke="#12325C" stroke-width="2.4" stroke-linecap="round"/><circle cy="13" r="1.8" fill="#12325C"/></g>
-<g font-family="IBM Plex Sans Arabic,Tahoma,sans-serif" font-size="11.5" fill="#12325C" text-anchor="middle">
-<g class="ar"><text x="157" y="194" font-size="11">المادة الماصة ثم المطهر من الأطراف إلى الداخل</text><text x="330" y="104">مدة التلامس</text><text x="330" y="182">علامة تحذير</text></g>
-<g class="en" direction="ltr"><text x="157" y="194" font-size="11">Absorbent, then disinfectant from the edges inward</text><text x="330" y="104">Contact time</text><text x="330" y="182">Warning sign</text></g>
-</g></svg>
-<figcaption data-en="Containing and disinfecting a biological spill — simplified illustration.">احتواء الانسكاب البيولوجي وتطهيره — رسم توضيحي مبسّط.</figcaption></figure>
-      <ul data-en="<li>Alert others and clear the area.</li><li>Put on suitable PPE and get the spill kit.</li><li>Cover with absorbent material and apply disinfectant from the edges inward.</li><li>Leave for the required contact time.</li><li>Collect as biohazard waste, clean again, and report.</li>"><li>نبّه الزملاء وأخلِ المنطقة.</li><li>البس معدات الحماية المناسبة وأحضر حقيبة الانسكاب.</li><li>غطِّ الانسكاب بمادة ماصة وضع المطهر من الأطراف إلى الداخل.</li><li>اترك المطهر مدة التلامس المطلوبة.</li><li>اجمع المخلفات كنفايات بيولوجية، ونظّف مجددًا، ثم أبلغ.</li></ul>
-    </div>
-    <div class="tip"><h3 data-icon="shield"><span data-en="Biological safety cabinet">كابينة السلامة الحيوية</span><button class="vbtn" data-vids="bscPrep,bscUse"></button></h3>
-<figure class="fig"><svg viewBox="0 0 420 228" role="img" aria-labelledby="bscT"><title id="bscT">رسم توضيحي لتدفق الهواء في كابينة السلامة الحيوية من الفئة الثانية</title>
-<defs><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#1E8C74"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#C9A14A"/></marker><pattern id="hp" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#9FB1C8" stroke-width="1"/></pattern></defs>
-<rect x="128" y="4" width="64" height="16" rx="3" fill="#DCE6F2" stroke="#12325C"/><path d="M160 22V2" stroke="#1E8C74" stroke-width="2" marker-end="url(#am)"/>
-<rect x="24" y="20" width="272" height="182" rx="10" fill="#F3F7FA" stroke="#12325C" stroke-width="2"/>
-<rect x="34" y="28" width="252" height="18" rx="3" fill="url(#hp)" stroke="#12325C"/>
-<rect x="44" y="54" width="232" height="104" rx="4" fill="#fff" stroke="#C3CEDA"/>
-<rect x="24" y="54" width="272" height="62" fill="rgba(127,216,195,.14)" stroke="#7FD8C3" stroke-dasharray="5 4"/>
-<g stroke="#1E8C74" stroke-width="2" fill="none"><path d="M82 52V132" marker-end="url(#am)"/><path d="M134 52V132" marker-end="url(#am)"/><path d="M186 52V132" marker-end="url(#am)"/><path d="M238 52V132" marker-end="url(#am)"/></g>
-<rect x="104" y="118" width="62" height="34" rx="5" fill="#E6C77A" opacity=".55"/><circle cx="210" cy="140" r="10" fill="#F26B5B" opacity=".55"/>
-<rect x="36" y="158" width="248" height="8" rx="2" fill="#12325C"/><path d="M40 170h240" stroke="#12325C" stroke-dasharray="3 3"/>
-<g stroke="#C9A14A" stroke-width="2.2" fill="none"><path d="M70 218C70 196 76 184 84 172" marker-end="url(#ag)"/><path d="M160 218V174" marker-end="url(#ag)"/><path d="M250 218C250 196 244 184 236 172" marker-end="url(#ag)"/></g>
-<g font-family="IBM Plex Sans Arabic,Tahoma,sans-serif" font-size="11.5" fill="#12325C">
-<g class="ar" direction="rtl" text-anchor="start"><text x="416" y="41">فلاتر HEPA</text><text x="416" y="76">الزجاج الأمامي</text><text x="416" y="104">هواء نقي ينزل على</text><text x="416" y="118">منطقة العمل</text><text x="416" y="148">اعمل في عمق الكابينة</text><text x="416" y="194">هواء يدخل من الأمام</text><text x="416" y="208">ويحمي العامل</text></g>
-<g class="en" direction="ltr" text-anchor="start"><text x="304" y="41">HEPA filters</text><text x="304" y="76">Front sash</text><text x="304" y="104">Filtered air flows</text><text x="304" y="118">down onto the work</text><text x="304" y="148">Work deep inside</text><text x="304" y="194">Inflow at the front</text><text x="304" y="208">protects the worker</text></g>
-</g><g stroke="#9FB1C8"><path d="M288 37h12"/><path d="M298 72h4"/><path d="M280 108h20"/><path d="M220 144h80"/><path d="M262 196h38"/></g></svg>
-<figcaption data-en="Class II biological safety cabinet — simplified illustration.">كابينة السلامة الحيوية من الفئة الثانية — رسم توضيحي مبسّط.</figcaption></figure>
-      <ul data-en="<li>Run the cabinet before work as per the manufacturer’s instructions.</li><li>Keep front and rear grilles unobstructed.</li><li>Work well inside the cabinet, away from the front opening.</li><li>Move arms slowly to avoid disrupting the airflow.</li><li>Disinfect surfaces before and after work; check certification dates.</li>"><li>شغّل الكابينة قبل العمل حسب تعليمات المصنّع.</li><li>لا تحجب الفتحات الأمامية والخلفية.</li><li>اعمل في عمق الكابينة بعيدًا عن الفتحة الأمامية.</li><li>حرّك ذراعيك ببطء حتى لا يضطرب تدفق الهواء.</li><li>طهّر الأسطح قبل العمل وبعده، وتحقق من تاريخ المعايرة.</li></ul>
-    </div>
-    <div class="tip"><h3 data-icon="lock"><span data-en="Biosecurity">الأمن البيولوجي</span></h3>
-      <ul data-en="<li>Controlled access to laboratory areas.</li><li>Up-to-date inventory of biological materials.</li><li>Report any loss or suspicious incident immediately.</li><li>Transport specimens in approved triple packaging.</li>"><li>التحكم في الدخول إلى مناطق المختبر.</li><li>جرد محدّث للمواد البيولوجية.</li><li>الإبلاغ فورًا عن أي فقدان أو حادثة مشبوهة.</li><li>نقل العينات في تغليف ثلاثي معتمد.</li></ul>
-    </div>
-    <div class="tip"><h3 data-icon="rounds"><span data-en="Laboratory waste">نفايات المختبر</span></h3>
-      <ul data-en="<li>Segregate at source according to the facility’s colour code.</li><li>Decontaminate infectious waste (e.g. autoclave) as per policy.</li><li>Never overfill containers; seal and label them.</li><li>Document transfer to temporary storage.</li>"><li>الفرز من المصدر حسب الترميز اللوني المعتمد في المنشأة.</li><li>معالجة النفايات المعدية (مثل التعقيم بالأوتوكلاف) حسب السياسة.</li><li>عدم تعبئة الحاويات فوق الحد، وإحكام غلقها وترقيمها.</li><li>توثيق النقل إلى منطقة التخزين المؤقت.</li></ul>
-    </div>
-  </div>
-  <p class="ref-n" data-en="References: <a href='https://www.who.int/publications/i/item/9789240011311' target='_blank' rel='noopener'>WHO Laboratory Biosafety Manual, 4th ed.</a> · CDC/NIH Biosafety in Microbiological and Biomedical Laboratories (BMBL).">المراجع: <a href="https://www.who.int/publications/i/item/9789240011311" target="_blank" rel="noopener">دليل منظمة الصحة العالمية للسلامة الحيوية في المختبرات، الإصدار الرابع</a> · دليل BMBL الصادر عن CDC وNIH.</p>
-</main>
 
 <script src="../assets/js/footer.js"></script>
 <script src="../assets/js/icons.js"></script>
@@ -162,21 +291,100 @@
     { c: '#D2463C', t: ['المستوى الرابع', 'Level 4'], s: ['عوامل خطيرة جدًا تهدد الحياة وغالبًا بلا علاج.', 'Dangerous agents with high, life-threatening risk.'],
       k: [['منشأة معزولة بالكامل.', 'Fully isolated facility.'], ['بدلات ضغط إيجابي أو كابينات من الفئة الثالثة.', 'Positive-pressure suits or Class III cabinets.'], ['إجراءات دخول وخروج صارمة.', 'Strict entry and exit procedures.']] }
   ];
+  /* الصور التوضيحية: مقتطعة من إنفوجرافيك CDC «4 Biosafety Lab Levels» (2016، ملكية عامة) دون تعديل محتواها؛ التكبير يعرض اللوحة كاملة بمفتاح الأرقام */
+  var CDC = { l: 'https://stacks.cdc.gov/view/cdc/138915', s: 'CDC — 4 Biosafety Lab Levels (ملكية عامة)|CDC — 4 Biosafety Lab Levels (public domain)' };
+  var FIG = {
+    // رسوم مَنيـع التوضيحية (أسلوب موحّد مع دليل النفايات) — المصدر «مَنيـع»، ولا تُنسب إلى CDC
+    access: { img: 'img/bs-access.webp', art: 1, t: 'موظف يفتح باب مختبر مؤمّن ببطاقة تعريف إلكترونية|A staff member opens a secured lab door with an electronic ID card' },
+    ppe: { img: 'img/bs-ppe.webp', art: 1, t: 'معطف المختبر والقفازات وحماية العين|Lab coat, gloves and eye protection' },
+    freezer: { img: 'img/bs-freezer.webp', art: 1, t: 'تخزين مقفل للمواد البيولوجية|Locked storage of biological materials' },
+    inventory: { img: 'img/bs-inventory.webp', art: 1, t: 'سجل الجرد وتعريف فريد لكل عينة|Inventory log with a unique ID per specimen' },
+    triple: { img: 'img/bs-triple.webp', art: 1, t: 'التغليف الثلاثي وعلامة UN3373|Triple packaging and the UN3373 mark' },
+    incident: { img: 'img/bs-incident.webp', art: 1, t: 'الإبلاغ الفوري عن الحوادث الأمنية|Immediate reporting of security incidents' }
+  };
+  /* دليل فرز نفايات المختبر — الألوان والحاويات وفق النظام الموحد لإدارة نفايات الرعاية الصحية بدول المجلس (المادة 5 ولائحتها)، ودليل تصنيف النفايات الطبية بوزارة الصحة */
+  var WSRC = 'https://www.moh.gov.sa/Ministry/Rules/Documents/GCC-Unified-System-for-medical-Waste-Management.pdf';
+  var WASTE = [
+    { k: 'general', c: '#1E2228', n: ['عامة (غير خطرة)', 'General (non-hazardous)'], box: ['كيس أسود', 'Black bag'],
+      ex: ['الورق والكرتون والتغليف وبقايا الطعام غير الملوثة.', 'Paper, cardboard, packaging and uncontaminated food waste.'],
+      how: ['تُجمع وتُنقل منفصلة تمامًا عن النفايات الخطرة، وتُعامل كنفايات بلدية.', 'Collected and moved fully apart from hazardous waste; handled as municipal waste.'] },
+    { k: 'infectious', c: '#F2C200', n: ['معدية', 'Infectious'], box: ['كيس أصفر', 'Yellow bag'],
+      ex: ['القفازات والشاش والمسحات وكل ما تلوّث بالدم أو سوائل الجسم.', 'Gloves, gauze, swabs and anything contaminated with blood or body fluids.'],
+      how: ['كيس أصفر عليه «نفايات طبية خطرة» وشعار الخطر البيولوجي، يُغلق عند امتلاء ثلاثة أرباعه ويُنقل لمعالجة معتمدة.', 'Yellow bag marked “hazardous medical waste” with the biohazard symbol; close at ¾ full and send for approved treatment.'] },
+    { k: 'sharps', c: '#F2C200', n: ['حادة', 'Sharps'], box: ['حاوية صفراء مقاومة للثقب', 'Yellow puncture-proof box'],
+      ex: ['الإبر والمشارط والواخزات والشرائح الزجاجية والزجاج المكسور.', 'Needles, scalpels, lancets, glass slides and broken glass.'],
+      how: ['حاوية صفراء سميكة مقاومة للثقب والتسرب عليها «نفايات حادة»؛ لا تُعاد تغطية الإبر، وتُغلق عند ثلاثة أرباعها.', 'Thick yellow puncture- and leak-proof container marked “sharps waste”; never recap needles; close at ¾ full.'] },
+    { k: 'chemical', c: '#F2C200', n: ['كيميائية', 'Chemical'], box: ['عبوة صفراء محكمة', 'Sealed yellow container'],
+      ex: ['الكواشف منتهية الصلاحية والمذيبات والصبغات ومحاليل التثبيت.', 'Expired reagents, solvents, stains and fixatives.'],
+      how: ['السائلة في عبوات صفراء محكمة مقاومة للتسرب عليها «نفايات كيماوية»، والصلبة في عبواتها ثم كيس أصفر؛ لا تُصب في المجاري.', 'Liquids in sealed, leak-proof yellow containers marked “chemical waste”; solids in their containers then a yellow bag; never pour down the drain.'] },
+    { k: 'specimens', c: '#F2C200', n: ['بقايا العينات', 'Specimen remains'], box: ['حاوية مانعة للتسرب + كيس أصفر', 'Leak-proof box + yellow bag'],
+      ex: ['أنابيب الدم وعينات البول وسوائل الجسم بعد انتهاء الفحص.', 'Blood tubes, urine and body-fluid samples after testing.'],
+      how: ['تُغلق الأنابيب وتوضع في حاوية مانعة للتسرب داخل كيس أصفر كنفايات معدية؛ أما الأنسجة وأجزاء الأعضاء ففي كيس أحمر.', 'Cap tubes and place them in a leak-proof container inside a yellow bag as infectious waste; tissues and body parts go in a red bag.'] },
+    { k: 'cultures', c: '#9FC0D6', n: ['المزارع الميكروبية', 'Microbial cultures'], box: ['كيس أوتوكلاف ثم كيس أصفر', 'Autoclave bag, then yellow bag'],
+      ex: ['أطباق المزارع ومخزون العوامل الحية (نفايات شديدة العدوى).', 'Culture plates and stocks of live agents (highly infectious waste).'],
+      how: ['تُجمع في أكياس قابلة للمعالجة وتُعقَّم بالأوتوكلاف داخل القسم أولًا، ثم توضع في كيس أصفر كنفايات معدية.', 'Collect in autoclavable bags and autoclave inside the lab first, then place in a yellow bag as infectious waste.'] }
+  ];
+  function wguide() {
+    var g = document.getElementById('wg'); if (!g) return;
+    g.innerHTML = WASTE.map(function (w) {
+      return '<button type="button" class="wt" role="listitem" data-zoom="img/waste-' + w.k + '.webp" data-zart="1" data-zt="' + w.n[0] + '|' + w.n[1] + '" data-zs="النظام الموحد لإدارة نفايات الرعاية الصحية — المادة 5|GCC Unified System for Healthcare Waste — art. 5" data-zl="' + WSRC + '">' +
+        '<img src="img/waste-' + w.k + '.webp" alt="" loading="lazy" width="240" height="240"><b>' + T(w.n) + '</b><small><i style="background:' + w.c + '"></i>' + T(w.box) + '</small></button>';
+    }).join('');
+    // تفاصيل النافذة المكبّرة: أمثلة، الحاوية، طريقة التخلص (باللغتين)
+    var L = [['أمثلة', 'Examples'], ['الحاوية', 'Container'], ['طريقة التخلص', 'Disposal']];
+    [].forEach.call(g.querySelectorAll('.wt'), function (b, i) {
+      var w = WASTE[i], det = function (j) { return [w.ex, w.box, w.how].map(function (v, r) { return '<div><b>' + L[r][j] + ':</b> ' + v[j] + '</div>'; }).join(''); };
+      b.dataset.zdAr = det(0); b.dataset.zdEn = det(1);
+    });
+  }
+  function ofig(img, full, title, c) {
+    var t = title.split('|');
+    return '<figure class="ofig"' + (c ? ' style="--c:' + c + '"' : '') + '><img src="' + img + '" alt="' + T(t) + '" loading="lazy" tabindex="0" role="button" data-zoom="' + full + '" data-zt="' + title + '" data-zs="' + CDC.s + '" data-zl="' + CDC.l + '">' +
+      '<figcaption>' + T(['المصدر: ', 'Source: ']) + '<a href="' + CDC.l + '" target="_blank" rel="noopener">CDC</a> · ' + T(['اضغط للتكبير', 'Tap to enlarge']) + '</figcaption></figure>';
+  }
   var cur = 1;
   function render() {
     document.getElementById('bsl').innerHTML = L.map(function (l, i) { return '<button class="lv' + (i === cur ? ' on' : '') + '" style="--c:' + l.c + '" data-l="' + i + '"><span class="n">BSL-' + (i + 1) + '</span><b>' + T(l.t) + '</b><p>' + T(l.s) + '</p></button>'; }).join('');
-    var l = L[cur];
-    document.getElementById('lvd').innerHTML = '<div class="lv-detail" style="border-top:4px solid ' + l.c + '"><h3>BSL-' + (cur + 1) + ' · ' + T(l.t) + '</h3><ul>' + l.k.map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>';
+    var l = L[cur], n = cur + 1;
+    document.getElementById('lvd').innerHTML = '<div class="lv-detail" style="border-top:4px solid ' + l.c + '"><div><h3>BSL-' + n + ' · ' + T(l.t) + '</h3><ul>' + l.k.map(function (k) { return '<li>' + T(k) + '</li>'; }).join('') + '</ul></div>' +
+      ofig('img/bsl' + n + '.webp', 'img/bsl' + n + '-full.webp', 'مختبر BSL-' + n + ' وتجهيزاته|BSL-' + n + ' laboratory and its equipment', l.c) + '</div>';
+    document.querySelectorAll('[data-ofig]').forEach(function (f) {
+      var d = FIG[f.dataset.ofig];
+      if (d.art) {   // رسم توضيحي: تكبير على خلفية كحلية، والمصدر «مَنيـع»
+        var t = d.t.split('|');
+        f.classList.add('art');
+        f.innerHTML = '<img src="' + d.img + '" alt="' + T(t) + '" loading="lazy" tabindex="0" role="button" data-zoom="' + d.img + '" data-zart="1" data-zt="' + d.t + '" data-zs="مَنيـع — رسم توضيحي|MANEEA — illustration"><figcaption>' + T(['رسم توضيحي · اضغط للتكبير', 'Illustration · tap to enlarge']) + '</figcaption>';
+      } else f.innerHTML = ofig(d.img, d.full, d.t).replace(/^<figure class="ofig">|<\/figure>$/g, '');
+    });
+    wguide();
   }
   document.getElementById('bsl').addEventListener('click', function (e) { var b = e.target.closest('[data-l]'); if (b) { cur = +b.dataset.l; render(); } });
   document.addEventListener('manee:lang', render); render();
 })();
 </script>
 <script>
-/* الجوال: طيّ بطاقات الإرشادات، الأولى مفتوحة */
+/* أقسام قابلة للطي (+ للتوسيع، − للطي)، مطوية افتراضيًا؛ والرابط المباشر (#exposure مثلًا) يفتح القسم وأقسامه الأم */
 (function () {
-  if (!matchMedia('(max-width:560px)').matches) return;
-  var tips = document.querySelectorAll('.two .tip'); tips.forEach(function (t, i) { if (i) t.classList.add('shut'); var h = t.querySelector('h3'); h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0'); h.setAttribute('aria-expanded', !i); h.addEventListener('click', function () { var s = t.classList.toggle('shut'); h.setAttribute('aria-expanded', !s); }); h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); } }); });
+  function set(acc, open) {
+    var b = acc.querySelector(':scope>.bx-b'); b.hidden = !open; acc.classList.toggle('open', open);
+    acc.querySelectorAll(':scope>.bx-h [aria-expanded]').forEach(function (x) { x.setAttribute('aria-expanded', open); });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.bx-t, .bx-pm'); if (!t) return;
+    var acc = t.closest('.bx'); set(acc, !acc.classList.contains('open'));
+  });
+  function fromHash() {
+    var id = location.hash.slice(1), el = id && document.getElementById(id); if (!el || !el.classList.contains('bx')) return;
+    for (var a = el; a; a = a.parentElement && a.parentElement.closest('.bx')) set(a, true);
+    setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 250);
+  }
+  addEventListener('hashchange', fromHash); fromHash();
+  /* نافذة «السلامة الحيوية وفق تقييم المخاطر» */
+  var dlg = document.getElementById('rbaDlg'), btn = document.getElementById('rbaBtn');
+  function close() { dlg.hidden = true; document.documentElement.style.overflow = ''; btn.focus(); }
+  btn.addEventListener('click', function () { dlg.hidden = false; document.documentElement.style.overflow = 'hidden'; dlg.querySelector('[data-close]').focus(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dlg.hidden && document.querySelector('.vdlg[hidden]')) close(); });
 })();
 </script>
 </body>

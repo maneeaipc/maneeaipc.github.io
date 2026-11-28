@@ -9,12 +9,15 @@
     labppe: { id: 'YFrRe16qgUE', src: 'CDC', sec: 309, t: ['لبس وخلع معدات الحماية في المختبرات السريرية', 'Donning and doffing PPE in clinical laboratories'] },
     bscPrep: { id: '3vF5ZJi462Q', src: 'CDC', sec: 356, t: ['كابينة السلامة الحيوية: التحضير قبل العمل', 'Biological safety cabinet: preparing for work'] },
     bscUse: { id: 'KSH_aaQSNyE', src: 'CDC', sec: 250, t: ['كابينة السلامة الحيوية: الاستخدام الآمن', 'Biological safety cabinet: safe use'] },
+    pahoPack: { id: 'GJK9FRT4lXM', src: 'PAHO', sec: 379, t: ['تغليف العينات ونقلها (التغليف الثلاثي)', 'Specimen packaging (triple packaging)'] },
+    bscDone: { id: 'ZrD3BPYwwG8', src: 'CDC', sec: 300, t: ['إنهاء العمل في كابينة السلامة والتخلص من النفايات', 'Completing work in a BSC and disposing of waste'] },
     bscSpill: { id: 'xaDny8vGkyg', src: 'CDC', sec: 175, t: ['تنظيف انسكاب داخل كابينة السلامة الحيوية', 'Cleaning up a spill in a biological safety cabinet'] },
-    gmpp3: { id: 'yqX8hhzX7xU', src: 'WHO', sec: 358, t: ['الممارسات المخبرية الجيدة: الأدوات الحادة', 'Good Microbiological Practices and Procedures: Sharps'] }
+    gmpp3: { id: 'yqX8hhzX7xU', src: 'WHO', sec: 358, t: ['الممارسات المخبرية الجيدة: الأدوات الحادة', 'Good Microbiological Practices and Procedures: Sharps'] },
+    m5: { id: 'Gh1M-my68lE', src: 'KSA', sec: 145, t: ['اللحظات الخمس لنظافة اليدين', 'The 5 moments of hand hygiene'] }
   };
   var mm = function (s) { return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
-  var SRC = { WHO: ['منظمة الصحة العالمية — القناة الرسمية', 'World Health Organization — official channel'], CDC: ['مراكز مكافحة الأمراض والوقاية منها (CDC) — القناة الرسمية', 'US Centers for Disease Control and Prevention (CDC) — official channel'] };
-  var SN = { WHO: ['منظمة الصحة العالمية', 'WHO'], CDC: ['CDC', 'CDC'] };
+  var SRC = { WHO: ['منظمة الصحة العالمية — القناة الرسمية', 'World Health Organization — official channel'], CDC: ['مراكز مكافحة الأمراض والوقاية منها (CDC) — القناة الرسمية', 'US Centers for Disease Control and Prevention (CDC) — official channel'], KSA: ['قناة الوقاية ومكافحة العدوى — السعودية', 'Infection Prevention and Control — KSA'], PAHO: ['منظمة الصحة للبلدان الأمريكية (المكتب الإقليمي لمنظمة الصحة العالمية) — القناة الرسمية', 'Pan American Health Organization (WHO regional office) — official channel'] };
+  var SN = { WHO: ['منظمة الصحة العالمية', 'WHO'], CDC: ['CDC', 'CDC'], KSA: ['مكافحة العدوى — السعودية', 'IPC — KSA'], PAHO: ['PAHO/WHO', 'PAHO/WHO'] };
   var T = function (p) { return (window.MANEE && MANEE.lang === 'en') ? p[1] : p[0]; };
   var css = document.createElement('style');
   css.textContent =
@@ -28,7 +31,12 @@
     '.vparts{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px}.vparts button{padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#DCE6F2;font:500 .8rem inherit;font-family:inherit;cursor:pointer}' +
     '.vparts button.on{background:#E6C77A;color:#0A1C36;border-color:#E6C77A}' +
     '.vframe{position:relative;aspect-ratio:16/9;background:#000}.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}' +
-    '.vnote{padding:10px 18px 14px;color:#9FB1C8;font-size:.78rem}';
+    '.vnote{padding:10px 18px 14px;color:#9FB1C8;font-size:.78rem}.vnote a{color:#E6C77A}' +
+    /* الصور القابلة للتكبير تستخدم نفس النافذة */
+    '.vimg{background:#fff;max-height:74vh;overflow:auto}.vimg img{display:block;width:100%;height:auto}' +
+    '[data-zoom]{cursor:zoom-in}' +
+    '.vimg.art{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#16406E,#0A1C36 75%)}.vimg.art img{width:min(300px,70vw)}' +
+    '.vdet{display:grid;gap:8px;margin-bottom:8px;color:#DCE6F2;font-size:.86rem;line-height:1.7}.vdet b{color:#E6C77A;font-weight:600}';
   document.head.appendChild(css);
   var play = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5Z"/></svg>';
   var dlg = document.createElement('div'); dlg.className = 'vdlg'; dlg.hidden = true; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
@@ -36,7 +44,7 @@
   document.body.appendChild(dlg);
   var list = [], cur = 0, last = null;
   function show(i) {
-    cur = i; var v = VIDEOS[list[i]];
+    cur = i; var v = VIDEOS[list[i]]; dlg.querySelector('#vF').className = 'vframe';
     dlg.querySelector('#vT').textContent = T(v.t) + ' · ' + mm(v.sec);
     dlg.querySelector('#vS').textContent = T(SRC[v.src] || [v.src, v.src]);
     dlg.querySelector('#vF').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&hl=' + ((window.MANEE && MANEE.lang) || 'ar') + '" title="' + T(v.t).replace(/"/g, '') + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
@@ -44,7 +52,21 @@
     dlg.querySelector('#vN').textContent = T(['المقاطع باللغة الإنجليزية، ويمكن تفعيل الترجمة من إعدادات المشغّل إن توفرت.', 'Videos are in English; enable captions in the player settings where available.']);
   }
   function open(keys, btn) { list = keys.filter(function (k) { return VIDEOS[k]; }); if (!list.length) return; last = btn; dlg.hidden = false; document.documentElement.style.overflow = 'hidden'; show(0); dlg.querySelector('.vx').focus(); }
-  function close() { dlg.hidden = true; dlg.querySelector('#vF').innerHTML = ''; document.documentElement.style.overflow = ''; if (last) last.focus(); }
+  // تكبير صورة: <img data-zoom="الصورة الكبيرة" data-zt="عنوان|Title" data-zs="المصدر|Source" data-zl="رابط المصدر">
+  function openImg(el) {
+    var sp = function (a) { a = (a || '').split('|'); return T([a[0], a[1] || a[0]]); };
+    last = el; list = []; dlg.hidden = false; document.documentElement.style.overflow = 'hidden';
+    var f = dlg.querySelector('#vF'); f.className = 'vimg' + (el.dataset.zart ? ' art' : '');
+    f.innerHTML = '<img src="' + el.dataset.zoom + '" alt="' + sp(el.dataset.zt).replace(/"/g, '') + '">';
+    dlg.querySelector('#vT').textContent = sp(el.dataset.zt);
+    dlg.querySelector('#vS').textContent = sp(el.dataset.zs);
+    dlg.querySelector('#vP').innerHTML = '';
+    // تفاصيل اختيارية تحت الصورة (data-zd-ar / data-zd-en) — نص موثوق من الصفحة نفسها
+    var det = T([el.dataset.zdAr || '', el.dataset.zdEn || '']);
+    dlg.querySelector('#vN').innerHTML = (det ? '<div class="vdet">' + det + '</div>' : '') + (el.dataset.zl ? '<a href="' + el.dataset.zl + '" target="_blank" rel="noopener">' + T(['صفحة المصدر', 'Source page']) + ' ↗</a>' : '');
+    dlg.querySelector('.vx').focus();
+  }
+  function close() { dlg.hidden = true; dlg.querySelector('#vF').innerHTML = ''; dlg.querySelector('#vF').className = 'vframe'; document.documentElement.style.overflow = ''; if (last) last.focus(); }
   function label(b) {
     var keys = b.dataset.vids.split(','), n = keys.length;
     b.type = 'button';
@@ -59,11 +81,17 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.vbtn[data-vids]');
     if (b) { e.preventDefault(); e.stopPropagation(); open(b.dataset.vids.split(','), b); return; }
+    var z = e.target.closest && e.target.closest('[data-zoom]');
+    if (z) { e.preventDefault(); e.stopPropagation(); openImg(z); return; }
     if (e.target === dlg || (e.target.closest && e.target.closest('.vx'))) { close(); return; }
     var p = e.target.closest && e.target.closest('#vP [data-p]'); if (p) show(+p.dataset.p);
   }, true);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dlg.hidden) close(); });
-  document.addEventListener('manee:lang', function () { init(); if (!dlg.hidden) show(cur); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !dlg.hidden) close();
+    var z = (e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-zoom]') && e.target;
+    if (z) { e.preventDefault(); openImg(z); }
+  });
+  document.addEventListener('manee:lang', function () { init(); if (!dlg.hidden && list.length) show(cur); });
   new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.matches && n.matches('.vbtn[data-vids]') && !n.innerHTML) label(n); n.querySelectorAll && n.querySelectorAll('.vbtn[data-vids]').forEach(function (b) { if (!b.innerHTML) label(b); }); } }); }); }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

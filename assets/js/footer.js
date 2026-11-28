@@ -19,7 +19,7 @@
       '</nav>' +
       '<form class="f-sub" id="fSub" novalidate><label for="fSubE"><span data-en="Subscribe to get everything new">سجّل بريدك ليصلك كل جديد</span></label><div class="f-sub-row"><input id="fSubE" type="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="name@example.com" dir="ltr"><input class="f-hp" id="fSubH" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit"><span data-en="Subscribe">اشترك</span></button></div><p class="f-sub-msg" id="fSubM" role="status"></p></form>' +
       '<div class="contact-ic f-contact"><a class="ci-btn" data-ci="phone" href="#" data-tip-ar="اتصال هاتفي" data-tip-en="Call us">' + ph + '</a><a class="ci-btn" data-ci="mail" href="#" data-tip-ar="البريد الإلكتروني" data-tip-en="Email us">' + ml + '</a></div>' +
-      '<p class="copy"><span data-en="© 2026 MANEEA">© 2026 مَنيـع</span><span class="f-dot">·</span><span data-en="Initiated &amp; Developed by <b>Rawan Alsufyani</b>">بمبادرة وتطوير <b>روان السفياني</b></span></p>' +
+      '<p class="copy"><span data-en="© 2026 MANEEA">© 2026 مَنيـع</span><span class="f-dot">·</span><span data-en="Concept &amp; Development: <b>Rawan Alsufyani</b>">فكرة وتطوير: <b>روان السفياني</b></span></p>' +
     '</div>';
   document.body.appendChild(f);
   // الاشتراك في النشرة
