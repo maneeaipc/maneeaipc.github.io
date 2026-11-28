@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اللحظات الخمس | مختبر مَنيع</title>
+<meta name="theme-color" content="#0A1C36">
+<meta property="og:type" content="website">
+<meta property="og:title" content="اللحظات الخمس | مختبر مَنيع">
+<meta property="og:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../../assets/img/manee-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/manee.css"><link rel="stylesheet" href="../../assets/css/pages.css"><link rel="stylesheet" href="../../assets/css/chrome.css">
+<style>
+.game{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start}
+.scn{position:relative;overflow:hidden;border-radius:22px;padding:30px;background:radial-gradient(400px 200px at 0 0,rgba(42,157,143,.3),transparent 70%),linear-gradient(145deg,var(--navy-3),var(--navy));color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.scn small{color:var(--mint-b);font-weight:600}
+.scn h2{margin:6px 0 0;font-size:clamp(1.2rem,3vw,1.6rem);line-height:1.5}
+.moments{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.mo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;border:1px solid var(--line);background:#fff;cursor:pointer;font:500 .82rem/1.4 var(--f);color:var(--navy);text-align:center;transition:.25s var(--ease)}
+.mo:hover{transform:translateY(-3px);border-color:var(--gold)}
+.mo b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold-2);font-size:.95rem}
+.mo.ok{border:2px solid var(--ok);background:#E8F7EF}.mo.no{border:2px solid var(--bad);background:#FDECEA}
+.mo[disabled]{cursor:default;transform:none}
+.next{margin-top:16px}
+.scn{padding-inline-end:190px;min-height:170px}
+.scn-ch{position:absolute;bottom:0;inset-inline-end:18px;height:158px;display:flex;align-items:flex-end;pointer-events:none}
+.scn-ch img{height:158px;width:auto;margin:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3));animation:up .45s var(--ease)}
+.scn-say{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;font:600 .86rem/1.5 var(--f);background:rgba(255,255,255,.12);color:#fff;align-self:flex-start}
+.scn-say.ok{background:#E8F7EF;color:#1E7F5C}.scn-say.no{background:#FFF6E5;color:#8E6B23}
+@media (max-width:900px){.game{grid-template-columns:1fr}}
+@media (max-width:560px){.moments{grid-template-columns:1fr 1fr}.mo{flex-direction:row;text-align:start;padding:10px}.mo:last-child{grid-column:1/-1}.scn{padding:22px;padding-inline-end:128px;min-height:150px}.scn-ch,.scn-ch img{height:120px}.scn-ch{inset-inline-end:8px}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap">
+  <div class="contact-ic"><a class="ci-btn" id="ciPhone" href="#" data-tip-ar="اتصال هاتفي" data-tip-en="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 3.8h3.1l1.6 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.6v3.1a1.8 1.8 0 0 1-1.9 1.8C9.7 18.2 5.8 14.3 5.4 7.7A1.8 1.8 0 0 1 5.2 3.8Z"/></svg></a><a class="ci-btn" id="ciMail" href="#" data-tip-ar="البريد الإلكتروني" data-tip-en="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></a></div>
+  <button class="lang" id="langBtn" data-icon="globe"><span>English</span></button>
+</div></div>
+<header class="sub-top lite"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/img/manee-logo.svg" alt="مَنيع"><span><b data-en="MANEEA Lab">مختبر مَنيـع</b><small data-en="The 5 Moments">اللحظات الخمس لنظافة الأيدي</small></span></a>
+  <span class="sp"></span>
+  <a class="back" href="../" data-icon="arrow"><span data-en="MANEEA Lab">مختبر مَنيـع</span></a>
+  <a class="gov-lock" href="../../department/" aria-label="تجمع جدة الصحي الأول — مختبر جدة الإقليمي"><img src="../../assets/img/official/cluster-emblem.webp" alt=""><span class="gl-txt"><b>تجمع جدة الصحي الأول</b><i>Jeddah First Health Cluster</i><small>شركة الصحة القابضة</small><small>مختبر جدة الإقليمي</small></span></a>
+  <button class="burger" id="burger" data-icon="menu" aria-label="القائمة"></button>
+</div></header>
+<div class="drawer" id="drawer">
+  <nav class="drawer-in" aria-label="أقسام المنصة">
+    <button class="x" id="drawerX" data-icon="close" aria-label="إغلاق"></button>
+    <a href="../../"><span data-icon="home"></span><span data-en="Home">الرئيسية</span></a>
+    <a href="../../department/"><span data-icon="shield"></span><span data-en="About the department">عن القسم</span></a>
+    <p class="dg" data-en="Learning">التعلّم</p>
+    <a href="../../academy/"><span data-icon="academy"></span><span data-en="Academy">أكاديمية مَنيـع</span></a>
+    <a href="../../lab/" aria-current="page"><span data-icon="lab"></span><span data-en="Interactive Lab">المختبر التفاعلي</span></a>
+    <p class="dg" data-en="Knowledge & standards">المعرفة والمعايير</p>
+    <a href="../../knowledge/"><span data-icon="book"></span><span data-en="Knowledge Hub">مركز المعرفة</span></a>
+    <a href="../../biosafety/"><span data-icon="biohazard"></span><span data-en="Biosafety & Biosecurity">السلامة والأمن البيولوجي</span></a>
+    <a href="../../cbahi/"><span data-icon="checklist"></span><span data-en="CBAHI Readiness">جاهزية معايير سباهي</span></a>
+    <p class="dg" data-en="Awareness & participation">التوعية والمشاركة</p>
+    <a href="../../awareness/"><span data-icon="megaphone"></span><span data-en="Health Education">التثقيف الصحي</span></a>
+    <a href="../../ambassadors/"><span data-icon="ambassadors"></span><span data-en="IPC Ambassadors">سفراء مكافحة العدوى</span></a>
+    <a href="../../innovation/"><span data-icon="bulb"></span><span data-en="Innovation">الابتكار والمبادرات</span></a>
+    <a href="../../contact/"><span data-icon="mail"></span><span data-en="Contact us">تواصل معنا</span></a>
+  </nav>
+</div>
+
+<main class="wrap page">
+  <div class="hud" style="margin-top:0">
+    <span class="pill" data-icon="target"><span id="q">1</span>/<span id="n">10</span><small data-en="scenario">موقف</small></span>
+    <span class="pill" data-icon="spark"><span id="sc">0</span><small data-en="correct">صحيحة</small></span>
+    <div class="bar"><i id="pb"></i></div>
+  </div>
+  <div class="game">
+    <div>
+      <div class="scn"><small data-en="Which hand-hygiene moment is this?">أي لحظة من لحظات نظافة الأيدي هذه؟</small><h2 id="txt"></h2><span class="scn-say" id="say"></span><div class="scn-ch" id="scnCh" aria-hidden="true"></div></div>
+      <div class="moments" id="mos"></div>
+      <div class="next row" style="justify-content:flex-start"><button class="btn btn-gold" id="nextBtn" hidden data-icon="arrow" data-icon-class="flip"><span data-en="Next">التالي</span></button></div>
+    </div>
+    <aside class="panel" aria-live="polite">
+      <h3 data-icon="hand"><span data-en="Feedback">التغذية الراجعة</span><button class="vbtn" data-vids="rub"></button></h3>
+      <div id="fb"></div>
+    </aside>
+  </div>
+  <div class="box" id="endBox" hidden style="margin-top:18px;text-align:center"></div>
+</main>
+
+<script src="../../assets/js/footer.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/ribbon.js"></script>
+<script src="../../assets/js/chars.js"></script>
+<script src="../../assets/js/site-config.js"></script>
+<script src="../../assets/js/manee.js"></script>
+<script src="../../assets/js/vidbtn.js"></script>
+<script>
+(function () {
+  var T = function (p) { return MANEE.t(p); };
+  var MOM = [
+    ['قبل لمس المريض', 'Before touching a patient'],
+    ['قبل الإجراء النظيف / المعقم', 'Before a clean/aseptic procedure'],
+    ['بعد خطر التعرض لسوائل الجسم', 'After body fluid exposure risk'],
+    ['بعد لمس المريض', 'After touching a patient'],
+    ['بعد لمس محيط المريض', 'After touching patient surroundings']
+  ];
+  var WHY = [
+    ['لحماية المريض من الميكروبات المنقولة على يديك.', 'Protects the patient from germs carried on your hands.'],
+    ['لمنع دخول الميكروبات، ومنها ميكروبات المريض نفسه، إلى جسمه.', 'Prevents germs, including the patient’s own, from entering the body.'],
+    ['لحمايتك وحماية البيئة من ميكروبات المريض.', 'Protects you and the environment from the patient’s germs.'],
+    ['لحمايتك وحماية بيئة الرعاية بعد ملامسة المريض.', 'Protects you and the care environment after patient contact.'],
+    ['حتى دون لمس المريض، فالأسطح المحيطة به ملوثة.', 'Even without touching the patient, nearby surfaces are contaminated.']
+  ];
+  var SC = [
+    [['قبل قياس ضغط الدم للمريض', 'Before measuring a patient’s blood pressure'], 0],
+    [['قبل إدخال قسطرة وريدية طرفية', 'Before inserting a peripheral IV cannula'], 1],
+    [['بعد سحب عينة دم', 'After drawing a blood sample'], 2],
+    [['بعد مساعدة المريض على الجلوس في السرير', 'After helping a patient sit up in bed'], 3],
+    [['بعد تعديل جهاز المحاليل وترتيب ملاءة السرير دون لمس المريض', 'After adjusting the infusion pump and bed linen without touching the patient'], 4],
+    [['قبل تغيير ضماد جرح', 'Before changing a wound dressing'], 1],
+    [['بعد تفريغ كيس البول', 'After emptying a urine bag'], 2],
+    [['قبل فحص صدر المريض بالسماعة', 'Before listening to a patient’s chest'], 0],
+    [['بعد لمس طاولة المريض عند مغادرة الغرفة', 'After touching the bedside table when leaving the room'], 4],
+    [['بعد مصافحة المريض', 'After shaking hands with a patient'], 3]
+  ];
+  var order, i, score, answered, picked;
+  var $ = function (id) { return document.getElementById(id); };
+  function start() {
+    order = SC.map(function (_, k) { return k; }).sort(function () { return Math.random() - .5; });
+    i = 0; score = 0; answered = false; $('endBox').hidden = true; document.querySelector('.game').hidden = false; render();
+  }
+  function render() {
+    var s = SC[order[i]];
+    $('q').textContent = i + 1; $('n').textContent = SC.length; $('sc').textContent = score;
+    $('pb').style.transform = 'scaleX(' + ((i + (answered ? 1 : 0)) / SC.length) + ')';
+    $('txt').textContent = T(s[0]);
+    $('mos').innerHTML = MOM.map(function (m, k) {
+      var cls = answered ? (k === s[1] ? ' ok' : (k === picked ? ' no' : '')) : '';
+      return '<button class="mo' + cls + '" data-k="' + k + '"' + (answered ? ' disabled' : '') + '><b>' + (k + 1) + '</b>' + T(m) + '</button>';
+    }).join('');
+    var ok = answered && picked === s[1], st = !answered ? 'ask' : (ok ? 'ok' : 'no');
+    var CH = { ask: 'bust-clipboard-notes', ok: 'bust-thumbs-up', no: 'bust-idea' }[st];
+    if (window.maneeChar && $('scnCh').dataset.c !== CH) { $('scnCh').innerHTML = maneeChar(CH, ''); $('scnCh').dataset.c = CH; }
+    $('say').className = 'scn-say' + (st === 'ask' ? '' : ' ' + st);
+    $('say').textContent = T(st === 'ask' ? ['فكّر: أين يداك الآن، ومن تحمي؟', 'Think: where are your hands, and who are you protecting?']
+      : ok ? ['أحسنت! جاوبت صح ✓', 'Well done — that’s right ✓'] : ['ليست هذه، تعلّم السبب من التغذية الراجعة', 'Not quite — learn why in the feedback']);
+    $('nextBtn').hidden = !answered;
+    if (!answered) $('fb').innerHTML = '<p class="empty">' + T(['اختر اللحظة المناسبة لترى التفسير.', 'Choose a moment to see the explanation.']) + '</p>';
+    else { var ok = picked === s[1]; $('fb').innerHTML = '<div class="fc' + (ok ? '' : ' bad') + '"><b><i>' + (ok ? '✓' : '!') + '</i>' + (ok ? T(['إجابة صحيحة', 'Correct']) : T(['الإجابة الصحيحة: اللحظة ', 'Correct answer: Moment ']) + (s[1] + 1)) + '</b><p>' + T(MOM[s[1]]) + ' — ' + T(WHY[s[1]]) + '</p></div>'; }
+  }
+  function end() {
+    var pct = Math.round(score / SC.length * 100);
+    document.querySelector('.game').hidden = true;
+    $('endBox').hidden = false;
+    $('endBox').innerHTML = (window.maneeChar ? maneeChar(pct >= 80 ? 'bust-hand-rub' : 'bust-idea', 'lg') : '') + '<h2 style="margin:0;color:var(--navy)">' + T(pct >= 80 ? ['أحسنت! يداك منيعتان', 'Well done! Fortified hands'] : ['محاولة جيدة، راجع اللحظات وأعد التحدي', 'Good try — review the moments and replay']) + '</h2><p style="font-size:2.4rem;font-weight:700;color:var(--mint-d);margin:10px 0">' + score + ' / ' + SC.length + '</p><div class="row"><button class="btn btn-gold" id="again">' + maneeIcon('replay') + '<span>' + T(['إعادة التحدي', 'Play again']) + '</span></button><a class="btn btn-line" href="../">' + T(['تجارب أخرى', 'More experiences']) + '</a></div>';
+    $('pb').style.transform = 'scaleX(1)';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('mo') && !answered) { picked = +b.dataset.k; answered = true; if (picked === SC[order[i]][1]) score++; render(); }
+    else if (b.id === 'nextBtn') { if (i < SC.length - 1) { i++; answered = false; render(); } else end(); }
+    else if (b.id === 'again') start();
+  });
+  document.addEventListener('manee:lang', function () { if ($('endBox').hidden) render(); else end(); });
+  start();
+})();
+</script>
+</body>
+</html>
