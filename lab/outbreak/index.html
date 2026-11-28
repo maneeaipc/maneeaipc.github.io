@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاكي التفشي الوبائي | مختبر مَنيع</title>
+<meta name="theme-color" content="#0A1C36">
+<meta property="og:type" content="website">
+<meta property="og:title" content="محاكي التفشي الوبائي | مختبر مَنيع">
+<meta property="og:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../../assets/img/manee-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/manee.css"><link rel="stylesheet" href="../../assets/css/pages.css"><link rel="stylesheet" href="../../assets/css/chrome.css">
+<style>
+.sim{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.arena{position:relative;border-radius:22px;overflow:hidden;background:var(--navy);border:1px solid rgba(201,161,74,.35);box-shadow:0 30px 60px -34px rgba(14,42,71,.6)}
+#arena{display:block;width:100%;height:auto}
+.iso-lbl{position:absolute;top:10px;inset-inline-start:12px;font-size:.72rem;color:#9FB0C8}
+#chart{display:block;width:100%;height:150px;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.ctl{display:grid;gap:14px}
+.ctl label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.9rem;color:var(--navy);font-weight:500}
+.ctl input[type=range]{width:100%;accent-color:var(--mint-d)}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint-d)}
+.ctl .v{color:var(--mint-d);font-weight:700}
+.ctl hr{border:0;border-top:1px solid var(--line);margin:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{flex:1;font:500 .8rem var(--f);padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--mint-l);color:var(--navy);cursor:pointer}
+.presets button:hover{border-color:var(--gold)}
+.runs{display:grid;gap:8px}
+.run{font-size:.82rem;padding:10px 12px;border-radius:12px;background:var(--mint-l);border:1px solid var(--line);color:var(--ink)}
+.run b{color:var(--navy)}
+.note{font-size:.78rem;color:var(--muted);margin:10px 0 0}
+@media (max-width:900px){.sim{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap">
+  <div class="contact-ic"><a class="ci-btn" id="ciPhone" href="#" data-tip-ar="اتصال هاتفي" data-tip-en="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 3.8h3.1l1.6 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.6v3.1a1.8 1.8 0 0 1-1.9 1.8C9.7 18.2 5.8 14.3 5.4 7.7A1.8 1.8 0 0 1 5.2 3.8Z"/></svg></a><a class="ci-btn" id="ciMail" href="#" data-tip-ar="البريد الإلكتروني" data-tip-en="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></a></div>
+  <button class="lang" id="langBtn" data-icon="globe"><span>English</span></button>
+</div></div>
+<header class="sub-top lite"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/img/manee-logo.svg" alt="مَنيع"><span><b data-en="MANEEA Lab">مختبر مَنيـع</b><small data-en="Outbreak Simulator">محاكي التفشي الوبائي</small></span></a>
+  <span class="sp"></span>
+  <a class="back" href="../" data-icon="arrow"><span data-en="MANEEA Lab">مختبر مَنيـع</span></a>
+  <a class="gov-lock" href="../../department/" aria-label="تجمع جدة الصحي الأول — مختبر جدة الإقليمي"><img src="../../assets/img/official/cluster-emblem.webp" alt=""><span class="gl-txt"><b>تجمع جدة الصحي الأول</b><i>Jeddah First Health Cluster</i><small>شركة الصحة القابضة</small><small>مختبر جدة الإقليمي</small></span></a>
+  <button class="burger" id="burger" data-icon="menu" aria-label="القائمة"></button>
+</div></header>
+<div class="drawer" id="drawer">
+  <nav class="drawer-in" aria-label="أقسام المنصة">
+    <button class="x" id="drawerX" data-icon="close" aria-label="إغلاق"></button>
+    <a href="../../"><span data-icon="home"></span><span data-en="Home">الرئيسية</span></a>
+    <a href="../../department/"><span data-icon="shield"></span><span data-en="About the department">عن القسم</span></a>
+    <p class="dg" data-en="Learning">التعلّم</p>
+    <a href="../../academy/"><span data-icon="academy"></span><span data-en="Academy">أكاديمية مَنيـع</span></a>
+    <a href="../../lab/" aria-current="page"><span data-icon="lab"></span><span data-en="Interactive Lab">المختبر التفاعلي</span></a>
+    <p class="dg" data-en="Knowledge & standards">المعرفة والمعايير</p>
+    <a href="../../knowledge/"><span data-icon="book"></span><span data-en="Knowledge Hub">مركز المعرفة</span></a>
+    <a href="../../biosafety/"><span data-icon="biohazard"></span><span data-en="Biosafety & Biosecurity">السلامة والأمن البيولوجي</span></a>
+    <a href="../../cbahi/"><span data-icon="checklist"></span><span data-en="CBAHI Readiness">جاهزية معايير سباهي</span></a>
+    <p class="dg" data-en="Awareness & participation">التوعية والمشاركة</p>
+    <a href="../../awareness/"><span data-icon="megaphone"></span><span data-en="Health Education">التثقيف الصحي</span></a>
+    <a href="../../ambassadors/"><span data-icon="ambassadors"></span><span data-en="IPC Ambassadors">سفراء مكافحة العدوى</span></a>
+    <a href="../../innovation/"><span data-icon="bulb"></span><span data-en="Innovation">الابتكار والمبادرات</span></a>
+    <a href="../../contact/"><span data-icon="mail"></span><span data-en="Contact us">تواصل معنا</span></a>
+  </nav>
+</div>
+
+<main class="wrap page">
+  <div class="hud" style="margin-top:0">
+    <span class="pill" data-icon="clock"><small data-en="Day">اليوم</small><span id="day">0</span></span>
+    <span class="pill" style="color:#2A9D8F"><small data-en="Susceptible">معرّضون</small><span id="cS">0</span></span>
+    <span class="pill" style="color:#D2463C"><small data-en="Infected">مصابون</small><span id="cI">0</span></span>
+    <span class="pill" style="color:#1F6FB2"><small data-en="Recovered">متعافون</small><span id="cR">0</span></span>
+    <span class="pill" data-icon="chart"><small data-en="Peak">الذروة</small><span id="peak">0</span></span>
+  </div>
+  <div class="sim">
+    <div>
+      <div class="arena"><canvas id="arena" width="900" height="520"></canvas><span class="iso-lbl" id="isoLbl" data-en="Isolation zone ↓">منطقة العزل ↓</span></div>
+      <canvas id="chart" width="900" height="150"></canvas>
+      <div class="legend"><span><i style="background:#2A9D8F"></i><span data-en="Susceptible">معرّضون</span></span><span><i style="background:#D2463C"></i><span data-en="Infected">مصابون</span></span><span><i style="background:#1F6FB2"></i><span data-en="Recovered">متعافون</span></span><span><i style="background:#C9A14A"></i><span data-en="Isolated">معزولون</span></span></div>
+    </div>
+    <aside class="panel ctl">
+      <h3 data-icon="shield"><span data-en="Prevention measures">إجراءات الوقاية</span></h3>
+      <div class="presets"><button data-p="none" data-en="No measures">بدون تدخلات</button><button data-p="full" data-en="Full bundle">حزمة الوقاية الكاملة</button></div>
+      <div><label><span data-en="Hand-hygiene compliance">الالتزام بنظافة الأيدي</span><span class="v"><span id="hhV">40</span>%</span></label><input type="range" id="hh" min="0" max="100" step="5" value="40"></div>
+      <label><span data-en="Correct PPE use">الاستخدام الصحيح لمعدات الحماية</span><input type="checkbox" id="ppe"></label>
+      <label><span data-en="Isolate detected cases">عزل الحالات المكتشفة</span><input type="checkbox" id="iso"></label>
+      <label><span data-en="Early warning (faster detection)">الإنذار المبكر (اكتشاف أسرع)</span><input type="checkbox" id="ew"></label>
+      <hr>
+      <div class="row" style="justify-content:stretch">
+        <button class="btn btn-gold" id="run" style="flex:1" data-icon="play"><span data-en="Run">تشغيل</span></button>
+        <button class="btn btn-line" id="reset" data-icon="replay"><span data-en="Reset">إعادة</span></button>
+      </div>
+      <h3 data-icon="chart"><span data-en="Compare runs">مقارنة المحاولات</span></h3>
+      <div class="runs" id="runs"><p class="empty" data-en="Completed runs appear here so you can compare.">ستظهر هنا نتائج كل محاولة للمقارنة.</p></div>
+      <p class="note" data-en="Illustrative educational model with virtual parameters — not a real epidemiological forecast.">نموذج تعليمي توضيحي بمعاملات افتراضية، وليس توقعًا وبائيًا حقيقيًا.</p>
+    </aside>
+  </div>
+</main>
+
+<script src="../../assets/js/footer.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/ribbon.js"></script>
+<script src="../../assets/js/site-config.js"></script>
+<script src="../../assets/js/manee.js"></script>
+<script>
+(function () {
+  var T = function (p) { return MANEE.t(p); };
+  var W = 900, H = 520, ISO_H = 70, N = 150, R = 5, FPD = 20, DUR = 12, MAXD = 100;
+  var cv = document.getElementById('arena'), ctx = cv.getContext('2d');
+  var ch = document.getElementById('chart'), cx = ch.getContext('2d');
+  var $ = function (id) { return document.getElementById(id); };
+  var A, hist, frame, day, peak, running = false, done = false, cfg, runs = [];
+  function readCfg() { return { hh: +$('hh').value, ppe: $('ppe').checked, iso: $('iso').checked, ew: $('ew').checked }; }
+  function reset() {
+    A = []; hist = []; frame = 0; day = 0; peak = 0; done = false; running = false;
+    var top = H - ISO_H - 10;
+    for (var i = 0; i < N; i++) {
+      var a = Math.random() * Math.PI * 2;
+      A.push({ x: R + Math.random() * (W - 2 * R), y: R + Math.random() * (top - 2 * R), vx: Math.cos(a) * 1.4, vy: Math.sin(a) * 1.4, s: i < 3 ? 'I' : 'S', t: 0, iso: false });
+    }
+    setRunLbl(); stats(); draw(); drawChart();
+  }
+  function step() {
+    var top = H - ISO_H - 10, c = cfg;
+    var p = 0.06 * (1 - c.hh / 100 * 0.6) * (c.ppe ? 0.55 : 1);
+    var detect = c.ew ? 2 : 5;
+    A.forEach(function (a) {
+      if (a.iso) return;
+      if (Math.random() < .02) { var ang = Math.atan2(a.vy, a.vx) + (Math.random() - .5) * 1.2; a.vx = Math.cos(ang) * 1.4; a.vy = Math.sin(ang) * 1.4; }
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < R || a.x > W - R) { a.vx *= -1; a.x = Math.max(R, Math.min(W - R, a.x)); }
+      if (a.y < R || a.y > top - R) { a.vy *= -1; a.y = Math.max(R, Math.min(top - R, a.y)); }
+    });
+    for (var i = 0; i < N; i++) {
+      var a = A[i]; if (a.s !== 'I' || a.iso) continue;
+      for (var j = 0; j < N; j++) {
+        var b = A[j]; if (b.s !== 'S') continue;
+        var dx = a.x - b.x, dy = a.y - b.y;
+        if (dx * dx + dy * dy < 196 && Math.random() < p) { b.s = 'I'; b.t = 0; }
+      }
+    }
+    A.forEach(function (a, k) {
+      if (a.s !== 'I') return;
+      a.t += 1 / FPD;
+      if (c.iso && !a.iso && a.t >= detect) { a.iso = true; a.x = 20 + (k * 37) % (W - 40); a.y = H - ISO_H / 2 + ((k * 13) % 30) - 15; }
+      if (a.t >= DUR) { a.s = 'R'; a.iso = false; a.y = Math.min(a.y, top - R); }
+    });
+    frame++;
+    if (frame % FPD === 0) { day++; var s = count(); hist.push(s); peak = Math.max(peak, s.I); stats(); drawChart(); if (s.I === 0 || day >= MAXD) finish(); }
+  }
+  function count() { var s = { S: 0, I: 0, R: 0 }; A.forEach(function (a) { s[a.s]++; }); return s; }
+  function stats() { var s = count(); $('day').textContent = day; $('cS').textContent = s.S; $('cI').textContent = s.I; $('cR').textContent = s.R; $('peak').textContent = peak; }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#0E2748'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(201,161,74,.08)';
+    for (var gx = 0; gx < W; gx += 45) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H - ISO_H - 10); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(201,161,74,.1)'; ctx.fillRect(0, H - ISO_H, W, ISO_H);
+    ctx.setLineDash([8, 6]); ctx.strokeStyle = 'rgba(230,199,122,.6)'; ctx.beginPath(); ctx.moveTo(0, H - ISO_H - 5); ctx.lineTo(W, H - ISO_H - 5); ctx.stroke(); ctx.setLineDash([]);
+    var rr = R * Math.max(1, Math.min(2.2, 520 / (cv.clientWidth || W)));
+    A.forEach(function (a) {
+      ctx.beginPath(); ctx.arc(a.x, a.y, rr, 0, 7);
+      ctx.fillStyle = a.s === 'S' ? '#7FD8C3' : a.s === 'I' ? '#FF6B5E' : '#5FB8F5'; ctx.fill();
+      if (a.s === 'I' && !a.iso) { ctx.beginPath(); ctx.arc(a.x, a.y, 14, 0, 7); ctx.strokeStyle = 'rgba(255,107,94,.25)'; ctx.stroke(); }
+      if (a.iso) { ctx.beginPath(); ctx.arc(a.x, a.y, rr + 3, 0, 7); ctx.strokeStyle = '#E6C77A'; ctx.lineWidth = 2; ctx.stroke(); ctx.lineWidth = 1; }
+    });
+  }
+  function drawChart() {
+    var w = ch.width, h = ch.height; cx.clearRect(0, 0, w, h);
+    cx.strokeStyle = '#E4EEEA'; for (var y = 0; y <= 4; y++) { cx.beginPath(); cx.moveTo(0, h * y / 4); cx.lineTo(w, h * y / 4); cx.stroke(); }
+    if (hist.length < 2) return;
+    var sx = w / Math.max(MAXD, hist.length), rtl = document.documentElement.dir === 'rtl';
+    [['S', '#2A9D8F'], ['R', '#1F6FB2'], ['I', '#D2463C']].forEach(function (k) {
+      cx.beginPath(); cx.strokeStyle = k[1]; cx.lineWidth = 3;
+      hist.forEach(function (s, d) { var x = rtl ? w - d * sx : d * sx, y = h - 6 - (s[k[0]] / N) * (h - 12); d ? cx.lineTo(x, y) : cx.moveTo(x, y); });
+      cx.stroke();
+    });
+    cx.lineWidth = 1;
+  }
+  function loop() { if (!running) return; for (var k = 0; k < 2 && running; k++) step(); draw(); requestAnimationFrame(loop); }
+  function setRunLbl() { $('run').querySelector('span').textContent = running ? T(['إيقاف مؤقت', 'Pause']) : (frame ? T(['متابعة', 'Resume']) : T(['تشغيل', 'Run'])); }
+  function finish() {
+    running = false; done = true; setRunLbl();
+    var s = count(); runs.unshift({ c: cfg, peak: peak, total: N - s.S, day: day }); runs = runs.slice(0, 4); renderRuns();
+  }
+  function cfgText(c) {
+    var m = []; m.push(T(['نظافة الأيدي ', 'HH ']) + c.hh + '%'); if (c.ppe) m.push(T(['معدات الحماية', 'PPE'])); if (c.iso) m.push(T(['العزل', 'Isolation'])); if (c.ew) m.push(T(['إنذار مبكر', 'Early warning']));
+    return m.join(' · ');
+  }
+  function renderRuns() {
+    if (!runs.length) return;
+    $('runs').innerHTML = runs.map(function (r) { return '<div class="run"><b>' + cfgText(r.c) + '</b><br>' + T(['الذروة: ', 'Peak: ']) + r.peak + ' · ' + T(['إجمالي الإصابات: ', 'Total infected: ']) + r.total + ' / ' + N + ' · ' + T(['المدة: ', 'Duration: ']) + r.day + T([' يومًا', ' days']) + '</div>'; }).join('');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'run') { if (done) reset(); if (!frame) cfg = readCfg(); running = !running; setRunLbl(); if (running) loop(); }
+    else if (b.id === 'reset') reset();
+    else if (b.dataset.p) { var f = b.dataset.p === 'full'; $('hh').value = f ? 90 : 0; $('ppe').checked = $('iso').checked = $('ew').checked = f; $('hhV').textContent = $('hh').value; reset(); }
+  });
+  ['hh', 'ppe', 'iso', 'ew'].forEach(function (id) { $(id).addEventListener('input', function () { $('hhV').textContent = $('hh').value; if (frame) reset(); }); });
+  document.addEventListener('manee:lang', function () { setRunLbl(); renderRuns(); drawChart(); });
+  reset();
+})();
+</script>
+</body>
+</html>
