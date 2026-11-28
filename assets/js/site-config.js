@@ -8,7 +8,7 @@ if (!window.MANEE_API && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) w
 
 /* صورة رئيس القسم: ضع الملف في assets/img/official/leader.jpg ثم غيّر القيمة إلى true
    (تبقى false حتى لا يطلب المتصفح ملفًا غير موجود فيظهر خطأ 404). */
-window.MANEE_LEADER_PHOTO = false;
+window.MANEE_LEADER_PHOTO = true;
 
 /* بيانات التواصل (مؤقتة — تُعدَّل هنا فقط وتتحدّث في كل الموقع).
    phone: الهاتف الثابت، ext: التحويلة (يتصل بها تلقائيًا من الجوال)، mobile: الجوال، email: البريد. */
