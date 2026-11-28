@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصفحة غير موجودة | مَنيع</title>
+<meta name="theme-color" content="#0A1C36">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1C36;--navy-3:#123A6B;--gold:#C9A14A;--gold-2:#E6C77A;--gold-3:#F3DC9A}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;color:#fff;background:radial-gradient(circle at 70% 20%,#183F72 0,transparent 55%),linear-gradient(135deg,var(--navy),var(--navy-3));text-align:center}
+.box{max-width:520px}
+svg{width:96px;height:112px;margin-bottom:10px}
+.code{font:700 clamp(4.5rem,16vw,7rem)/1 Amiri,serif;background:linear-gradient(180deg,var(--gold-3),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em 0 .25em}
+h1{margin:0 0 10px;font-size:1.4rem}
+p{margin:0 0 26px;color:#B9C6D9;line-height:1.8}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+a{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;font-weight:600;text-decoration:none;transition:.25s}
+.p{background:linear-gradient(135deg,var(--gold-3),var(--gold));color:var(--navy)}.p:hover{transform:translateY(-2px)}
+.s{border:1px solid rgba(230,199,122,.5);color:var(--gold-2)}.s:hover{background:rgba(201,161,74,.15)}
+</style>
+</head>
+<body>
+<main class="box">
+  <svg viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DC9A"/><stop offset="1" stop-color="#C9A14A"/></linearGradient></defs><path d="M60 6 108 22v42c0 34-22 58-48 70C34 122 12 98 12 64V22Z" fill="none" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/><g fill="none" stroke="#5FB8F5" stroke-width="2.4" stroke-linejoin="round"><path d="M60 42 82 55v26L60 94 38 81V55Z"/><path d="M60 68V42M60 68 82 81M60 68 38 81" stroke="#E6C77A" stroke-width="2"/></g><g fill="#E6C77A"><circle cx="60" cy="68" r="7"/></g></svg>
+  <div class="code">٤٠٤</div>
+  <h1 id="t">الصفحة غير موجودة</h1>
+  <p id="d">ربما تغيّر الرابط أو نُقلت الصفحة. ابدأ من الرئيسية أو جرّب المختبر التفاعلي.</p>
+  <div class="btns"><a class="p" id="home" href="/">الصفحة الرئيسية</a><a class="s" id="lab" href="/lab/">المختبر التفاعلي</a></div>
+</main>
+<script>
+(function () {
+  // على GitHub Pages (موقع مشروع) يكون أول جزء من المسار هو اسم المستودع
+  var seg = location.pathname.split('/')[1];
+  var base = /github\.io$/.test(location.hostname) && seg ? '/' + seg + '/' : '/';
+  document.getElementById('home').href = base; document.getElementById('lab').href = base + 'lab/';
+  var en = false; try { en = localStorage.getItem('manee-lang') === 'en'; } catch (e) {}
+  if (en) {
+    document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; document.title = 'Page not found | MANEEA';
+    document.getElementById('t').textContent = 'Page not found';
+    document.getElementById('d').textContent = 'The link may have changed or the page has moved. Start from home or try the interactive lab.';
+    document.getElementById('home').textContent = 'Home'; document.getElementById('lab').textContent = 'Interactive lab';
+  }
+})();
+</script>
+</body>
+</html>
