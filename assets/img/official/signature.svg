@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" role="img" aria-label="توقيع">
+  <!-- نموذج «الفخم الرسمي» -->
+  <defs>
+    <linearGradient id="taper" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="330" y2="0">
+      <stop offset="0" stop-color="#16266E" stop-opacity=".12"/>
+      <stop offset=".2" stop-color="#16266E"/>
+      <stop offset=".8" stop-color="#16266E"/>
+      <stop offset="1" stop-color="#16266E" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <style>
+    path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .w{stroke:#16266E;stroke-width:2.7}
+    .u{stroke:url(#taper);stroke-width:1.6}
+    .f{stroke:#16266E;stroke-width:1.3;opacity:.75}
+    .f2{stroke:#16266E;stroke-width:.9;opacity:.5}
+    .w,.u,.f,.f2{stroke-dasharray:1200;stroke-dashoffset:1200;animation:d 2.4s .2s cubic-bezier(.45,.05,.2,1) forwards}
+    .u{animation-delay:1.9s;animation-duration:1.1s}
+    .f,.f2{animation-delay:2.2s;animation-duration:.9s}
+    @keyframes d{to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){.w,.u,.f,.f2{animation:none;stroke-dashoffset:0}}
+  </style>
+  <g transform="translate(40 0) skewX(-16)">
+    <path class="w" d="M6 124C30 100 52 64 70 22C73 46 76 68 80 88C88 64 95 44 102 28C101 52 102 70 106 86C110 72 114 64 119 62C118 74 120 84 127 84C135 84 139 72 141 62C141 74 143 82 150 84C166 86 182 74 196 66C206 58 220 60 220 72C220 84 206 90 198 84C190 78 196 62 210 62C216 62 220 64 222 66C222 96 218 118 210 132C200 146 174 142 184 128C198 110 262 112 314 88"/>
+    <path class="u" d="M18 128C90 118 150 116 196 116"/>
+    <path class="f" d="M98 106 176 93"/>
+    <path class="f2" d="M108 113 192 98"/>
+  </g>
+</svg>

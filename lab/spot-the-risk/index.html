@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اكتشف الخطر | مختبر مَنيع</title>
+<meta name="theme-color" content="#0A1C36">
+<meta property="og:type" content="website">
+<meta property="og:title" content="اكتشف الخطر | مختبر مَنيع">
+<meta property="og:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://maneeaipc.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../../assets/img/manee-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/manee.css"><link rel="stylesheet" href="../../assets/css/pages.css"><link rel="stylesheet" href="../../assets/css/chrome.css">
+<style>
+.stage{display:grid;grid-template-columns:1fr 330px;gap:18px;padding-bottom:40px}
+.stage .panel{max-height:640px;overflow:auto}
+.scene-box{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(14,42,71,.5);background:#EEF3F9;align-self:start}
+#scene{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation;user-select:none}
+#scene .hz,#scene .ok{cursor:pointer}
+#scene .hit{fill:transparent}
+.ring{fill:none;stroke:var(--gold);stroke-width:9;animation:ring .6s var(--ease)}
+.ring.rev{stroke:var(--bad);stroke-dasharray:8 6}
+@keyframes ring{from{r:4;opacity:0}to{opacity:1}}
+.miss{animation:missfx .9s forwards}@keyframes missfx{to{opacity:0;transform:translateY(-14px)}}
+@media (max-width:900px){.stage{grid-template-columns:1fr}.stage .panel{max-height:none}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap">
+  <div class="contact-ic"><a class="ci-btn" id="ciPhone" href="#" data-tip-ar="اتصال هاتفي" data-tip-en="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 3.8h3.1l1.6 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.6v3.1a1.8 1.8 0 0 1-1.9 1.8C9.7 18.2 5.8 14.3 5.4 7.7A1.8 1.8 0 0 1 5.2 3.8Z"/></svg></a><a class="ci-btn" id="ciMail" href="#" data-tip-ar="البريد الإلكتروني" data-tip-en="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></a></div>
+  <button class="lang" id="langBtn" data-icon="globe"><span>English</span></button>
+</div></div>
+<header class="sub-top lite"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/img/manee-logo.svg" alt="مَنيع"><span><b data-en="MANEEA Lab">مختبر مَنيـع</b><small data-en="Interactive learning · Spot the Risk">تعلّم تفاعلي · اكتشف الخطر</small></span></a>
+  <span class="sp"></span>
+  <a class="back" href="../" data-icon="arrow"><span data-en="MANEEA Lab">مختبر مَنيـع</span></a>
+  <a class="gov-lock" href="../../department/" aria-label="تجمع جدة الصحي الأول — مختبر جدة الإقليمي"><img src="../../assets/img/official/cluster-emblem.webp" alt=""><span class="gl-txt"><b>تجمع جدة الصحي الأول</b><i>Jeddah First Health Cluster</i><small>شركة الصحة القابضة</small><small>مختبر جدة الإقليمي</small></span></a>
+  <button class="burger" id="burger" data-icon="menu" aria-label="القائمة"></button>
+</div></header>
+<div class="drawer" id="drawer">
+  <nav class="drawer-in" aria-label="أقسام المنصة">
+    <button class="x" id="drawerX" data-icon="close" aria-label="إغلاق"></button>
+    <a href="../../"><span data-icon="home"></span><span data-en="Home">الرئيسية</span></a>
+    <a href="../../department/"><span data-icon="shield"></span><span data-en="About the department">عن القسم</span></a>
+    <p class="dg" data-en="Learning">التعلّم</p>
+    <a href="../../academy/"><span data-icon="academy"></span><span data-en="Academy">أكاديمية مَنيـع</span></a>
+    <a href="../../lab/" aria-current="page"><span data-icon="lab"></span><span data-en="Interactive Lab">المختبر التفاعلي</span></a>
+    <p class="dg" data-en="Knowledge & standards">المعرفة والمعايير</p>
+    <a href="../../knowledge/"><span data-icon="book"></span><span data-en="Knowledge Hub">مركز المعرفة</span></a>
+    <a href="../../biosafety/"><span data-icon="biohazard"></span><span data-en="Biosafety & Biosecurity">السلامة والأمن البيولوجي</span></a>
+    <a href="../../cbahi/"><span data-icon="checklist"></span><span data-en="CBAHI Readiness">جاهزية معايير سباهي</span></a>
+    <p class="dg" data-en="Awareness & participation">التوعية والمشاركة</p>
+    <a href="../../awareness/"><span data-icon="megaphone"></span><span data-en="Health Education">التثقيف الصحي</span></a>
+    <a href="../../ambassadors/"><span data-icon="ambassadors"></span><span data-en="IPC Ambassadors">سفراء مكافحة العدوى</span></a>
+    <a href="../../innovation/"><span data-icon="bulb"></span><span data-en="Innovation">الابتكار والمبادرات</span></a>
+    <a href="../../contact/"><span data-icon="mail"></span><span data-en="Contact us">تواصل معنا</span></a>
+  </nav>
+</div>
+
+<main class="wrap">
+  <div class="hud">
+    <span class="pill" data-icon="clock"><span id="time">90</span><small data-en="sec">ث</small></span>
+    <span class="pill" data-icon="target"><span id="found">0</span>/<span id="total">7</span><small data-en="risks">مخاطر</small></span>
+    <span class="pill" id="missPill" data-icon="close"><span id="misses">0</span><small data-en="misses">أخطاء نقر</small></span>
+    <span class="pill" data-icon="spark"><span id="pts">0</span><small data-en="pts">نقطة</small></span>
+    <div class="bar"><i id="tbar"></i></div>
+  </div>
+
+  <div class="stage">
+    <div class="scene-box">
+      <svg id="scene" viewBox="0 0 1672 941" role="img" aria-label="مختبر افتراضي">
+        <image href="lab-scene.webp" x="0" y="0" width="1672" height="941" preserveAspectRatio="xMidYMid slice"/>
+        <!-- عناصر صحيحة -->
+        <g class="ok" data-k="spillkit"><rect class="hit" x="48" y="640" width="285" height="250"/></g>
+        <g class="ok" data-k="rub"><rect class="hit" x="400" y="62" width="120" height="240"/></g>
+        <g class="ok" data-k="bsc"><rect class="hit" x="0" y="62" width="398" height="540"/></g>
+        <g class="ok" data-k="ppe"><rect class="hit" x="780" y="95" width="220" height="265"/></g>
+        <!-- الأخطاء -->
+        <g class="hz" data-k="spill"><rect class="hit" x="478" y="812" width="175" height="78"/></g>
+        <g class="hz" data-k="petri"><rect class="hit" x="595" y="728" width="240" height="118"/></g>
+        <g class="hz" data-k="tissue"><rect class="hit" x="860" y="752" width="145" height="100"/></g>
+        <g class="hz" data-k="phone"><rect class="hit" x="1058" y="752" width="180" height="96"/></g>
+        <g class="hz" data-k="cup"><rect class="hit" x="1198" y="600" width="128" height="190"/></g>
+        <g class="hz" data-k="coat"><rect class="hit" x="745" y="625" width="95" height="85"/></g>
+        <g class="hz" data-k="sharps"><rect class="hit" x="1165" y="298" width="200" height="262"/></g>
+        <g class="hz" data-k="bin"><rect class="hit" x="1365" y="392" width="268" height="345"/></g>
+        <g id="marks"></g>
+      </svg>
+
+      <!-- شاشة البداية -->
+      <div class="ov" id="ovStart">
+        <div class="ov-box">
+          <img src="../../assets/img/manee-logo.svg" alt="">
+          <h2 data-en="Spot the Risk">تحدي «اكتشف الخطر»</h2>
+          <p data-en="A virtual laboratory hides 8 infection-control and biosafety errors. Find them all before time runs out.">مختبر افتراضي يخفي 8 أخطاء في مكافحة العدوى والسلامة الحيوية. اكتشفها جميعًا قبل انتهاء الوقت.</p>
+          <ul class="rules">
+            <li data-icon="target"><span data-en="Tap any item you think is a risk">انقر على أي عنصر تعتقد أنه خطر</span></li>
+            <li data-icon="close"><span data-en="Wrong taps cost points — some items are correct practice">النقر الخاطئ يخصم نقاطًا، فبعض العناصر ممارسة صحيحة</span></li>
+            <li data-icon="book"><span data-en="Learn the correct practice behind each risk">تعلّم الممارسة الصحيحة خلف كل خطر</span></li>
+          </ul>
+          <button class="btn btn-gold" id="startBtn" data-icon="play"><span data-en="Start · 90 seconds">ابدأ · 90 ثانية</span></button>
+        </div>
+      </div>
+      <!-- شاشة النتيجة -->
+      <div class="ov" id="ovEnd" hidden>
+        <div class="ov-box">
+          <img loading="lazy" id="endChar" src="../../assets/img/characters/bust-thumbs-up.webp" alt="" hidden style="height:150px;width:auto;margin:-10px auto 4px;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))">
+          <div class="stars" id="stars"></div>
+          <div class="score" id="finalScore">0</div>
+          <h2 id="endTitle"></h2>
+          <p id="endMsg"></p>
+          <div class="row">
+            <button class="btn btn-gold" id="againBtn" data-icon="replay"><span data-en="Play again">إعادة المحاولة</span></button>
+            <button class="btn btn-ghost" id="reviewBtn" data-icon="eye"><span data-en="Review the room">مراجعة الغرفة</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel" aria-live="polite">
+      <h3 data-icon="book"><span data-en="Learning log">سجل التعلّم</span></h3>
+      <div id="log"><p class="empty" data-en="Discovered risks and their correct practice appear here.">ستظهر هنا المخاطر المكتشفة والممارسة الصحيحة لكل منها.</p></div>
+    </aside>
+  </div>
+</main>
+
+<script src="../../assets/js/footer.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/ribbon.js"></script>
+<script src="../../assets/js/chars.js"></script>
+<script src="../../assets/js/site-config.js"></script>
+<script src="../../assets/js/manee.js"></script>
+<script src="spot-the-risk.js"></script>
+</body>
+</html>
