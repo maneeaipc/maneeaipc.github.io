@@ -1,40 +1,8 @@
-/* معاينة الرئيسية — خدمات مميزة، بوابات مجمّعة، كاتالوج هادئ */
+/* معاينة الرئيسية — كاتالوج هادئ («أقسام المنصة» حُذفت وحلّت محلها «ماذا تحتاج الآن؟») */
 (function () {
   var T = function (p) { return MANEE.t(p); };
   var $ = function (id) { return document.getElementById(id); };
   var byId = {}; (window.MANEE_DATA ? MANEE_DATA.sections : []).forEach(function (s) { byId[s.id] = s; });
-  var FEAT = ['academy', 'lab', 'knowledge', 'awareness'];
-  var GROUPS = [
-    { t: ['المعرفة والمعايير', 'Knowledge & standards'], ic: 'book', ids: ['biosafety', 'cbahi'] },
-    { t: ['التوعية والمشاركة', 'Awareness & participation'], ic: 'megaphone', ids: ['ambassadors', 'innovation'] },
-    { t: ['عن القسم والتواصل', 'About & contact'], ic: 'shield', ids: ['about', 'contact'] }
-  ];
-  function pill(s) {
-    if (s.access === 'secured') return '<span class="st-pill lock">' + T(['بصلاحيات · لاحقًا', 'Authorized · later']) + '</span>';
-    if (s.status === 'live') return '<span class="st-pill live">' + T(['متاح', 'Available']) + '</span>';
-    return '<span class="st-pill soon">' + T(s.status === 'future' ? ['مستقبلًا', 'Future'] : ['قريبًا', 'Coming soon']) + '</span>';
-  }
-  function tile(s, big) {
-    var L = s[MANEE.lang], live = s.status === 'live' && s.href, tag = live ? 'a' : 'div';
-    return '<' + tag + ' class="' + (big ? 'fcard' : 'gitem') + (live ? '' : ' off') + '"' + (live ? ' href="' + s.href + '"' : '') + '>' +
-      '<span class="fi">' + maneeIcon(s.icon) + '</span><span class="ft"><b>' + L[0] + '</b><small>' + L[1] + '</small></span>' + pill(s) +
-      (big && live ? '<span class="go">' + T(['ادخل', 'Open']) + ' ←</span>' : '') + '</' + tag + '>';
-  }
-  function renderMods() {
-    if (!$('modsFeat')) return;
-    $('modsFeat').innerHTML = FEAT.map(function (id) { return byId[id] ? tile(byId[id], true) : ''; }).join('');
-    $('modsGroups').innerHTML = GROUPS.map(function (g) {
-      return '<div class="grp' + (g.sec ? ' sec' : '') + '"><h3>' + maneeIcon(g.ic) + T(g.t) + (g.sec ? '<small>' + T(['تتطلب تسجيل دخول وحماية للبيانات', 'Require sign-in and data protection']) + '</small>' : '') + '</h3><div class="glist">' + g.ids.map(function (id) { return byId[id] ? tile(byId[id], false) : ''; }).join('') + '</div></div>';
-    }).join('');
-  }
-  var more = $('moreMods');
-  var gEl = $('modsGroups'); if (gEl && more) { gEl.addEventListener('click', function (e) { if (e.target.closest('[data-hide]')) { more.click(); more.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }); }
-  if (more) more.addEventListener('click', function () {
-    var g = $('modsGroups'), open = g.hidden; g.hidden = !open; more.setAttribute('aria-expanded', open);
-    more.classList.toggle('open', open);
-    more.querySelector('span').textContent = open ? T(['إخفاء بقية الخدمات', 'Hide other services']) : T(['عرض بقية الخدمات', 'View other services']);
-  });
-
   /* ===== الكاتالوج ===== */
   var ITEMS = [
     { k: 'camp', ic: 'radar', href: 'awareness/', t: ['اليوم العالمي للسل', 'World TB Day'], d: ['حملة الاحتياطات الهوائية والكشف المبكر', 'Airborne precautions & early detection campaign'] },
@@ -83,7 +51,7 @@
     timer = setInterval(function () { if (playing && !hold && !document.hidden) go(1); }, 7000);
     addEventListener('resize', move);
   }
-  function all() { renderMods(); renderCat(); }
+  function all() { renderCat(); }
   document.addEventListener('manee:lang', all);
   document.addEventListener('DOMContentLoaded', all);
 })();
@@ -109,4 +77,23 @@
   cards[0].classList.add('on'); d.classList.add('tabbed'); d.parentNode.insertBefore(bar, d); draw();
   bar.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; cards.forEach(function (c, i) { c.classList.toggle('on', i === +b.dataset.t); c.classList.add('in'); }); draw(); });
   document.addEventListener('manee:lang', draw);
+})();
+/* تقدّمي (من هذا المتصفح فقط): مسارات الأكاديمية، والشهادات، وسلسلة سؤال اليوم، والمقاطع المشاهدة */
+(function () {
+  var el = document.getElementById('myProg'); if (!el) return;
+  var T = function (p) { return MANEE.t(p); };
+  function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function draw() {
+    var L = get('manee-learn') || {}, q = get('manee-qod') || {}, w = get('manee-watched') || [], ids = Object.keys(L);
+    var pass = ids.filter(function (k) { return L[k].pass; }).length, cert = ids.filter(function (k) { return L[k].cert; }).length;
+    if (!ids.length && !q.streak && !w.length) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = '<b>' + T(['تقدّمك:', 'Your progress:']) + '</b>' +
+      '<a href="academy/"><i>' + pass + '</i>' + T(['مسارات مكتملة', 'tracks completed']) + '</a>' +
+      (cert ? '<a href="academy/"><i>' + cert + '</i>' + T(['شهادات', 'certificates']) + '</a>' : '') +
+      '<a href="awareness/"><i>' + (q.streak || 0) + '</i>' + T(['أيام متتالية', 'day streak']) + '</a>' +
+      (w.length ? '<a href="awareness/#vids"><i>' + w.length + '</i>' + T(['مقاطع شاهدتها', 'videos watched']) + '</a>' : '') +
+      '<small>' + T(['محفوظ في هذا المتصفح فقط', 'Saved in this browser only']) + '</small>';
+  }
+  draw(); document.addEventListener('manee:lang', draw);
 })();

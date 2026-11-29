@@ -41,7 +41,7 @@
     var k = +b.dataset.k, ok = k === QS[qi][2];
     var y = new Date(today - 864e5).toISOString().slice(0, 10);
     st = { day: dayKey, pick: k, streak: ok ? ((st.lastOk === y ? st.streak || 0 : 0) + 1) : 0, lastOk: ok ? dayKey : st.lastOk };
-    store.set('manee-qod', st); renderQ();
+    store.set('manee-qod', st); renderQ(); if (window.manee_track) manee_track('qod', { ok: ok ? 1 : 0 });
   });
 
   /* ===== تقويم المناسبات ===== */
@@ -158,6 +158,7 @@
   });
   function play(e) {
     var b = e.target.closest('.vframe'); if (!b || b.querySelector('iframe')) return;
+    if (window.manee_track) manee_track('video', { id: b.dataset.v });
     if (seen.indexOf(b.dataset.v) < 0) { seen.push(b.dataset.v); store.set('manee-watched', seen); var c = $('vcount'); var w = VIDS.filter(function (v) { return seen.indexOf(v.id) >= 0; }).length; c.textContent = T(['شاهدت ' + w + ' من ' + VIDS.length + ' مقطعًا', 'You have watched ' + w + ' of ' + VIDS.length]); }
     b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.dataset.v + '?autoplay=1&rel=0&hl=' + MANEE.lang + '" title="video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
   }

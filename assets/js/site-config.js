@@ -5,6 +5,11 @@
    يبقى فارغًا حتى النشر؛ في المعاينة المحلية فقط يُستخدم خادم تجريبي على المنفذ 8813. */
 window.MANEE_API = 'https://script.google.com/macros/s/AKfycbzxikyEYusY0SKJ1OtPCnDNkUtsXMtGY8xgkBfW2gFkIiCfKPIZrimLEZpETvmyY56d/exec'; // خادم مَنيـع على maneeaipc@gmail.com (نُشر 27 نوفمبر 2026)
 if (!window.MANEE_API && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.MANEE_API = 'http://localhost:8813/exec';
+/* اختبار محلي فقط: ?mock=1 يوجّه المعاينة للخادم التجريبي (8813) بدل الخادم الحقيقي، و?mock=0 يلغيه */
+(function () {
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  try { var m = /[?&]mock=([01])/.exec(location.search); if (m) sessionStorage.setItem('manee-mock', m[1]); if (sessionStorage.getItem('manee-mock') === '1') window.MANEE_API = 'http://localhost:8813/exec'; } catch (e) {}
+})();
 
 /* صورة رئيس القسم: ضع الملف في assets/img/official/leader.jpg ثم غيّر القيمة إلى true
    (تبقى false حتى لا يطلب المتصفح ملفًا غير موجود فيظهر خطأ 404). */
@@ -16,8 +21,11 @@ window.MANEE_CONTACT = {
   phone: '012 698 9115',
   ext: '5555',
   mobile: '050 605 0808',
-  email: 'maneeaipc@gmail.com'
+  email: 'maneeaipc@gmail.com',
+  whatsapp: '966506050808'   // رقم واتساب دولي بلا + (يفتح wa.me في نافذة جديدة)
 };
+/* الإعدادات المركزية للانتقال الرسمي لاحقًا: النطاق ووضع البيانات (demo = تجريبي يمكن تصفيره، live = فعلي) */
+window.MANEE_SITE = { origin: 'https://maneeaipc.github.io/', env: 'demo' };
 /* روابط الاتصال: رقم سعودي دولي، والتحويلة بعد فاصلة (انتظار قصير ثم الطلب تلقائيًا) */
 window.MANEE_TEL = function (num, ext) {
   var d = String(num || '').replace(/[^\d+]/g, ''); if (!d) return '';
@@ -29,7 +37,7 @@ window.MANEE_TEL = function (num, ext) {
   var C = window.MANEE_CONTACT || {};
   function setup() {
     var lang = (window.MANEE && MANEE.lang) || 'ar';
-    [['#ciPhone,[data-ci="phone"]', MANEE_TEL(C.phone, C.ext) || MANEE_TEL(C.mobile)], ['#ciMail,[data-ci="mail"]', C.email ? 'mailto:' + C.email : '']].forEach(function (p) {
+    [['#ciPhone,[data-ci="phone"]', MANEE_TEL(C.phone, C.ext) || MANEE_TEL(C.mobile)], ['#ciMail,[data-ci="mail"]', C.email ? 'mailto:' + C.email : ''], ['[data-ci="wa"]', C.whatsapp ? 'https://wa.me/' + String(C.whatsapp).replace(/\D/g, '') : '']].forEach(function (p) {
       document.querySelectorAll(p[0]).forEach(function (a) {
       var tip = a.getAttribute('data-tip-' + lang) || a.getAttribute('data-tip-ar');
       if (!tip) { if (p[1]) a.href = p[1]; return; } // بطاقات الصفحة (لها نصها الظاهر) تأخذ الرابط فقط

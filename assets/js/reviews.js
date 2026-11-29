@@ -77,6 +77,7 @@
       .then(function (r) {
         if (r && r.ok) {
           store.set(LAST, String(Date.now()));
+          if (window.manee_track) manee_track('review', { s: picked }); // يُربط التقييم بلوحة قياس الأثر (عدد النجوم فقط)
           form.reset(); picked = 0; paint(0); form.hidden = true; $('rvDone').hidden = false;
           return;
         }

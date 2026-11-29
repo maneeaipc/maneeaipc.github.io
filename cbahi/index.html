@@ -38,6 +38,7 @@
 .cb-q{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:8px;overflow:hidden}
 .cb-q summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:600;color:var(--navy);display:flex;justify-content:space-between;gap:12px;align-items:center}
 .cb-q summary::-webkit-details-marker{display:none}
+.cb-see{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.cb-see a{padding:4px 10px;border-radius:99px;background:var(--mint-l);border:1px solid var(--line);color:var(--mint-d);font-size:.8rem;font-weight:600;text-decoration:none}.cb-see a:hover{border-color:var(--gold)}
 .cb-q summary::after{content:"+";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mint-l);color:var(--mint-d);font-weight:700}
 .cb-q[open] summary::after{content:"−"}
 .cb-q .ans{padding:0 18px 16px;color:var(--ink);line-height:1.95;white-space:pre-line}
@@ -101,7 +102,7 @@
 </head>
 <body>
 <div class="strip"><div class="wrap">
-  <div class="contact-ic"><a class="ci-btn" id="ciPhone" href="#" data-tip-ar="اتصال هاتفي" data-tip-en="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 3.8h3.1l1.6 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.6v3.1a1.8 1.8 0 0 1-1.9 1.8C9.7 18.2 5.8 14.3 5.4 7.7A1.8 1.8 0 0 1 5.2 3.8Z"/></svg></a><a class="ci-btn" id="ciMail" href="#" data-tip-ar="البريد الإلكتروني" data-tip-en="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></a></div>
+  <div class="tb-tools" id="tbTools"><button type="button" class="tb-btn" id="tbSearch" aria-label="بحث في المنصة" data-tip="بحث|Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="tb-btn" id="tbNews" aria-label="المستجدات" aria-haspopup="true" aria-expanded="false" data-tip="المستجدات|Updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><i class="tb-dot" hidden></i></button></div>
   <button class="lang" id="langBtn" data-icon="globe"><span>English</span></button>
 </div></div>
 <header class="sub-top lite"><div class="wrap">
@@ -116,11 +117,11 @@
     <button class="x" id="drawerX" data-icon="close" aria-label="إغلاق"></button>
     <a href="../"><span data-icon="home"></span><span data-en="Home">الرئيسية</span></a>
     <a href="../department/"><span data-icon="shield"></span><span data-en="About the department">عن القسم</span></a>
-    <p class="dg" data-en="Learning">التعلّم</p>
+    <p class="dg" data-en="Learning &amp; practice">التعلّم والتطبيق</p>
     <a href="../academy/"><span data-icon="academy"></span><span data-en="Academy">أكاديمية مَنيـع</span></a>
     <a href="../lab/"><span data-icon="lab"></span><span data-en="Interactive Lab">المختبر التفاعلي</span></a>
-    <p class="dg" data-en="Knowledge & standards">المعرفة والمعايير</p>
-    <a href="../knowledge/"><span data-icon="book"></span><span data-en="Knowledge Hub">مركز المعرفة</span></a>
+    <p class="dg" data-en="Knowledge & practice">المعرفة والممارسة</p>
+    <a href="../knowledge/"><span data-icon="book"></span><span data-en="Policies & References Hub">مركز السياسات والمراجع</span></a>
     <a href="../biosafety/"><span data-icon="biohazard"></span><span data-en="Biosafety & Biosecurity">السلامة والأمن البيولوجي</span></a>
     <a href="../cbahi/" aria-current="page"><span data-icon="checklist"></span><span data-en="CBAHI Readiness">جاهزية معايير سباهي</span></a>
     <p class="dg" data-en="Awareness & participation">التوعية والمشاركة</p>
@@ -175,7 +176,7 @@
     <div class="std-grid" id="stdList"></div>
     <div class="std-flow">
       <div class="std-box"><h3 data-icon="biohazard"><span data-en="Spill inside a centrifuge — 11 steps">انسكاب داخل جهاز الطرد المركزي — 11 خطوة</span></h3><ol id="stdCf"></ol></div>
-      <div class="std-box nsi"><h3 data-icon="shield"><span data-en="After a needle stick: when to refer">بعد الوخز: متى يكون التحويل؟</span></h3><ul id="stdNsi"></ul><p class="std-note" data-en="Immediate steps (wash, report, serology) are in the Q&amp;A and the needle-stick policy in the Knowledge Hub.">الخطوات الفورية (الغسل والإبلاغ والفحص المصلي) في «سؤال وجواب» وفي سياسة الوخز بمركز المعرفة.</p></div>
+      <div class="std-box nsi"><h3 data-icon="shield"><span data-en="After a needle stick: when to refer">بعد الوخز: متى يكون التحويل؟</span></h3><ul id="stdNsi"></ul><p class="std-note" data-en="Immediate steps (wash, report, serology) are in the Q&amp;A and the needle-stick policy in the Policies & References Hub.">الخطوات الفورية (الغسل والإبلاغ والفحص المصلي) في «سؤال وجواب» وفي سياسة الوخز بمركز السياسات والمراجع.</p></div>
     </div>
     <p class="cb-src" data-en="Source: “Infection Control Standards in Medical Laboratories” — prepared by Mr. Mutlaq Al-Malki and Shireen Bukhari, IPC Department, Jeddah Regional Laboratory.">المصدر: دليل «معايير مكافحة العدوى في المختبرات الطبية» — إعداد أ. مطلق المالكي وشيرين بخاري، قسم مكافحة العدوى بمختبر جدة الإقليمي.</p>
   </section>
@@ -184,8 +185,10 @@
 <script src="../assets/js/footer.js"></script>
 <script src="../assets/js/icons.js"></script>
 <script src="../assets/js/nav.js"></script>
+<script src="../assets/js/topbar.js"></script>
 <script src="../assets/js/ribbon.js"></script>
 <script src="../assets/js/site-config.js"></script>
+<script src="../assets/js/stats.js"></script>
 <script src="../assets/js/manee.js"></script>
 <script src="../assets/js/vidbtn.js"></script>
 <script src="cbahi-data.js"></script>
@@ -193,6 +196,13 @@
 <script>
   /* مقاطع رسمية لكل محور (assets/js/vidbtn.js) */
   var CBV = { 'Standard precautions & hand hygiene': 'rub,labppe', 'Sharps & occupational exposure': 'gmpp3', 'Specimens, spills & waste': 'bscSpill', 'PPE & safety': 'labppe' };
+  /* الشرح التفصيلي في مصدره الواحد بالمنصة (سباهي يعرض ما يسأل عنه المقيّم ويربط للشرح) */
+  var SEE = {
+    'Standard precautions & hand hygiene': [['knowledge/#JRL.3.10.F0', ['سياسة نظافة الأيدي', 'Hand hygiene policy']], ['lab/five-moments/', ['اللحظات الخمس', 'The 5 Moments']]],
+    'Sharps & occupational exposure': [['biosafety/#exposure', ['خطوات التعرض المهني بالتفصيل', 'Occupational exposure — full steps']]],
+    'Specimens, spills & waste': [['biosafety/#spill', ['خطوات الانسكاب', 'Spill steps']], ['biosafety/#waste', ['دليل فرز النفايات', 'Waste segregation guide']]],
+    'PPE & safety': [['biosafety/#ppe', ['معدات الحماية — الشرح', 'PPE — guidance']], ['lab/ppe-order/', ['ترتيب معدات الحماية', 'PPE Order']]]
+  };
 (function () {
   var T = function (p) { return MANEE.t(p); }, $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -203,10 +213,12 @@
   function qa() {
     var q = ($('cbSearch').value || '').trim();
     $('cbSearch').placeholder = T(['ابحث في الأسئلة…', 'Search questions…']);
-    var html = CBAHI_QA.map(function (g) {
-      var items = g.qs.filter(function (x) { return !q || (T(x.q) + ' ' + T(x.a)).indexOf(q) > -1; });
+    var html = CBAHI_QA.map(function (g, gi) {
+      var items = g.qs.map(function (x, qi) { return { x: x, id: 'q' + gi + '-' + qi }; }).filter(function (o) { return !q || (T(o.x.q) + ' ' + T(o.x.a)).indexOf(q) > -1; });
       if (!items.length) return '';
-      return '<div class="cb-group"><h3>' + maneeIcon(g.ic) + T(g.g) + (CBV[g.g[1]] ? '<button class="vbtn" data-vids="' + CBV[g.g[1]] + '"></button>' : '') + '</h3>' + items.map(function (x) { return '<details class="cb-q"><summary>' + esc(T(x.q)) + '</summary><div class="ans">' + esc(T(x.a)) + '</div></details>'; }).join('') + '</div>';
+      var see = SEE[g.g[1]];
+      return '<div class="cb-group"><h3>' + maneeIcon(g.ic) + T(g.g) + (CBV[g.g[1]] ? '<button class="vbtn" data-vids="' + CBV[g.g[1]] + '"></button>' : '') + '</h3>' + items.map(function (o) { return '<details class="cb-q" id="' + o.id + '"><summary>' + esc(T(o.x.q)) + '</summary><div class="ans">' + esc(T(o.x.a)) + '</div></details>'; }).join('') +
+        (see ? '<p class="cb-see">' + see.map(function (s) { return '<a href="../' + s[0] + '">' + T(s[1]) + ' ←</a>'; }).join('') + '</p>' : '') + '</div>';
     }).join('');
     $('qaList').innerHTML = html || '<p class="cb-src">' + T(['لا توجد نتائج مطابقة.', 'No matching results.']) + '</p>';
   }
@@ -269,8 +281,15 @@
   var HV = { '#checklist': 'ck', '#standards': 'std' };
   document.addEventListener('manee:lang', function () { qa(); ck(); std(); });
   qa(); ck(); std();
-  if (HV[location.hash]) document.querySelector('[data-v="' + HV[location.hash] + '"]').click();
-  addEventListener('hashchange', function () { document.querySelector('[data-v="' + (HV[location.hash] || 'qa') + '"]').click(); });
+  // روابط مباشرة: #checklist و#standards للتبويبات، و#q<محور>-<سؤال> يفتح السؤال نفسه
+  function route() {
+    var h = location.hash;
+    document.querySelector('[data-v="' + (HV[h] || 'qa') + '"]').click();
+    // يُفتح السؤال بعد انتهاء نقرة التبويب (التي تغلق أي تفاصيل مفتوحة)
+    if (/^#q\d+-\d+$/.test(h)) setTimeout(function () { var q = document.querySelector(h); if (q) { q.open = true; q.scrollIntoView({ block: 'center' }); } }, 120);
+  }
+  if (location.hash) route();
+  addEventListener('hashchange', route);
 })();
 </script>
 </body>

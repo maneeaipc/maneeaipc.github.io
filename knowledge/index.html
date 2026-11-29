@@ -59,13 +59,22 @@
 .dlg-box h3{margin:6px 0 6px;color:var(--navy);font-size:1.25rem}
 .dlg-box .meta2{color:var(--muted);font-size:.82rem}
 .dlg-box ul{padding-inline-start:20px;color:var(--ink);line-height:1.9}
+.see-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:var(--mint-l)}
+.see-k b{width:100%;color:var(--navy);font-size:.82rem}.see-k a{padding:4px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--mint-d);font-size:.8rem;font-weight:600;text-decoration:none}.see-k a:hover{border-color:var(--gold)}
+.klegend{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.klegend div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:.8rem;line-height:1.7;color:var(--muted)}
+.klegend b{display:block;color:var(--navy);font-size:.86rem}.klegend i{flex:none;width:10px;height:10px;margin-top:6px;border-radius:3px}
+.kind{font-weight:600}.tags .kind.k-pol,.klegend .k-pol{background:#12325C;border-color:#12325C;color:#fff}.tags .kind.k-ref,.klegend .k-ref{background:#fff;border-color:var(--mint-d);color:var(--mint-d)}
+.klegend i.k-ref{box-shadow:inset 0 0 0 2px var(--mint-d)}.klegend small{display:block;color:#8E6B23;font-size:.74rem}
+.k-share{margin-inline-start:auto}
+@media (max-width:560px){.klegend{grid-template-columns:1fr}}
 .note-k{font-size:.82rem;color:#8E6B23;background:#FBF4E2;border-radius:12px;padding:10px 12px;margin:14px 0}
 @media (max-width:560px){.docs{gap:10px}.doc{padding:14px;gap:12px}.doc p{display:none}.doc b{margin-bottom:6px}.doc .di{width:40px;height:40px}}
 </style>
 </head>
 <body>
 <div class="strip"><div class="wrap">
-  <div class="contact-ic"><a class="ci-btn" id="ciPhone" href="#" data-tip-ar="اتصال هاتفي" data-tip-en="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 3.8h3.1l1.6 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.6v3.1a1.8 1.8 0 0 1-1.9 1.8C9.7 18.2 5.8 14.3 5.4 7.7A1.8 1.8 0 0 1 5.2 3.8Z"/></svg></a><a class="ci-btn" id="ciMail" href="#" data-tip-ar="البريد الإلكتروني" data-tip-en="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></a></div>
+  <div class="tb-tools" id="tbTools"><button type="button" class="tb-btn" id="tbSearch" aria-label="بحث في المنصة" data-tip="بحث|Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="tb-btn" id="tbNews" aria-label="المستجدات" aria-haspopup="true" aria-expanded="false" data-tip="المستجدات|Updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><i class="tb-dot" hidden></i></button></div>
   <button class="lang" id="langBtn" data-icon="globe"><span>English</span></button>
 </div></div>
 <header class="sub-top lite"><div class="wrap">
@@ -80,11 +89,11 @@
     <button class="x" id="drawerX" data-icon="close" aria-label="إغلاق"></button>
     <a href="../"><span data-icon="home"></span><span data-en="Home">الرئيسية</span></a>
     <a href="../department/"><span data-icon="shield"></span><span data-en="About the department">عن القسم</span></a>
-    <p class="dg" data-en="Learning">التعلّم</p>
+    <p class="dg" data-en="Learning &amp; practice">التعلّم والتطبيق</p>
     <a href="../academy/"><span data-icon="academy"></span><span data-en="Academy">أكاديمية مَنيـع</span></a>
     <a href="../lab/"><span data-icon="lab"></span><span data-en="Interactive Lab">المختبر التفاعلي</span></a>
-    <p class="dg" data-en="Knowledge & standards">المعرفة والمعايير</p>
-    <a href="../knowledge/" aria-current="page"><span data-icon="book"></span><span data-en="Knowledge Hub">مركز المعرفة</span></a>
+    <p class="dg" data-en="Knowledge & practice">المعرفة والممارسة</p>
+    <a href="../knowledge/" aria-current="page"><span data-icon="book"></span><span data-en="Policies & References Hub">مركز السياسات والمراجع</span></a>
     <a href="../biosafety/"><span data-icon="biohazard"></span><span data-en="Biosafety & Biosecurity">السلامة والأمن البيولوجي</span></a>
     <a href="../cbahi/"><span data-icon="checklist"></span><span data-en="CBAHI Readiness">جاهزية معايير سباهي</span></a>
     <p class="dg" data-en="Awareness & participation">التوعية والمشاركة</p>
@@ -96,8 +105,8 @@
 </div>
 
 <section class="page-hero"><div class="wrap">
-  <div class="crumbs"><a href="../" data-en="Home">الرئيسية</a> / <span data-en="Knowledge Hub">مركز المعرفة</span></div>
-  <span class="kicker" data-en="KNOWLEDGE HUB">مركز المعرفة</span>
+  <div class="crumbs"><a href="../" data-en="Home">الرئيسية</a> / <span data-en="Policies & References Hub">مركز السياسات والمراجع</span></div>
+  <span class="kicker" data-en="KNOWLEDGE HUB">مركز السياسات والمراجع</span>
   <h1 data-en="Policies, guides and references in one place">السياسات والأدلة والمراجع في مكان واحد</h1>
   <p data-en="The approved Infection Control Department policies and procedures of Jeddah Regional Laboratory as educational summaries, plus external references linked to their official sources.">سياسات وإجراءات قسم مكافحة العدوى المعتمدة في مختبر جدة الإقليمي بملخصات تعليمية، ومراجع خارجية مرتبطة بمصادرها الرسمية.</p>
 </div></section>
@@ -108,6 +117,7 @@
     <div class="tabs" id="types"></div>
   </div>
   <div class="chipset" id="cats"></div>
+  <div class="klegend" id="klegend"></div>
   <p class="count" id="count"></p>
   <div class="docs" id="docs"></div>
 </main>
@@ -117,8 +127,10 @@
 <script src="../assets/js/footer.js"></script>
 <script src="../assets/js/icons.js"></script>
 <script src="../assets/js/nav.js"></script>
+<script src="../assets/js/topbar.js"></script>
 <script src="../assets/js/ribbon.js"></script>
 <script src="../assets/js/site-config.js"></script>
+<script src="../assets/js/stats.js"></script>
 <script src="../assets/js/manee.js"></script>
 <script src="knowledge-data.js"></script>
 <script>
@@ -135,6 +147,14 @@
     $('types').innerHTML = Object.keys(TYPES).map(function (k) { return '<button data-type="' + k + '"' + (k === type ? ' class="on"' : '') + '>' + T(TYPES[k]) + '</button>'; }).join('');
     $('cats').innerHTML = '<button data-cat="all"' + (cat === 'all' ? ' class="on"' : '') + '>' + T(['كل المواضيع', 'All topics']) + '</button>' + Object.keys(KCATS).map(function (k) { return '<button data-cat="' + k + '"' + (k === cat ? ' class="on"' : '') + '>' + T(KCATS[k]) + '</button>'; }).join('');
   }
+  /* التمييز بين ما هو ملزم (سياسة/إجراء معتمد للقسم) وما هو للاسترشاد (مرجع خارجي) */
+  var REVIEWED = ['نوفمبر 2026', 'November 2026'];
+  function kind(d) { return d.type === 'ref' ? '<span class="kind k-ref">' + T(['مرجع خارجي · للاسترشاد', 'External reference · guidance']) + '</span>' : '<span class="kind k-pol">' + T(d.real ? (d.type === 'policy' ? ['سياسة معتمدة · ملزمة', 'Approved policy · binding'] : ['إجراء معتمد · ملزم', 'Approved procedure · binding']) : ['وثيقة داخلية · مسودة', 'Internal document · draft']) + '</span>'; }
+  function shareBtn(d) { return window.manee_share ? '<button class="btn btn-line k-share" data-share="' + esc(d.id) + '">' + T(['مشاركة', 'Share']) + '</button>' : ''; }
+  function legend() {
+    $('klegend').innerHTML = '<div><i class="k-pol"></i><span><b>' + T(['السياسات والإجراءات المعتمدة', 'Approved policies & procedures']) + '</b>' + T(['وثائق قسم مكافحة العدوى بمختبر جدة الإقليمي، وهي المرجع الملزم داخل المنشأة. لكل وثيقة رقم وإصدار وتاريخ مراجعة.', 'Jeddah Regional Laboratory IPC documents — the binding reference within the facility. Each has an ID, version and review date.']) + '</span></div>' +
+      '<div><i class="k-ref"></i><span><b>' + T(['المراجع الخارجية', 'External references']) + '</b>' + T(['أدلة رسمية (وزارة الصحة، منظمة الصحة العالمية، CDC…) للاسترشاد والتعلّم، ولا تحل محل سياسة المنشأة.', 'Official guidance (MOH, WHO, CDC…) for learning — it does not replace facility policy.']) + '<small>' + T(['آخر مراجعة لروابط المراجع: ', 'References last reviewed: ']) + T(REVIEWED) + '</small></span></div>';
+  }
   function list() {
     var qq = q.trim().toLowerCase();
     var res = KNOWLEDGE.filter(function (d) {
@@ -145,22 +165,33 @@
     });
     $('count').textContent = res.length + ' ' + T(['وثيقة', 'documents']);
     $('docs').innerHTML = res.length ? res.map(function (d) {
-      var tags = '<span>' + T(KCATS[d.cat]) + '</span>' + (d.type === 'ref' ? '<span>' + d.pub + ' · ' + d.year + '</span>' : '<span class="st-' + d.status + '">' + T(STATUS[d.status]) + '</span><span dir="ltr">' + d.id + '</span>');
+      var tags = kind(d) + '<span>' + T(KCATS[d.cat]) + '</span>' +(d.type === 'ref' ? '<span>' + d.pub + ' · ' + d.year + '</span>' : '<span class="st-' + d.status + '">' + T(STATUS[d.status]) + '</span><span dir="ltr">' + d.id + '</span>');
       return '<button class="doc" data-id="' + d.id + '"><span class="di">' + maneeIcon(TICON[d.type]) + '</span><span><b>' + T(d.t) + '</b><p>' + T(d.s) + '</p><span class="tags">' + tags + '</span></span></button>';
     }).join('') : '<p class="empty-k">' + T(['لا توجد نتائج مطابقة.', 'No matching results.']) + '</p>';
   }
+  /* ربط الوثيقة بشرحها التطبيقي في المنصة (مصدر واحد لكل موضوع، والبقية روابط) */
+  var SEE = {
+    'JRL.3.10.F0': [['academy/#hh', ['مسار نظافة الأيدي', 'Hand hygiene track']], ['lab/five-moments/', ['اللحظات الخمس', 'The 5 Moments']], ['awareness/#vids', ['مقاطع نظافة الأيدي', 'Hand hygiene videos']]],
+    'JRL.3.5.F0': [['biosafety/#ppe', ['معدات الحماية — الشرح', 'PPE — guidance']], ['lab/ppe-order/', ['ترتيب معدات الحماية', 'PPE Order']], ['academy/#ppe', ['مسار معدات الحماية', 'PPE track']]],
+    'JRL.3.18.F0': [['biosafety/#spill', ['خطوات الانسكاب البيولوجي', 'Biological spill steps']]],
+    'JRL.3.42.F0': [['biosafety/#exposure', ['التعرض المهني ووخز الإبر — الخطوات', 'Occupational exposure — steps']], ['academy/#sharps', ['مسار سلامة الأدوات الحادة', 'Sharps safety track']]],
+    'JRL.3.8.F0': [['biosafety/#bsc', ['كابينة السلامة الحيوية — الشرح', 'Biosafety cabinet — guidance']]],
+    'POL-03': [['biosafety/#waste', ['دليل فرز نفايات المختبر', 'Lab waste segregation guide']]]
+  };
+  function see(id) { var L = SEE[id]; return L ? '<div class="see-k"><b>' + T(['ذو صلة في المنصة', 'Related on MANEEA']) + '</b>' + L.map(function (x) { return '<a href="../' + x[0] + '">' + T(x[1]) + ' ←</a>'; }).join('') + '</div>' : ''; }
   function open(id) {
     var d = KNOWLEDGE.filter(function (x) { return x.id === id; })[0]; if (!d) return;
-    var h = '<span class="kicker">' + T(TYPES[d.type]) + ' · ' + T(KCATS[d.cat]) + '</span><h3>' + T(d.t) + '</h3>';
+    var h = '<span class="kicker">' + T(TYPES[d.type]) + ' · ' + T(KCATS[d.cat]) + '</span><h3>' + T(d.t) + '</h3><span class="tags">' + kind(d) + '</span>';
     if (d.type === 'ref') {
-      h += '<p class="meta2">' + d.pub + ' · ' + d.year + '</p><p>' + T(d.s) + '</p><div class="row" style="justify-content:flex-start;margin-top:16px"><a class="btn btn-gold" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + T(d.file ? ['فتح الدليل (PDF)', 'Open manual (PDF)'] : ['فتح المصدر الرسمي', 'Open official source']) + '</a><button class="btn btn-line" data-close>' + T(['إغلاق', 'Close']) + '</button></div>';
+      h += '<p class="meta2">' + d.pub + ' · ' + d.year + '</p><p>' + T(d.s) + '</p><div class="row" style="justify-content:flex-start;margin-top:16px"><a class="btn btn-gold" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + T(d.file ? ['فتح الدليل (PDF)', 'Open manual (PDF)'] : ['فتح المصدر الرسمي', 'Open official source']) + '</a><button class="btn btn-line" data-close>' + T(['إغلاق', 'Close']) + '</button>' + shareBtn(d) + '</div>';
     } else {
       var ym = function (s) { var p = String(s).split('-'); return p[1] + '/' + p[0]; };
       h += '<p class="meta2"><bdi dir="ltr">' + d.id + '</bdi> · ' + T(['الإصدار ', 'Version ']) + d.ver + ' · ' + (d.real ? T(['سارية منذ ', 'Effective ']) + ym(d.date) + (d.due ? ' · ' + T(['المراجعة: ', 'Review due: ']) + ym(d.due) : '') : d.date) + '</p>' +
         '<span class="kst st-' + d.status + '">' + T(STATUS[d.status]) + '</span><p>' + T(d.s) + '</p>' +
         (d.sec ? d.sec.map(function (s) { return '<div class="ksec"><b>' + T(s.h) + '</b><ul>' + s.pts.map(function (p) { return '<li>' + T(p) + '</li>'; }).join('') + '</ul></div>'; }).join('')
                : '<b style="color:var(--navy)">' + T(['أبرز البنود', 'Key points']) + '</b><ul>' + d.pts.map(function (p) { return '<li>' + T(p) + '</li>'; }).join('') + '</ul>') +
-        '<div class="note-k">' + T(d.real ? ['ملخص تعليمي من الوثيقة المعتمدة لقسم مكافحة العدوى — مختبر جدة الإقليمي. المرجع الملزم هو النص الأصلي للسياسة.', 'Educational summary of the approved Infection Control Department document — Jeddah Regional Laboratory. The original policy text is the binding reference.'] : ['مسودة مؤقتة. تُستبدل بالسياسة المعتمدة عند رفعها.', 'Temporary draft, to be replaced by the approved policy once uploaded.']) + '</div><div class="row" style="justify-content:flex-start"><button class="btn btn-line" data-close>' + T(['إغلاق', 'Close']) + '</button></div>';
+        see(d.id) +
+        '<div class="note-k">' + T(d.real ? ['ملخص تعليمي من الوثيقة المعتمدة لقسم مكافحة العدوى — مختبر جدة الإقليمي. المرجع الملزم هو النص الأصلي للسياسة.', 'Educational summary of the approved Infection Control Department document — Jeddah Regional Laboratory. The original policy text is the binding reference.'] : ['مسودة مؤقتة. تُستبدل بالسياسة المعتمدة عند رفعها.', 'Temporary draft, to be replaced by the approved policy once uploaded.']) + '</div><div class="row" style="justify-content:flex-start"><button class="btn btn-line" data-close>' + T(['إغلاق', 'Close']) + '</button>' + shareBtn(d) + '</div>';
     }
     $('dlgBox').innerHTML = '<button class="x-close" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>' + h; $('dlg').hidden = false; $('dlgBox').querySelector('[data-close]').focus();
   }
@@ -168,14 +199,18 @@
     var b = e.target.closest('button');
     if (e.target === $('dlg') || (b && b.hasAttribute('data-close'))) { $('dlg').hidden = true; return; }
     if (!b) return;
+    if (b.dataset.share) { var sd = KNOWLEDGE.filter(function (x) { return x.id === b.dataset.share; })[0]; manee_share(location.pathname + '#' + encodeURIComponent(sd.id), T(sd.t)); return; }
     if (b.dataset.type) { type = b.dataset.type; controls(); list(); }
     else if (b.dataset.cat) { cat = b.dataset.cat; controls(); list(); }
     else if (b.dataset.id) open(b.dataset.id);
   });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') $('dlg').hidden = true; });
   $('q').addEventListener('input', function () { q = this.value; list(); });
-  document.addEventListener('manee:lang', function () { controls(); list(); });
-  controls(); list();
+  document.addEventListener('manee:lang', function () { controls(); legend(); list(); });
+  controls(); legend(); list();
+  // رابط مباشر لوثيقة (من البحث أو المستجدات): knowledge/#JRL.3.42.F0
+  function fromHash() { var id = decodeURIComponent(location.hash.slice(1)); if (id && KNOWLEDGE.some(function (x) { return x.id === id; })) open(id); }
+  addEventListener('hashchange', fromHash); fromHash();
 })();
 </script>
 </body>

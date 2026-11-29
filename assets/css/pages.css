@@ -30,6 +30,9 @@ body{background:linear-gradient(180deg,#fff,var(--mint-l));min-height:100vh}
 .hcard .st{position:absolute;top:16px;inset-inline-end:16px;font-size:.7rem;padding:1px 10px;border-radius:99px;background:var(--mint-d);color:#fff}
 .hcard.off{opacity:.6;cursor:default}.hcard.off:hover{transform:none;box-shadow:none;border-top-color:transparent}
 .hcard.off .st{background:var(--line);color:var(--muted)}
+.hcard.done{border-top-color:var(--gold)}.hcard.done .st{background:var(--gold);color:var(--navy)}
+.my-prog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 18px;padding:14px 18px;border-radius:var(--r);background:var(--mint-l);border:1px solid var(--line)}
+.my-prog b{color:var(--navy)}.my-prog span{color:var(--mint-d);font-weight:600}.my-prog small{color:var(--muted);font-size:.75rem;margin-inline-start:auto}
 
 /* عناصر الألعاب المشتركة */
 .hud{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 14px}

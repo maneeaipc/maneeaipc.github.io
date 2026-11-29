@@ -95,6 +95,15 @@
 .rba-ref{margin:10px 0 0;font-size:.84rem}.rba-ref a{color:var(--blue);text-decoration:underline}
 .rba-box .c-x{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}.rba-box .c-x svg{width:16px;height:16px}
 @media (max-width:700px){.bs-def{grid-template-columns:1fr}.bx-tt small{display:none}.bx.main>.bx-h .bx-tt small{display:block}.bx-b{padding:4px 12px 14px}.bx.main>.bx-b{padding:10px 8px 2px}.tipg{grid-template-columns:1fr}.tipg .ofig{max-width:260px;margin-inline:auto}}
+/* المتابعة حسب الفيروس */
+.vfu{margin-top:12px;padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.vfu h4{margin:0 0 8px;color:var(--navy);font-size:.92rem}
+.vfu-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vfu-g>div{padding:10px 12px;border-radius:12px;background:var(--mint-l)}
+.vfu-g b{display:inline-block;margin-bottom:4px;padding:1px 10px;border-radius:99px;background:var(--navy);color:var(--gold-2);font-size:.78rem;direction:ltr}
+.vfu-g p{margin:0;color:var(--ink);font-size:.84rem;line-height:1.7}
+.vfu-src,.src-l{margin:8px 0 0;color:var(--muted);font-size:.72rem;line-height:1.6}.vfu-src a,.src-l a{color:inherit;text-decoration:underline}
+@media (max-width:700px){.vfu-g{grid-template-columns:1fr}}
 /* دليل فرز النفايات المصوّر */
 .wg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .wt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px 9px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#F4F8FB,#fff);font:inherit;color:var(--navy);text-align:center;cursor:zoom-in;transition:.25s var(--ease)}
@@ -150,7 +159,7 @@
 </head>
 <body>
 <div class="strip"><div class="wrap">
-  <div class="contact-ic"><a class="ci-btn" id="ciPhone" href="#" data-tip-ar="اتصال هاتفي" data-tip-en="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 3.8h3.1l1.6 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.6v3.1a1.8 1.8 0 0 1-1.9 1.8C9.7 18.2 5.8 14.3 5.4 7.7A1.8 1.8 0 0 1 5.2 3.8Z"/></svg></a><a class="ci-btn" id="ciMail" href="#" data-tip-ar="البريد الإلكتروني" data-tip-en="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></a></div>
+  <div class="tb-tools" id="tbTools"><button type="button" class="tb-btn" id="tbSearch" aria-label="بحث في المنصة" data-tip="بحث|Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="tb-btn" id="tbNews" aria-label="المستجدات" aria-haspopup="true" aria-expanded="false" data-tip="المستجدات|Updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><i class="tb-dot" hidden></i></button></div>
   <button class="lang" id="langBtn" data-icon="globe"><span>English</span></button>
 </div></div>
 <header class="sub-top lite"><div class="wrap">
@@ -165,11 +174,11 @@
     <button class="x" id="drawerX" data-icon="close" aria-label="إغلاق"></button>
     <a href="../"><span data-icon="home"></span><span data-en="Home">الرئيسية</span></a>
     <a href="../department/"><span data-icon="shield"></span><span data-en="About the department">عن القسم</span></a>
-    <p class="dg" data-en="Learning">التعلّم</p>
+    <p class="dg" data-en="Learning &amp; practice">التعلّم والتطبيق</p>
     <a href="../academy/"><span data-icon="academy"></span><span data-en="Academy">أكاديمية مَنيـع</span></a>
     <a href="../lab/"><span data-icon="lab"></span><span data-en="Interactive Lab">المختبر التفاعلي</span></a>
-    <p class="dg" data-en="Knowledge & standards">المعرفة والمعايير</p>
-    <a href="../knowledge/"><span data-icon="book"></span><span data-en="Knowledge Hub">مركز المعرفة</span></a>
+    <p class="dg" data-en="Knowledge & practice">المعرفة والممارسة</p>
+    <a href="../knowledge/"><span data-icon="book"></span><span data-en="Policies & References Hub">مركز السياسات والمراجع</span></a>
     <a href="../biosafety/" aria-current="page"><span data-icon="biohazard"></span><span data-en="Biosafety & Biosecurity">السلامة والأمن البيولوجي</span></a>
     <a href="../cbahi/"><span data-icon="checklist"></span><span data-en="CBAHI Readiness">جاهزية معايير سباهي</span></a>
     <p class="dg" data-en="Awareness & participation">التوعية والمشاركة</p>
@@ -235,6 +244,15 @@
 </div>
 <div class="notes"><div><span class="vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19Z" fill="#F3C94B" stroke="#12325C" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9.5v5M12 17.2v.3" stroke="#12325C" stroke-width="2" stroke-linecap="round"/></svg></span><span><b data-en="Referral (facility policy)">التحويل (سياسة المنشأة)</b><span data-en="Only if the source is positive: the Infectious Diseases Centre at East Jeddah Hospital, within 24 hours, with the NCER report and staff ID card.">عند إيجابية المصدر فقط: مركز الأمراض المعدية بمستشفى شرق جدة خلال 24 ساعة، مع تقرير NCER وبطاقة الموظف.</span></span></div><div><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 3h4M12 3v3M18.5 6.5l1.2-1.2"/></svg></span><span><b data-en="Why early action matters">أهمية التدخل المبكر</b><span data-en="When HIV post-exposure prophylaxis is needed, start it as soon as possible — preferably within the first hours after exposure, and no later than 72 hours (CDC).">عند الحاجة إلى العلاج الوقائي من فيروس نقص المناعة البشرية (HIV)، يجب البدء به في أسرع وقت ممكن، ويفضّل خلال الساعات الأولى من التعرض، وبحد أقصى 72 ساعة (CDC).</span></span></div></div>
 <figcaption data-en="Sources: <a href='https://www.cdc.gov/niosh/healthcare/risk-factors/bloodborne-infectious-diseases.html' target='_blank' rel='noopener'>CDC/NIOSH — bloodborne infectious diseases</a> · Needle Stick Injury policy (JRL 3.42) · Regional Laboratory standards.">المصادر: <a href="https://www.cdc.gov/niosh/healthcare/risk-factors/bloodborne-infectious-diseases.html" target="_blank" rel="noopener">CDC/NIOSH — الأمراض المعدية المنقولة بالدم</a> · سياسة إصابات الوخز بالإبر (JRL 3.42) · معايير المختبر الإقليمي.</figcaption></figure>
+<div class="vfu" aria-label="المتابعة حسب الفيروس">
+<h4 data-en="Follow-up by virus (decided by Infection Control and the infectious-diseases physician)">المتابعة حسب الفيروس (يقرّرها قسم مكافحة العدوى وطبيب الأمراض المعدية)</h4>
+<div class="vfu-g">
+<div><b>HBV</b><p data-en="Depends on your vaccination status and antibody level (anti-HBs). If your immunity after vaccination is documented, no treatment is needed; if not, hepatitis B immune globulin (HBIG) and/or the vaccine are given as soon as possible — preferably within 24 hours.">يعتمد على حالة تطعيمك ومستوى الأجسام المضادة (anti-HBs). إذا كانت مناعتك بعد التطعيم مثبتة فلا يلزم علاج، وإلا يُعطى الغلوبيولين المناعي (HBIG) و/أو اللقاح في أسرع وقت، ويفضّل خلال 24 ساعة.</p></div>
+<div><b>HCV</b><p data-en="There is no post-exposure prophylaxis. You and the source are tested as soon as possible (preferably within 48 hours), then you are retested at 4–6 months; early treatment is available if infection occurs.">لا يوجد علاج وقائي بعد التعرض. تُفحص أنت والمصدر في أسرع وقت (يفضّل خلال 48 ساعة)، ثم يُعاد فحصك بعد 4–6 أشهر، ويتوفر علاج مبكر إن حدثت العدوى.</p></div>
+<div><b>HIV</b><p data-en="When indicated, PEP starts as soon as possible — within hours, and no later than 72 hours — for 28 days, without waiting for the source result. Follow-up testing and counselling continue whether or not you take PEP.">عند الحاجة يبدأ العلاج الوقائي (PEP) في أسرع وقت — خلال ساعات وبحد أقصى 72 ساعة — لمدة 28 يومًا، دون انتظار نتيجة المصدر. وتستمر المتابعة والفحوص والإرشاد سواء أخذته أو لا.</p></div>
+</div>
+<p class="vfu-src" data-en="Sources: <a href='https://www.cdc.gov/mmwr/volumes/69/rr/rr6906a1.htm' target='_blank' rel='noopener'>CDC 2020 — HCV exposure</a> · <a href='https://stacks.cdc.gov/view/cdc/183609' target='_blank' rel='noopener'>U.S. PHS 2025 — occupational HIV exposure</a> · <a href='https://stacks.cdc.gov/view/cdc/47643' target='_blank' rel='noopener'>CDC — HBV post-exposure management</a>. Content reviewed: November 2026.">المصادر: <a href="https://www.cdc.gov/mmwr/volumes/69/rr/rr6906a1.htm" target="_blank" rel="noopener">CDC 2020 — التعرض لفيروس HCV</a> · <a href="https://stacks.cdc.gov/view/cdc/183609" target="_blank" rel="noopener">الخدمة الصحية الأمريكية 2025 — التعرض المهني لـHIV</a> · <a href="https://stacks.cdc.gov/view/cdc/47643" target="_blank" rel="noopener">CDC — إدارة التعرض لفيروس HBV</a>. آخر مراجعة للمحتوى: نوفمبر 2026.</p>
+</div>
 </div></div>
 </div></section>
 <section class="bx main" id="biosecurity"><div class="bx-h"><button type="button" class="bx-t" aria-expanded="false" aria-controls="biosecurity-b"><span class="bx-ic" data-icon="lock"></span><span class="bx-tt"><b data-en="Biosecurity">الأمن البيولوجي</b><small data-en="Access, storage, inventory, transport, reporting">الدخول، التخزين، الحصر، النقل، الإبلاغ</small></span></button><button type="button" class="bx-pm" aria-expanded="false" aria-controls="biosecurity-b" aria-label="الأمن البيولوجي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div><div class="bx-b" id="biosecurity-b" hidden>
@@ -274,8 +292,10 @@
 <script src="../assets/js/footer.js"></script>
 <script src="../assets/js/icons.js"></script>
 <script src="../assets/js/nav.js"></script>
+<script src="../assets/js/topbar.js"></script>
 <script src="../assets/js/ribbon.js"></script>
 <script src="../assets/js/site-config.js"></script>
+<script src="../assets/js/stats.js"></script>
 <script src="../assets/js/manee.js"></script>
 <script src="../assets/js/vidbtn.js"></script>
 <script>
@@ -379,6 +399,23 @@
     setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 250);
   }
   addEventListener('hashchange', fromHash); fromHash();
+  /* المصدر الرسمي وتاريخ آخر مراجعة لكل قسم فرعي (مكان واحد للتحديث) */
+  var REV = ['نوفمبر 2026', 'November 2026'];
+  var W4 = ['https://www.who.int/publications/i/item/9789240011311', 'دليل منظمة الصحة العالمية للسلامة الحيوية، الإصدار الرابع', 'WHO Laboratory Biosafety Manual, 4th ed.'];
+  var WB = ['https://www.who.int/publications/i/item/9789240095113', 'دليل منظمة الصحة العالمية للأمن البيولوجي (2024)', 'WHO Laboratory Biosecurity Guidance (2024)'];
+  var BM = ['https://www.cdc.gov/labs/bmbl/index.html', 'دليل BMBL (CDC/NIH)', 'CDC/NIH BMBL'];
+  var GCC = ['https://www.moh.gov.sa/Ministry/Rules/Documents/GCC-Unified-System-for-medical-Waste-Management.pdf', 'النظام الموحد لإدارة نفايات الرعاية الصحية', 'GCC Unified Healthcare Waste System'];
+  var WT = ['https://cdn.who.int/media/docs/default-source/documents/emergencies/supplies/job-aid-domestic-transportation-en.pdf', 'منظمة الصحة العالمية: تغليف العينات ونقلها', 'WHO: specimen packaging & transport'];
+  var SRC = { levels: [BM, W4], bsc: [W4, BM], ppe: [W4], spill: [W4], waste: [GCC], access: [WB], storage: [WB], inventory: [WB], transport: [WT, WB], incident: [WB] };
+  var T2 = function (p) { return MANEE.t(p); };
+  function srcLines() {
+    Object.keys(SRC).forEach(function (id) {
+      var b = document.getElementById(id + '-b'); if (!b) return;
+      var p = b.querySelector(':scope>.src-l') || b.appendChild(document.createElement('p')); p.className = 'src-l';
+      p.innerHTML = T2(['المصدر: ', 'Source: ']) + SRC[id].map(function (s) { return '<a href="' + s[0] + '" target="_blank" rel="noopener">' + T2([s[1], s[2]]) + '</a>'; }).join(' · ') + ' · ' + T2(['آخر مراجعة للمحتوى: ', 'Content reviewed: ']) + T2(REV);
+    });
+  }
+  document.addEventListener('manee:lang', srcLines); srcLines();
   /* نافذة «السلامة الحيوية وفق تقييم المخاطر» */
   var dlg = document.getElementById('rbaDlg'), btn = document.getElementById('rbaBtn');
   function close() { dlg.hidden = true; document.documentElement.style.overflow = ''; btn.focus(); }

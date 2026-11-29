@@ -6,11 +6,18 @@
   var certId = '';   // رقم الشهادة يثبت للشهادة نفسها حتى عند تغيير اللغة
   var VID = { hh: 'rub', ppe: 'labppe', sharps: 'gmpp3' }; // مقاطع رسمية لكل مسار (assets/js/vidbtn.js)
   function find(id) { return ACADEMY.filter(function (x) { return x.id === id; })[0]; }
+  // تقدّم المتعلّم محليًا في المتصفح فقط (بلا بيانات شخصية): { id: { v: تاريخ المشاهدة, best: أفضل نسبة, pass, cert } }
+  var LK = 'manee-learn';
+  function prog() { try { return JSON.parse(localStorage.getItem(LK)) || {}; } catch (e) { return {}; } }
+  function save(id, o) { var p = prog(), r = p[id] || {}; for (var k in o) r[k] = o[k]; p[id] = r; try { localStorage.setItem(LK, JSON.stringify(p)); } catch (e) {} }
+  function trk(e, d) { if (window.manee_track) manee_track(e, d); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   function route() {
     var id = location.hash.slice(1); tr = find(id);
-    view = tr && !tr.soon ? 'track' : 'list'; render(); scrollTo(0, 0);
+    view = tr && !tr.soon ? 'track' : 'list';
+    if (view === 'track') { if (!prog()[tr.id]) save(tr.id, { v: new Date().toISOString().slice(0, 10) }); trk('lesson', { id: tr.id }); }
+    render(); scrollTo(0, 0);
   }
   // رسوم توضيحية لبعض المسارات (بأسلوب الموقع، بلا حقوق خارجية)
   function fig() {
@@ -37,8 +44,10 @@
 
   function render() {
     if (view === 'list') {
-      app.innerHTML = '<div class="hub">' + ACADEMY.map(function (x) {
-        return '<' + (x.soon ? 'div class="hcard off"' : 'a class="hcard" href="#' + x.id + '"') + '><span class="st">' + T(x.soon ? ['قريبًا', 'Soon'] : ['متاح', 'Open']) + '</span><span class="mi">' + maneeIcon(x.icon) + '</span><b>' + T(x.t) + '</b><p>' + T(x.d) + '</p><div class="meta"><span>' + T(x.level) + '</span>' + (x.mins ? '<span>' + x.mins + T([' دقائق', ' min']) + '</span><span>' + T(['5 أسئلة', '5 questions']) + '</span><span>' + T(['شهادة', 'Certificate']) + '</span>' : '') + '</div></' + (x.soon ? 'div' : 'a') + '>';
+      var P = prog(), nDone = ACADEMY.filter(function (x) { return P[x.id] && P[x.id].pass; }).length, nOpen = ACADEMY.filter(function (x) { return !x.soon; }).length;
+      app.innerHTML = (nDone || Object.keys(P).length ? '<div class="my-prog"><b>' + T(['تقدّمك', 'Your progress']) + '</b><span>' + nDone + ' / ' + nOpen + T([' مسارات مكتملة', ' tracks completed']) + '</span><div class="bar"><i style="transform:scaleX(' + (nDone / nOpen) + ')"></i></div><small>' + T(['يُحفظ في هذا المتصفح فقط', 'Saved in this browser only']) + '</small></div>' : '') + '<div class="hub">' + ACADEMY.map(function (x) {
+        var r = P[x.id], st = x.soon ? ['قريبًا', 'Soon'] : r && r.pass ? ['مكتمل ✓', 'Completed ✓'] : r && r.best != null ? ['أفضل نتيجة ' + r.best + '%', 'Best ' + r.best + '%'] : r ? ['بدأته', 'Started'] : ['متاح', 'Open'];
+        return '<' + (x.soon ? 'div class="hcard off"' : 'a class="hcard' + (r && r.pass ? ' done' : '') + '" href="#' + x.id + '"') + '><span class="st">' + T(st) + '</span><span class="mi">' + maneeIcon(x.icon) + '</span><b>' + T(x.t) + '</b><p>' + T(x.d) + '</p><div class="meta"><span>' + T(x.level) + '</span>' + (x.mins ? '<span>' + x.mins + T([' دقائق', ' min']) + '</span><span>' + T(['5 أسئلة', '5 questions']) + '</span><span>' + T(['شهادة', 'Certificate']) + '</span>' : '') + '</div></' + (x.soon ? 'div' : 'a') + '>';
       }).join('') + '</div>';
     } else if (view === 'track') {
       app.innerHTML = '<div class="box">' + head() + fig() + '<h3 style="color:var(--navy);margin:0 0 12px">' + T(['النقاط الرئيسية', 'Key points']) + (VID[tr.id] ? '<button class="vbtn" data-vids="' + VID[tr.id] + '"></button>' : '') + '</h3><ol class="pts">' + tr.pts.map(function (p, i) { return '<li><b>' + (i + 1) + '</b><span>' + T(p) + '</span></li>'; }).join('') + '</ol><div class="row" style="justify-content:flex-start"><button class="btn btn-gold" data-a="quiz">' + maneeIcon('play') + '<span>' + T(['ابدأ الاختبار', 'Start the quiz']) + '</span></button><a class="btn btn-line" href="#">' + T(['كل المسارات', 'All tracks']) + '</a></div></div>';
@@ -112,6 +121,7 @@
       c.fillStyle = '#A9852F'; c.font = '500 18px ' + F; c.fillText(en ? 'Pilot certificate — not officially accredited' : 'شهادة تجريبية — غير معتمدة رسميًا', W / 2, 1044);
       cv.hidden = false;
       var dl = document.getElementById('dl'); dl.href = cv.toDataURL('image/png'); dl.hidden = false;
+      if (prog()[tr.id].cert !== id) { save(tr.id, { cert: id }); trk('cert', { id: tr.id }); }
     };
     // الشعار + التوقيع قبل الرسم (التوقيع اختياري: إن تعذّر تحميله تُرسم الشهادة بدونه)
     var sig = new Image(), waits = 2, go = logo.onload, done = function () { if (--waits === 0) go(); };
@@ -128,7 +138,15 @@
     var b = e.target.closest('button'); if (!b) return;
     var a = b.dataset.a;
     if (a === 'quiz') startQuiz();
-    else if (a === 'next') { qi++; picked = null; if (qi >= qs.length) view = 'result'; render(); }
+    else if (a === 'next') {
+      qi++; picked = null;
+      if (qi >= qs.length) {
+        view = 'result'; var pct = Math.round(score / qs.length * 100), r = prog()[tr.id] || {};
+        save(tr.id, { best: Math.max(pct, r.best || 0), pass: !!(r.pass || pct >= 80), last: new Date().toISOString().slice(0, 10) });
+        trk('quiz', { id: tr.id, s: pct });
+      }
+      render();
+    }
     else if (a === 'cert') {
       var nm = document.getElementById('nm'); certName = nm.value.trim();
       if (!certName) { nm.focus(); return; }

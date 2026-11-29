@@ -150,6 +150,19 @@
     "#mnRib .rb-logo .orb.o2::before{background:#7FD8C3;box-shadow:0 0 18px #7FD8C3}" +
     "#mnRib .rb-logo::before{content:'';position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(127,216,195,.22) 0,rgba(31,111,178,.12) 50%,transparent 72%);transition:opacity .6s}" +
     "@keyframes rbSpin{to{transform:rotate(360deg)}}" +
+    /* بعد القص: الشعار أعلى قليلًا، وتحته الاسم ثم العبارة ثم اسم القسم والمختبر */
+    "#mnRib .rb-logo{top:calc(50% - 72px)}" +
+    "#mnRib .rb-name{position:absolute;left:0;right:0;top:calc(50% + 92px);text-align:center;padding:0 16px;pointer-events:none}" +
+    "#mnRib .rb-name>*{display:block;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}" +
+    "#mnRib.cut .rb-name>*{opacity:1;transform:none}" +
+    "#mnRib.cut .rb-name .n1{transition-delay:.7s}#mnRib.cut .rb-name .n2{transition-delay:1.3s}#mnRib.cut .rb-name .n3{transition-delay:1.9s}" +
+    "#mnRib .rb-name .n1 b{display:block;font-size:clamp(2.2rem,7vw,3.2rem);font-weight:700;line-height:1.25;background:linear-gradient(100deg,#B8913F 0,#E6C77A 30%,#FFF6D6 45%,#E6C77A 60%,#B8913F 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rbShine 3.2s ease-in-out infinite}" +
+    "#mnRib .rb-name .n1 i{display:block;font-style:normal;font-weight:700;letter-spacing:.42em;font-size:clamp(.8rem,2.4vw,1rem);margin-top:2px;padding-inline-start:.42em;background:inherit;background:linear-gradient(100deg,#B8913F 0,#E6C77A 30%,#FFF6D6 45%,#E6C77A 60%,#B8913F 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rbShine 3.2s ease-in-out infinite}" +
+    "@keyframes rbShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}" +
+    "#mnRib .rb-name .n2{margin-top:14px;color:#fff;font-size:clamp(1rem,3vw,1.2rem);font-weight:600;line-height:1.5}" +
+    "#mnRib .rb-name .n2 small{display:block;color:#C9D6E6;font-size:.8em;font-weight:500;direction:ltr}" +
+    "#mnRib .rb-name .n3{margin-top:12px;color:#7FD8C3;font-size:clamp(.85rem,2.4vw,.98rem);font-weight:600}" +
+    "#mnRib.read .rb-name>*{opacity:0;transform:translateY(-6px);transition-delay:0s!important;transition-duration:.5s}" +
     "#mnRib.cut .rb-logo{opacity:1;transform:translate(-50%,-50%) scale(1.3);transition:transform .38s cubic-bezier(.2,1.7,.4,1),opacity .15s;animation:rbPulse 1s ease-in-out .4s 3}" +
     "@keyframes rbPulse{0%,100%{transform:translate(-50%,-50%) scale(1.3)}50%{transform:translate(-50%,-50%) scale(1.42)}}" +
     "#mnRib.fly .rb-logo{animation:none;transition:transform 1.3s cubic-bezier(.65,0,.3,1)}" +
@@ -175,7 +188,7 @@
     "#mnRib .rb-skip{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-end:14px;border:1px solid rgba(230,199,122,.45);background:rgba(255,255,255,.06);color:#E6C77A;font:600 12px/1 inherit;padding:8px 14px;border-radius:999px;cursor:pointer;opacity:.8}" +
     "#mnRib .rb-skip:hover{opacity:1}#mnRib.cut .rb-skip{opacity:0;pointer-events:none}" +
     "#mnRib canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}" +
-    "@media(max-width:560px){#mnRib .rb-logo{width:172px;height:172px}#mnRib .rb-top{bottom:calc(50% + 56px)}#mnRib .rb-band{height:50px;margin-top:-23px}#mnRib .rb-bow{width:220px;margin-left:-110px;top:calc(50% - 37.5px)}#mnRib .rb-cut{width:100px;margin:-26px 0 0 -50px;top:calc(50% + 178px)}" +
+    "@media(max-width:560px){#mnRib .rb-logo{width:172px;height:172px;top:calc(50% - 64px)}#mnRib .rb-name{top:calc(50% + 70px)}#mnRib .rb-top{bottom:calc(50% + 56px)}#mnRib .rb-band{height:50px;margin-top:-23px}#mnRib .rb-bow{width:220px;margin-left:-110px;top:calc(50% - 37.5px)}#mnRib .rb-cut{width:100px;margin:-26px 0 0 -50px;top:calc(50% + 178px)}" +
       "@keyframes rbSnip{0%{transform:translateY(0) rotate(90deg)}60%{transform:translateY(-152px) rotate(90deg)}75%{transform:translateY(-148px) rotate(90deg) scaleY(.55)}100%{transform:translateY(-152px) rotate(90deg) scaleY(1)}}#mnRib.cut .rb-cut{transform:translateY(-152px) rotate(90deg)}}" +
     (still ? "#mnRib *{transition-duration:.01s!important;animation:none!important}" : "");
 
@@ -193,6 +206,9 @@
       '<div class="rb-band" aria-hidden="true"><span class="rb-half rb-l"></span><span class="rb-half rb-r"></span></div>' +
       '<img class="rb-bow" src="' + IMG + 'bow.webp" alt="" aria-hidden="true">' +
       '<div class="rb-logo"><span class="orb"></span><span class="orb o2"></span><img src="' + LOGO + '" alt="مَنيع"></div>' +
+      '<div class="rb-name" aria-live="polite"><span class="n1"><b>مَنيــع</b><i>MANEEA</i></span>' +
+        '<span class="n2">المنصة الرقمية للوقاية ومكافحة العدوى<small>The Digital Platform for Infection Prevention &amp; Control</small></span>' +
+        '<span class="n3">' + T("قسم مكافحة العدوى · مختبر جدة الإقليمي", "Infection Control Department · Jeddah Regional Laboratory") + '</span></div>' +
       '<button type="button" class="rb-cut" aria-label="' + T("قص الشريطة", "Cut the ribbon") + '"><img src="' + IMG + 'scissors.webp" alt=""></button>' +
       '<button type="button" class="rb-skip">' + T("تخطي", "Skip") + "</button>";
     document.body.appendChild(o);
@@ -222,7 +238,8 @@
       o.classList.add("snip");                                   // المقص يرتفع إلى الشريطة ويقص
       setTimeout(function () {
         o.classList.add("cut"); confetti(o); applause();         // تسقط الشريطة ويظهر الشعار مع القصاصات والتصفيق
-        setTimeout(flyHome, still ? 300 : 3400);                 // يبقى الشعار وينبض نحو 3 ثوانٍ ثم ينزلق إلى شعار الموقع
+        // تظهر النصوص تباعًا (تكتمل نحو 2.5 ث)، ثم يثبت المشهد 4.5 ث للقراءة، ثم تختفي النصوص ويندمج الشعار مع الهيدر
+        setTimeout(function () { o.classList.add("read"); setTimeout(flyHome, still ? 0 : 550); }, still ? 300 : 7000);
       }, still ? 0 : 600);
     }
     o.querySelector(".rb-cut").addEventListener("click", cut);

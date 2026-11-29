@@ -10,24 +10,26 @@
       [['الهيكل التنظيمي', 'Organisational structure'], 'department/#org'],
       [['مهامنا ومسؤولياتنا', 'Our duties & responsibilities'], 'department/#duties'],
       [['إنجازاتنا واعتماداتنا', 'Achievements & accreditations'], 'department/#achievements']] },
-    { ic: 'academy', t: ['التعلّم', 'Learning'], kids: [
+    { ic: 'academy', t: ['التعلّم والتطبيق', 'Learning & practice'], kids: [
       [['أكاديمية مَنيـع', 'MANEEA Academy'], 'academy/'],
       [['المختبر التفاعلي', 'Interactive Lab'], 'lab/', [
         [['اكتشف الخطر', 'Spot the Risk'], 'lab/spot-the-risk/'],
         [['ترتيب معدات الحماية', 'PPE Order'], 'lab/ppe-order/'],
         [['اللحظات الخمس', 'The 5 Moments'], 'lab/five-moments/'],
         [['محاكي التفشي', 'Outbreak simulator'], 'lab/outbreak/']]]] },
-    { ic: 'book', t: ['المعرفة والمعايير', 'Knowledge & standards'], kids: [
-      [['مركز المعرفة', 'Knowledge Hub'], 'knowledge/'],
-      [['السلامة والأمن البيولوجي', 'Biosafety & Biosecurity'], 'biosafety/'],
-      [['سباهي: سؤال وجواب', 'CBAHI: Q&A'], 'cbahi/'],
-      [['سباهي: قائمة تحقق اللجان', 'CBAHI: committee checklist'], 'cbahi/#checklist'],
-      [['سباهي: معايير المختبر', 'CBAHI: lab standards'], 'cbahi/#standards']] },
+    { ic: 'book', t: ['المعرفة والممارسة', 'Knowledge & practice'], kids: [
+      [['مركز السياسات والمراجع', 'Policies & References Hub'], 'knowledge/'],
+      [['السلامة والأمن البيولوجي', 'Biosafety & Biosecurity'], 'biosafety/', [
+        [['السلامة الحيوية', 'Biosafety'], 'biosafety/#biosafety'],
+        [['الأمن البيولوجي', 'Biosecurity'], 'biosafety/#biosecurity']]],
+      [['جاهزية معايير سباهي', 'CBAHI readiness'], 'cbahi/', [
+        [['سؤال وجواب', 'Q&A'], 'cbahi/#qa'],
+        [['قائمة تحقق اللجان', 'Committee checklist'], 'cbahi/#checklist'],
+        [['معايير المختبر', 'Lab standards'], 'cbahi/#standards']]]] },
     { ic: 'megaphone', t: ['التوعية والمشاركة', 'Awareness & participation'], kids: [
       [['التثقيف الصحي', 'Health Education'], 'awareness/'],
       [['سفراء مكافحة العدوى', 'IPC Ambassadors'], 'ambassadors/'],
-      [['الابتكار والمبادرات', 'Innovation & initiatives'], 'innovation/'],
-      [['قدّم فكرتك', 'Submit an idea'], 'innovation/#form']] },
+      [['الابتكار والمبادرات', 'Innovation & initiatives'], 'innovation/']] },
     { ic: 'mail', t: ['تواصل معنا', 'Contact us'], href: 'contact/', kids: [
       [['استفسار', 'Inquiry'], 'contact/'],
       [['الإبلاغ عن ملاحظة', 'Report an observation'], 'contact/?t=report']] }
@@ -51,7 +53,7 @@
     '.dn-ksub a{padding-inline-start:64px!important;font-size:.88rem!important}.dn-ksub a::before{inset-inline-start:44px!important;width:5px!important;height:5px!important;background:rgba(127,216,195,.55)!important}';
   document.head.appendChild(st);
   var html = NAV.map(function (g, i) {
-    var open = g.kids && inGroup(g) && sec !== '';
+    var open = false;   // كل القوائم الفرعية مطوية افتراضيًا (الصفحة الحالية تبقى مميزة داخلها)
     var cur = g.href !== undefined && rel.replace(/\/$/, '') === g.href.replace(/\/$/, '');
     var head = g.href !== undefined
       ? '<a class="dn-main" href="' + B + g.href + '"' + (cur ? ' aria-current="page"' : '') + '>' + ic(g.ic) + '<span data-en="' + g.t[1] + '">' + g.t[0] + '</span></a>'
@@ -63,7 +65,7 @@
     };
     var kids = g.kids.map(function (k, j) {
       if (!k[2]) return link(k);
-      var kOpen = k[2].some(function (s) { return pageOf(s[1]) === rel; });   // مطوي افتراضيًا، ويُفتح فقط إذا كانت الصفحة الحالية من أقسامه
+      var kOpen = false;   // مطوي افتراضيًا
       return '<div class="dn-k' + (kOpen ? ' open' : '') + '">' + link(k) +
         '<button type="button" class="dn-ktg" data-ktg="' + i + '-' + j + '" aria-expanded="' + kOpen + '" aria-label="' + k[0][0] + '">' + pm + '</button>' +
         '<div class="dn-ksub">' + k[2].map(link).join('') + '</div></div>';
