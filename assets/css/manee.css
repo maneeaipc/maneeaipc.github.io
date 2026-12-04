@@ -16,6 +16,12 @@ a{color:inherit;text-decoration:none}img{max-width:100%}
 .ic{width:1.4em;height:1.4em;flex:none}.ic .acc{stroke:var(--gold)}
 ::selection{background:var(--mint);color:var(--navy)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+/* علامة مائية: ختم قسم مكافحة العدوى بمختبر جدة الإقليمي — خلف المحتوى بشفافية منخفضة في كل الصفحات،
+   و.has-wm لأي نافذة منبثقة. لتغييره: غيّر الرابط في السطر التالي فقط. */
+body::before,.has-wm::before{content:"";pointer-events:none;background:url(../img/official/jrl-ipc-stamp.png) center/contain no-repeat;opacity:.06}
+body::before{position:fixed;z-index:-1;inset:auto;top:50%;left:50%;width:min(64vmin,560px);height:min(64vmin,560px);transform:translate(-50%,-42%)}
+.has-wm{isolation:isolate}.has-wm::before{position:absolute;inset:0;z-index:-1}
+@media print{body::before,.has-wm::before{display:none}}
 
 /* ===== Splash ===== */
 .splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--navy-3),var(--navy) 70%);transition:opacity .7s var(--ease),visibility .7s}

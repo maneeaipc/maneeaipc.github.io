@@ -1,5 +1,5 @@
 /* معايير مكافحة العدوى في المختبرات الطبية — ما يلاحظه المقيّم
-   المصدر: دليل «معايير مكافحة العدوى في المختبرات الطبية» — إعداد أ. مطلق المالكي وشيرين بخاري، قسم مكافحة العدوى بمختبر جدة الإقليمي.
+   المصدر: دليل «معايير مكافحة العدوى في المختبرات الطبية» — إعداد أ. مطلق دخيل المالكي وشيرمان بخاري، قسم مكافحة العدوى بمختبر جدة الإقليمي.
    k: 'no' ممنوع · 'do' مطلوب · ask: يسأل عنه المقيّم أو يتحقق منه بنفسه */
 window.LAB_STD = [
   { ic: 'flag', t: ['السلوك داخل الأقسام', 'Conduct in the sections'], r: [
@@ -30,6 +30,7 @@ window.LAB_STD = [
   ] },
   { ic: 'lab', t: ['الأجهزة والمرافق', 'Equipment and facilities'], r: [
     { k: 'do', t: ['كابينة السلامة الحيوية: صيانة يومية ودورية، وحفظ تقارير تغيير الفلاتر والشهادات السارية، وتطهيرها بعد العمل ثم تشغيل UV.', 'Biosafety cabinet: daily and periodic maintenance, filter-change reports and valid certificates kept, disinfected after work then UV on.'], ask: true },
+    { k: 'do', t: ['العمل داخل الكابينة من النظيف إلى الملوث: المواد النظيفة في جهة، والعمل في الوسط، وحاوية النفايات في الجهة الأخرى.', 'Work in the cabinet from clean to dirty: clean materials on one side, work in the centre, the waste container on the other side.'] },
     { k: 'do', t: ['ثلاجة العينات نظيفة ومرتبة ليسهل إخراج أي عينة، ومنفصلة عن ثلاجة المحاليل، مع متابعة الحرارة وتقارير الصيانة.', 'Specimen fridges clean and organised for easy retrieval, separate from reagent fridges, with temperature logs and maintenance reports.'] },
     { k: 'do', t: ['غرفة الضغط السلبي: متابعة يومية بنموذج خاص، وصيانة سنوية، وشهادة معايرة سارية.', 'Negative-pressure room: daily checks on a dedicated form, annual maintenance and a valid calibration certificate.'] },
     { k: 'no', t: ['دخول غرفة الضغط السلبي قبل التدريب الجيد ولبس كل معدات الحماية.', 'Entering the negative-pressure room before proper training and full PPE.'] },
@@ -40,10 +41,14 @@ window.LAB_STD = [
     { k: 'do', t: ['حقيبة الإسعافات الأولية متوفرة ومعروف مكانها، مع نموذج المتابعة الأسبوعي.', 'A first-aid kit available and its location known, with the weekly follow-up form.'] },
     { k: 'no', t: ['إعادة تغطية الإبرة بعد السحب؛ ممنوعة عالميًا وتعدّها مكافحة العدوى «جريمة».', 'Re-capping a needle after drawing blood — banned worldwide, and treated as a “crime” by infection control.'] },
     { k: 'no', t: ['رمي القفازات أو الشاش أو الأوراق أو المسحات الكحولية في حاوية الأدوات الحادة؛ فهي للأدوات الحادة فقط.', 'Putting gloves, gauze, paper or alcohol swabs in the sharps container — it is for sharps only.'], ask: true },
+    { k: 'do', t: ['حاوية الأدوات الحادة في مكان الاستخدام، على سطح العمل أو بمستوى الخصر بعيدًا عن الممرات، ولا توضع على الأرض.', 'The sharps container at the point of use, on the work surface or at waist level away from walkways — never on the floor.'], ask: true },
+    { k: 'no', t: ['هزّ حاوية الأدوات الحادة لكبس محتواها، أو ترك إبرة مستعملة دون التخلص منها قبل بدء مهمة أخرى.', 'Shaking the sharps container to settle its contents, or leaving a used needle unattended before starting another task.'] },
+    { k: 'do', t: ['الإبرة الموجودة في غير مكانها تُلتقط بملقط أو بمجرفة وفرشاة إلى أقرب حاوية أدوات حادة، ويُبلَّغ المشرف.', 'A needle found out of place is picked up with forceps or a dustpan and brush into the nearest sharps container, and the supervisor is told.'] },
     { k: 'do', t: ['معرفة الطريقة الصحيحة لاستخدام غسيل العين اليدوي والأوتوماتيكي بعد التعرض للدم وسوائل الجسم.', 'Know how to use manual and automatic eyewash stations after blood or body-fluid exposure.'], ask: true }
   ] },
   { ic: 'rounds', t: ['النفايات والعينات والنظافة', 'Waste, specimens and cleaning'], r: [
     { k: 'do', t: ['النفايات الطبية مغلقة وفي الحاوية المخصصة لنوعها.', 'Medical waste closed and in the container for its type.'] },
+    { k: 'do', t: ['ألوان الفرز: الكيس الأسود للنفايات العامة، والأصفر للمعدية، والحاوية الصفراء المقاومة للثقب للأدوات الحادة، والكيس الأحمر للأنسجة والأعضاء البشرية، والسوائل في حاوية محكمة مانعة للتسرب.', 'Segregation colours: black bag for general waste, yellow for infectious, yellow puncture-proof container for sharps, red bag for human tissue and body parts, liquids in a sealed leak-proof container.'], ask: true },
     { k: 'do', t: ['نقل العينات في حافظات مخصصة بدرجة الحرارة المطلوبة، وبوضع أفقي منعًا للانسكاب.', 'Specimens transported in dedicated carriers at the required temperature, laid horizontally to prevent spills.'] },
     { k: 'no', t: ['أن ينظف عامل النظافة الأجهزة الطبية والبنشات؛ الفني هو المسؤول عنها، والأجهزة حسب تعليمات الشركة المصنعة.', 'Housekeepers cleaning medical equipment or benches — the technician is responsible, and equipment follows the manufacturer’s instructions.'] },
     { k: 'do', t: ['مراقبة عامل النظافة وتنبيهه لمعدات الحماية وتطهير اليدين، وتوضيح الأماكن التي لا يُسمح له بتنظيفها.', 'Supervise housekeepers, remind them about PPE and hand hygiene, and show them where they may not clean.'] }
@@ -53,6 +58,15 @@ window.LAB_STD = [
     { k: 'do', t: ['ملف السياسات (ورقي أو إلكتروني) موجود في القسم ويعرف الجميع مكانه.', 'The policy file (paper or electronic) is in the section and everyone knows where it is.'], ask: true },
     { k: 'do', t: ['صورة شهادة BICSL في ملف كل موظف، وحمل بطاقة BICSL أثناء الدوام الرسمي.', 'A copy of each employee’s BICSL certificate in their file, and the BICSL card carried on duty.'] }
   ] }
+];
+/* مقاطع من مصادرنا المعتمدة لكل محور (مفاتيح VIDEOS في assets/js/vidbtn.js).
+   مقاطع الدليل الأصلية (PAPR وحقيبة الانسكاب وغسيل العين) من قنوات خاصة أو شركات مصنّعة، فلم تُضف. */
+window.LAB_STD_VID = { hand: 'rub', shield: 'labppe', lab: 'bscPrep,bscUse,bscDone', biohazard: 'bscSpill,gmpp3', rounds: 'pahoPack' };
+/* طرق التواصل مع مكافحة العدوى بالمختبر */
+window.LAB_CONTACT = [
+  ['الاتصال المباشر على التحويلة 5555.', 'Call extension 5555.'],
+  ['الحضور الشخصي لمكتب مكافحة العدوى.', 'Visit the IPC office in person.'],
+  ['عن طريق رؤساء الأقسام والمشرفين، أو منسقي مكافحة العدوى بالأقسام.', 'Through heads of section and supervisors, or the IPC link staff in each section.']
 ];
 /* انسكاب داخل جهاز الطرد المركزي */
 window.LAB_CENTRIFUGE = [

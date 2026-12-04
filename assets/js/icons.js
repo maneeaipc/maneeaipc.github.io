@@ -40,7 +40,14 @@ window.MANEE_ICONS = {
   goggles: '<path d="M2.5 10.5C2.5 9.1 3.6 8 5 8h14c1.4 0 2.5 1.1 2.5 2.5v1.8c0 2-1.6 3.7-3.7 3.7h-1.6c-1.3 0-2.4-.8-2.9-2l-.3-.8a1.1 1.1 0 0 0-2 0l-.3.8c-.5 1.2-1.6 2-2.9 2H6.2c-2 0-3.7-1.6-3.7-3.7Z"/><path class="acc" d="M6 11h3M15 11h3"/>',
   gloves: '<path d="M7 21v-6.5L4.3 10a1.4 1.4 0 0 1 2.3-1.6L8 10V4.8a1.3 1.3 0 0 1 2.6 0V9 3.6a1.3 1.3 0 0 1 2.6 0V9 4.4a1.3 1.3 0 0 1 2.6 0v5.2-3.2a1.3 1.3 0 0 1 2.6 0V14c0 2.6-1 4.5-2.6 5.5V21"/><path class="acc" d="M7 18h8.8"/>',
   cert: '<rect x="3.5" y="4.5" width="17" height="12" rx="1.8"/><path d="M7 8.5h10M7 11.5h6"/><circle class="acc" cx="16" cy="16.5" r="2.6"/><path class="acc" d="m14.6 18.6-.8 3 2.2-1 2.2 1-.8-3"/>',
-  replay:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path class="acc" d="M4.5 4.5v4h4"/>'
+  replay:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path class="acc" d="M4.5 4.5v4h4"/>',
+  syringe: '<path d="m14.5 4.5 5 5M17 7l-9.2 9.2-3.3.3.3-3.3L14 4"/><path class="acc" d="m9 11 1.5 1.5M11.5 8.5 13 10"/><path d="M4.8 19.2 3 21"/>',
+  bin: '<path d="M4.5 7h15M9.5 7V4.5h5V7"/><path d="M6.2 7l1 13h9.6l1-13"/><path class="acc" d="M10 10.5v6.5M14 10.5v6.5"/>',
+  spray: '<rect x="6" y="9.5" width="8" height="11" rx="2"/><path d="M8 9.5V6.5h4v3M12 6.5h3.5l-1-2H8"/><path class="acc" d="M18 5h.01M20 7h.01M18 9h.01M20.5 4h.01"/>',
+  aid: '<rect x="3.5" y="7" width="17" height="12.5" rx="2.2"/><path d="M9 7V5h6v2"/><path class="acc" d="M12 10.5v5.5M9.2 13.2h5.6"/>',
+  airflow: '<path d="M3.5 9h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3.5 13h15a2.5 2.5 0 1 1-2.5 2.5"/><path class="acc" d="M3.5 17h6"/>',
+  spill: '<path d="M12 3.5c2.6 3.3 4.5 5.9 4.5 8.3a4.5 4.5 0 0 1-9 0c0-2.4 1.9-5 4.5-8.3Z"/><path class="acc" d="M4 20.5c2.2-1.4 4-1.4 5.5 0s3.3 1.4 5 0 3.3-1.4 5.5 0"/>',
+  zones:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 4.5v15"/><path class="acc" d="m14.5 9.5 3 3-3 3"/>'
 };
 window.maneeIcon = function (name, cls) {
   return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (window.MANEE_ICONS[name] || '') + '</svg>';

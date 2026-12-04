@@ -64,6 +64,9 @@
 .std-box ol li::marker{color:var(--gold);font-weight:700}
 .std-box.nsi{background:#FFF8EC;border-color:#F0D9A8}.std-box.nsi ul{margin:0;padding-inline-start:18px;display:grid;gap:6px;font-size:.9rem;line-height:1.7}
 .std-note{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+.std-box.ct{grid-column:1/-1;background:#F4F7FB;border-color:var(--line)}.std-box.ct ul{margin:0;padding-inline-start:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 18px;font-size:.9rem;line-height:1.7}
+.std-card h3 .vbtn{margin-inline-start:auto}
+@media (max-width:900px){.std-box.ct ul{grid-template-columns:1fr}}
 @media (max-width:900px){.std-grid,.std-flow{grid-template-columns:1fr}}
 .ck-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;padding:16px 18px;border-radius:18px;background:linear-gradient(120deg,var(--navy-3),var(--navy));color:#fff}
 .ck-head label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:#B9C6D9}
@@ -136,17 +139,17 @@
   <div class="crumbs"><a href="../" data-en="Home">الرئيسية</a> / <span data-en="CBAHI readiness">جاهزية معايير سباهي</span></div>
   <span class="kicker" data-en="CBAHI READINESS">جاهزية معايير سباهي</span>
   <h1 data-en="Ready for every survey">جاهزون لكل زيارة تقييم</h1>
-  <p data-en="Common surveyor questions on infection control with model answers, and a checklist for committees and units.">أسئلة المقيّمين الشائعة في مكافحة العدوى وإجاباتها النموذجية، وقائمة تحقق للجان والأقسام.</p>
+  <p data-en="Jeddah Regional Laboratory’s infection-control standards — what the surveyor notices — plus common surveyor questions with model answers and a checklist for committees and units.">معايير مكافحة العدوى في مختبر جدة الإقليمي وما يلاحظه المقيّم، مع أسئلة المقيّمين الشائعة وإجاباتها النموذجية، وقائمة تحقق للجان والأقسام.</p>
 </div></section>
 
 <main class="wrap page">
   <div class="cb-tabs" role="tablist">
-    <button type="button" class="on" data-v="qa" role="tab" aria-selected="true"><span data-en="Q&amp;A">سؤال وجواب</span></button>
+    <button type="button" class="on" data-v="std" role="tab" aria-selected="true"><span data-en="Lab standards">معايير المختبر</span></button>
+    <button type="button" data-v="qa" role="tab" aria-selected="false"><span data-en="Q&amp;A">سؤال وجواب</span></button>
     <button type="button" data-v="ck" role="tab" aria-selected="false"><span data-en="Committee checklist">قائمة تحقق اللجان</span></button>
-    <button type="button" data-v="std" role="tab" aria-selected="false"><span data-en="Lab standards">معايير المختبر</span></button>
   </div>
 
-  <section id="qa">
+  <section id="qa" hidden>
     <input class="cb-search" id="cbSearch" type="search" aria-label="بحث">
     <div id="qaList"></div>
     <p class="cb-src" data-en="Source: IPC Department Q&amp;A, Jeddah Regional Laboratory — reviewed against the BICSL Manual (GDIPC, February 2025).">المصدر: دليل «سؤال وجواب» لقسم مكافحة العدوى بمختبر جدة الإقليمي، بعد مطابقته مع دليل BICSL الصادر عن الإدارة العامة لمكافحة عدوى المنشآت الصحية (فبراير 2025).</p>
@@ -168,7 +171,7 @@
   </section>
 
   <!-- معايير مكافحة العدوى في المختبرات الطبية -->
-  <section id="std" hidden>
+  <section id="std">
     <div class="std-intro">
       <div><b data-en="What the surveyor notices — at a glance">ما يلاحظه المقيّم — في دقائق</b><p data-en="Practical lab standards in seven themes. Items marked “Surveyor asks” are checked or asked about directly during visits.">معايير عملية للمختبر في سبعة محاور. البنود المعلّمة بـ«يسأل المقيّم» يتحقق منها أو يسأل عنها مباشرة أثناء الزيارة.</p></div>
       <div class="std-legend"><span class="lg-do" data-en="Required">مطلوب</span><span class="lg-no" data-en="Not allowed">ممنوع</span><span class="lg-ask" data-en="Surveyor asks">يسأل المقيّم</span></div>
@@ -177,8 +180,9 @@
     <div class="std-flow">
       <div class="std-box"><h3 data-icon="biohazard"><span data-en="Spill inside a centrifuge — 11 steps">انسكاب داخل جهاز الطرد المركزي — 11 خطوة</span></h3><ol id="stdCf"></ol></div>
       <div class="std-box nsi"><h3 data-icon="shield"><span data-en="After a needle stick: when to refer">بعد الوخز: متى يكون التحويل؟</span></h3><ul id="stdNsi"></ul><p class="std-note" data-en="Immediate steps (wash, report, serology) are in the Q&amp;A and the needle-stick policy in the Policies & References Hub.">الخطوات الفورية (الغسل والإبلاغ والفحص المصلي) في «سؤال وجواب» وفي سياسة الوخز بمركز السياسات والمراجع.</p></div>
+      <div class="std-box ct"><h3 data-icon="hand"><span data-en="Reaching Infection Control">طرق التواصل مع مكافحة العدوى</span></h3><ul id="stdCt"></ul></div>
     </div>
-    <p class="cb-src" data-en="Source: “Infection Control Standards in Medical Laboratories” — prepared by Mr. Mutlaq Al-Malki and Shireen Bukhari, IPC Department, Jeddah Regional Laboratory.">المصدر: دليل «معايير مكافحة العدوى في المختبرات الطبية» — إعداد أ. مطلق المالكي وشيرين بخاري، قسم مكافحة العدوى بمختبر جدة الإقليمي.</p>
+    <p class="cb-src" data-en="Source: “Infection Control Standards in Medical Laboratories” — prepared by Mr. Mutlaq Dakhil Al-Malki and Shirman Bukhari, IPC Department, Jeddah Regional Laboratory.">المصدر: دليل «معايير مكافحة العدوى في المختبرات الطبية» — إعداد أ. مطلق دخيل المالكي وشيرمان بخاري، قسم مكافحة العدوى بمختبر جدة الإقليمي.</p>
   </section>
 </main>
 
@@ -271,20 +275,22 @@
     if (!window.LAB_STD) return;
     var tag = { do: ['مطلوب', 'Required'], no: ['ممنوع', 'Not allowed'] };
     $('stdList').innerHTML = LAB_STD.map(function (g) {
-      return '<div class="std-card"><h3>' + maneeIcon(g.ic) + '<span>' + T(g.t) + '</span></h3><ul>' + g.r.map(function (r) {
+      var v = (window.LAB_STD_VID || {})[g.ic];
+      return '<div class="std-card"><h3>' + maneeIcon(g.ic) + '<span>' + T(g.t) + '</span>' + (v ? '<button class="vbtn" data-vids="' + v + '"></button>' : '') + '</h3><ul>' + g.r.map(function (r) {
         return '<li class="' + r.k + '"><i aria-label="' + T(tag[r.k]) + '">' + (r.k === 'no' ? '✕' : '✓') + '</i><span>' + esc(T(r.t)) + (r.ask ? ' <em>' + T(['يسأل المقيّم', 'Surveyor asks']) + '</em>' : '') + '</span></li>';
       }).join('') + '</ul></div>';
     }).join('');
     $('stdCf').innerHTML = LAB_CENTRIFUGE.map(function (s) { return '<li>' + esc(T(s)) + '</li>'; }).join('');
     $('stdNsi').innerHTML = LAB_NSI.map(function (s) { return '<li>' + esc(T(s)) + '</li>'; }).join('');
+    $('stdCt').innerHTML = (window.LAB_CONTACT || []).map(function (s) { return '<li>' + esc(T(s)) + '</li>'; }).join('');
   }
-  var HV = { '#checklist': 'ck', '#standards': 'std' };
+  var HV = { '#checklist': 'ck', '#standards': 'std', '#qa': 'qa' };
   document.addEventListener('manee:lang', function () { qa(); ck(); std(); });
   qa(); ck(); std();
   // روابط مباشرة: #checklist و#standards للتبويبات، و#q<محور>-<سؤال> يفتح السؤال نفسه
   function route() {
     var h = location.hash;
-    document.querySelector('[data-v="' + (HV[h] || 'qa') + '"]').click();
+    document.querySelector('[data-v="' + (HV[h] || (/^#q\d/.test(h) ? 'qa' : 'std')) + '"]').click();
     // يُفتح السؤال بعد انتهاء نقرة التبويب (التي تغلق أي تفاصيل مفتوحة)
     if (/^#q\d+-\d+$/.test(h)) setTimeout(function () { var q = document.querySelector(h); if (q) { q.open = true; q.scrollIntoView({ block: 'center' }); } }, 120);
   }

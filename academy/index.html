@@ -53,6 +53,26 @@
 .back-row{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);justify-content:center}
 [dir=rtl] .back-row .ic{transform:scaleX(-1)}
 .disc{font-size:.8rem;color:var(--muted);margin-top:10px}
+/* المستويات والنقاط */
+.lv{margin:0 0 34px}
+.lv-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:18px 20px;margin-bottom:14px;border-radius:18px;background:linear-gradient(145deg,var(--navy-3),var(--navy));color:#fff}
+.lv-n{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(230,199,122,.5);color:var(--gold-2);font-weight:700;font-size:1.4rem}
+.lv-t{flex:1;min-width:220px}.lv-t h2{margin:0;font-size:1.2rem;color:#fff}.lv-t p{margin:2px 0 0;color:#B9C6D9;font-size:.9rem}
+.lv-p{flex:1 1 220px;max-width:340px}.lv-p small{display:flex;justify-content:space-between;color:#DCE6F0;font-size:.82rem;margin-bottom:6px}
+.lv-p .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden}.lv-p .bar i{display:block;height:100%;background:var(--gold-2);transform-origin:right}
+[dir=ltr] .lv-p .bar i{transform-origin:left}
+.lv-cta{flex:none}.lv-hint{flex-basis:100%;margin:0;color:#B9C6D9;font-size:.82rem}
+.lv.soon .lv-head{background:linear-gradient(145deg,#5B6B80,#3E4B5C)}
+.pts-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--mint-l);color:var(--mint-d);font-weight:700}
+.result .big small{font-size:1.1rem;color:var(--muted);font-weight:500}
+.lv-next{margin:16px auto 0;max-width:520px;padding:14px 16px;border-radius:14px;background:var(--mint-l);border:1px solid var(--line);color:var(--navy)}
+.cert-form{flex-direction:column;align-items:center}
+.cert-form input{width:100%;max-width:420px}
+.cert-note{max-width:520px;margin:0 auto;color:var(--muted);font-size:.85rem;line-height:1.8}
+.cert-st{min-height:1.4em;margin:10px 0 0;font-weight:600}.cert-st.ok{color:var(--ok)}.cert-st.bad{color:var(--bad)}
+.req{list-style:none;padding:0;margin:14px auto;max-width:460px;display:grid;gap:8px;text-align:start}
+.req li{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.req li.ok{border-color:var(--ok);background:#E8F7EF}
 </style>
 </head>
 <body>
@@ -90,8 +110,8 @@
 <section class="page-hero"><div class="wrap">
   <div class="crumbs"><a href="../" data-en="Home">الرئيسية</a> / <a href="#" data-en="MANEEA Academy">أكاديمية مَنيـع</a></div>
   <span class="kicker" data-en="MANEEA ACADEMY">أكاديمية مَنيـع</span>
-  <h1 data-en="Learn, test, get certified">تعلّم، اختبر، واحصل على شهادتك</h1>
-  <p data-en="Short training tracks with a 5-question quiz. Score 80% or more to generate a completion certificate.">مسارات تدريبية قصيرة، يتبعها اختبار من 5 أسئلة. احصل على 80% أو أكثر لتُصدر شهادة إتمام.</p>
+  <h1 data-en="Learn by level, collect points, get certified">تعلّم بالمستويات، اجمع النقاط، واحصل على شهادتك</h1>
+  <p data-en="Each level has short units with a 5-question quiz. Every correct answer earns 10 points; complete every unit of a level with 80% or more to receive the level certificate.">كل مستوى فيه وحدات قصيرة يتبعها اختبار من 5 أسئلة. كل إجابة صحيحة = 10 نقاط، وعند إكمال كل وحدات المستوى بنسبة 80% فأكثر تستلم شهادة المستوى.</p>
 </div></section>
 
 <main class="wrap page" id="app"></main>
